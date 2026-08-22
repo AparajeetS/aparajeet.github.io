@@ -1047,16 +1047,17 @@
   }
   .phason-intro-visual{min-height:auto}.phason-intro-visual h2{margin-top:3rem}
   .phason-proof-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid rgba(228,188,255,.12);border-left:1px solid rgba(228,188,255,.12);margin:3rem 0 0}
-  .phason-proof{min-height:240px;padding:2rem;display:flex;flex-direction:column;border-right:1px solid rgba(228,188,255,.12);border-bottom:1px solid rgba(228,188,255,.12);background:rgba(255,255,255,.012);transition:background .25s,border-color .25s}
+  .phason-proof-strip{display:grid;grid-template-columns:repeat(3,1fr);margin:2.4rem 0 0;border-top:1px solid rgba(228,188,255,.14);border-bottom:1px solid rgba(228,188,255,.14)}
+  .phason-proof-strip div{padding:1.35rem 1.5rem;border-right:1px solid rgba(228,188,255,.12)}.phason-proof-strip div:last-child{border-right:0}.phason-proof-strip strong{display:block;font:300 1.8rem var(--serif);color:#ece5ee}.phason-proof-strip span{font:300 .52rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#8f8493}
+  .phason-proof{min-height:220px;padding:2rem;display:flex;flex-direction:column;color:inherit;text-decoration:none;border-right:1px solid rgba(228,188,255,.12);border-bottom:1px solid rgba(228,188,255,.12);background:rgba(255,255,255,.018);transition:background .25s,border-color .25s}
   a.phason-proof:hover{background:rgba(168,85,247,.055);border-color:rgba(211,160,245,.3)}
   .phason-proof span{font:300 .55rem var(--mono);letter-spacing:.13em;text-transform:uppercase;color:#a478bd}.phason-proof strong{font:300 clamp(1.6rem,3vw,2.6rem) var(--serif);color:#eee7f0;margin:.8rem 0}.phason-proof p{max-width:34rem;font-size:.78rem;line-height:1.7;color:#837c86;margin:0}.phason-proof small{margin-top:auto;padding-top:1.5rem;font:300 .55rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#c28be2}
-  @media(max-width:760px){.phason-proof-grid{grid-template-columns:1fr}.phason-proof{min-height:210px}}
+  @media(max-width:760px){.phason-proof-grid,.phason-proof-strip{grid-template-columns:1fr}.phason-proof{min-height:210px}.phason-proof-strip div{border-right:0;border-bottom:1px solid rgba(228,188,255,.1)}.phason-proof-strip div:last-child{border-bottom:0}}
 </style>
 </head>
 <body>
 
 <canvas id="starfield"></canvas>
-<canvas id="continuum" aria-hidden="true"></canvas>
 
 <svg width="0" height="0" style="position:absolute;z-index:0;">
   <defs>
@@ -1269,22 +1270,9 @@
 
 <!-- WORK IN PROGRESS -->
 <section id="work" data-stage="Computation / turn ideas into tests">
-  <!-- decorative: interconnected nodes -->
-  <svg class="deco-work" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <circle cx="60" cy="20" r="4" fill="#A855F7"/>
-    <circle cx="20" cy="80" r="4" fill="#A855F7"/>
-    <circle cx="100" cy="80" r="4" fill="#A855F7"/>
-    <circle cx="60" cy="60" r="3" fill="#A855F7"/>
-    <line x1="60" y1="20" x2="60" y2="60" stroke="#A855F7" stroke-width="0.8"/>
-    <line x1="20" y1="80" x2="60" y2="60" stroke="#A855F7" stroke-width="0.8"/>
-    <line x1="100" y1="80" x2="60" y2="60" stroke="#A855F7" stroke-width="0.8"/>
-    <line x1="60" y1="20" x2="20" y2="80" stroke="#A855F7" stroke-width="0.4" stroke-dasharray="3 4"/>
-    <line x1="60" y1="20" x2="100" y2="80" stroke="#A855F7" stroke-width="0.4" stroke-dasharray="3 4"/>
-    <line x1="20" y1="80" x2="100" y2="80" stroke="#A855F7" stroke-width="0.4" stroke-dasharray="3 4"/>
-  </svg>
-
   <p class="section-label reveal">03 &nbsp; Phason Labs</p>
-  <div class="phason-intro reveal reveal-delay-1"><div class="phason-intro-visual"><a class="phason-brand-lockup" href="https://aparajeets.github.io/phason-labs/" target="_blank"><span class="phason-mark"><i></i></span><span>PH&Lambda;SON L&Lambda;BS</span></a><h2>Frontier research into <em>evidence and infrastructure.</em></h2></div><div class="phason-intro-copy"><p><a class="phason-site-link" href="https://aparajeets.github.io/phason-labs/" target="_blank"><strong>Phason Labs</strong> &nearr;</a> is the AI research lab I founded in Bhubaneswar. We study model internals to pursue capability methodically, build evaluation infrastructure, and explore safety for increasingly consequential systems.</p><p class="phason-definition"><b>Why &ldquo;phason&rdquo;?</b> In a quasicrystal, a phason is a coordinated internal rearrangement. It is a useful analogy for the question behind the lab: what changes inside an intelligent system when its behaviour changes?</p></div></div>
+  <div class="phason-intro reveal reveal-delay-1"><div class="phason-intro-visual"><a class="phason-brand-lockup" href="https://aparajeets.github.io/phason-labs/" target="_blank"><span class="phason-mark"><i></i></span><span>PH&Lambda;SON L&Lambda;BS</span></a><h2>Research that becomes <em>evidence and infrastructure.</em></h2></div><div class="phason-intro-copy"><p><a class="phason-site-link" href="https://aparajeets.github.io/phason-labs/" target="_blank"><strong>Phason Labs</strong> &nearr;</a> is the AI research lab I founded in Bhubaneswar. Its first wedge is independent evaluation infrastructure: public evidence audits today, with research into model internals and safety expanding from that base.</p><p class="phason-definition"><b>Why &ldquo;phason&rdquo;?</b> In a quasicrystal, a phason is a coordinated internal rearrangement. It is a useful analogy for the question behind the lab: what changes inside an intelligent system when its behaviour changes?</p></div></div>
+  <div class="phason-proof-strip reveal reveal-delay-2" aria-label="Phason Labs proof"><div><strong>07</strong><span>Public evidence audits</span></div><div><strong>01</strong><span>Merged upstream fix</span></div><div><strong>02</strong><span>Open-source research tools</span></div></div>
   <div class="phason-proof-grid reveal reveal-delay-2">
     <a class="phason-proof" href="https://github.com/AparajeetS/marginal-baseline-eval" target="_blank"><span>P&ndash;01 / Active research</span><strong>MBE</strong><p>Tests whether a machine-learning metric contributes information beyond ordinary baselines.</p><small>Repository &nearr;</small></a>
     <a class="phason-proof" href="https://github.com/AparajeetS/phason-evidence-audits" target="_blank"><span>P&ndash;02 / 7 public audits</span><strong>Phason Evidence Audits</strong><p>Versioned reconstructions and stress tests of machine-learning claims, including failure boundaries and executable evidence.</p><small>View the audit collection &nearr;</small></a>
@@ -1531,7 +1519,7 @@
   <p class="section-label reveal">05 &nbsp; Approach</p>
   <div class="approach-body reveal reveal-delay-1">
     <div class="approach-pull">
-      Good science requires ideas that are <em>precisely formulated and honestly tested</em> — the unconventional ones especially.
+      Claims that depart from established explanations need <em>clearer assumptions, stronger baselines, and more explicit failure conditions.</em>
     </div>
     <div class="principle-grid"><div class="principle"><b>Make the claim legible.</b><span>State what the model predicts, what would count against it, and which assumptions carry the result.</span></div><div class="principle"><b>Build the strongest baseline.</b><span>Novelty matters only after ordinary explanations, controls, and implementation choices are accounted for.</span></div><div class="principle"><b>Report the boundary.</b><span>Separate structural consistency, synthetic evidence, and observational support instead of collapsing them into one headline.</span></div></div>
     <div class="approach-text">
@@ -1602,30 +1590,9 @@
 <script>
 /* ── STARFIELD ── */
 (function(){
-  const chapters=[...document.querySelectorAll('section[data-stage]:not(#timeline)')],stageById={about:0,research:1,work:2,approach:4,contact:5};
-  const readouts={about:'INPUT / QUESTION',research:'LATENT SPACE / HYPOTHESIS',work:'COMPUTE / ITERATE',timeline:'EPOCH / TRAJECTORY',approach:'BOUNDARY / FALSIFY',contact:'OUTPUT / TRANSMIT'};
-  chapters.forEach((section,si)=>{const viz=document.createElement('div');viz.className='chapter-viz';viz.dataset.readout=readouts[section.id]||'FIELD / ACTIVE';let html='<div class="viz-halo"></div>';for(let i=0;i<9;i++){const x=12+((i*29+si*13)%82),y=12+((i*47+si*19)%76),w=20+((i*17)%48),rot=((i*31)%150)-75;html+=`<i class="viz-node" style="--x:${x}%;--y:${y}%;--w:${w}px;--r:${rot}deg;--d:-${(i*.27).toFixed(2)}s"></i>`}for(let i=0;i<22;i++){const x=(i*37+si*11)%96,y=(i*61+si*17)%92,dx=((i%5)-2)*7,dy=((i%4)-2)*6;html+=`<b class="viz-pixel" style="--x:${x}%;--y:${y}%;--dx:${dx}px;--dy:${dy}px;--d:-${(i*.13).toFixed(2)}s"></b>`}viz.innerHTML=html;section.appendChild(viz)});
+  const chapters=[...document.querySelectorAll('section[data-stage]:not(#timeline)')];
   const io=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('chapter-active',e.isIntersecting)),{rootMargin:'-24% 0px -42% 0px'});chapters.forEach(s=>io.observe(s));
   const navLinks=[...document.querySelectorAll('.nav-links a[href^="#"]')],navObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(!e.isIntersecting)return;navLinks.forEach(a=>a.removeAttribute('aria-current'));const active=document.querySelector(`.nav-links a[href="#${e.target.id}"]`);if(active)active.setAttribute('aria-current','true')}),{rootMargin:'-34% 0px -56% 0px'});chapters.forEach(s=>navObserver.observe(s));
-
-  const canvas=document.getElementById('continuum'),ctx=canvas.getContext('2d');let W=0,H=0,dpr=1,mx=.72,my=.5,tx=mx,ty=my,stage=0;
-  const count=112,points=Array.from({length:count},(_,i)=>({x:innerWidth*.75,y:innerHeight*.5,v:(i*0.61803398875)%1,s:.6+(i%4)*.35}));
-  function resize(){dpr=Math.min(devicePixelRatio,1.5);W=innerWidth;H=innerHeight;canvas.width=W*dpr;canvas.height=H*dpr;canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}resize();addEventListener('resize',resize);
-  addEventListener('pointermove',e=>{tx=e.clientX/W;ty=e.clientY/H},{passive:true});
-  function currentStage(){let best=0,dist=1e9;chapters.forEach(s=>{const b=s.getBoundingClientRect(),d=Math.abs((b.top+b.height*.5)-H*.5);if(d<dist){dist=d;best=stageById[s.id]||0}});return best}
-  function target(i,s,t){let x,y;const u=i/count,a=i*.72+t*.035;
-    if(s===0){const rad=20+u*Math.min(W,H)*.31;x=W*.76+Math.cos(a*2.3)*rad;y=H*.5+Math.sin(a*2.3)*rad*.42;}
-    else if(s===1){const layer=i%5,row=Math.floor(i/5);x=W*(.54+layer*.095);y=H*(.15+(row%23)/22*.7)+Math.sin(t*.7+i)*4;}
-    else if(s===2){const cols=14;x=W*.63+(i%cols)*13;y=H*.23+Math.floor(i/cols)*13;const wave=(Math.sin(t*2-i*.3)+1)*5;x+=wave;}
-    else if(s===3){const ring=i%4,ang=a*(1.1+ring*.08);x=W*.76+Math.cos(ang)*((ring+1)*43);y=H*.5+Math.sin(ang)*((ring+1)*18);}
-    else if(s===4){const side=i%2?1:-1;x=W*(side>0?.79:.64)+(u-.5)*W*.12;y=H*(.22+((i*37)%100)/100*.58)+side*Math.sin(u*12+t*.4)*25;}
-    else{const arm=i%3,rad=22+u*190,ang=arm*2.094+t*.14+u*2;x=W*.77+Math.cos(ang)*rad;y=H*.5+Math.sin(ang)*rad*.48;}
-    x+=(mx-.5)*18;y+=(my-.5)*12;return{x,y}}
-  let last=performance.now(),frame=0;function draw(now){const dt=Math.min(32,now-last);last=now;frame++;mx+=(tx-mx)*.025;my+=(ty-my)*.025;stage=currentStage();canvas.style.opacity=Math.max(0,Math.min(.42,(scrollY-H*.42)/(H*.38)));ctx.clearRect(0,0,W,H);const t=now/1000;
-    points.forEach((p,i)=>{const q=target(i,stage,t);p.x+=(q.x-p.x)*(.028+dt*.0008);p.y+=(q.y-p.y)*(.028+dt*.0008)});
-    ctx.lineWidth=.55;ctx.strokeStyle='rgba(168,85,247,.11)';if(stage===1){for(let i=0;i<count-5;i+=2){if(i%5<4){ctx.beginPath();ctx.moveTo(points[i].x,points[i].y);ctx.lineTo(points[i+1].x,points[i+1].y);ctx.stroke()}}}else if(stage===3){for(let i=0;i<count;i+=4){ctx.beginPath();ctx.moveTo(points[i].x,points[i].y);ctx.lineTo(points[(i+4)%count].x,points[(i+4)%count].y);ctx.stroke()}}else if(stage===5){for(let r=1;r<4;r++){ctx.beginPath();ctx.arc(W*.77,H*.5,(t*35+r*58)%230,0,Math.PI*2);ctx.strokeStyle=`rgba(202,155,255,${.16-r*.025})`;ctx.stroke()}}
-    points.forEach((p,i)=>{const pulse=.35+.65*Math.pow(Math.max(0,Math.sin(t*1.4+i*.77)),6),alpha=.15+pulse*.62;ctx.fillStyle=`rgba(${i%7===0?235:177},${i%7===0?215:112},255,${alpha})`;ctx.beginPath();ctx.arc(p.x,p.y,p.s*(.8+pulse),0,Math.PI*2);ctx.fill()});
-    requestAnimationFrame(draw)}requestAnimationFrame(draw);
 })();
 
 (function() {
