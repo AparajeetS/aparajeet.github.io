@@ -1,543 +1,297 @@
 /* ==========================================================================
-   ATELIER ENGINE — ENTRY SHUTTER + 5-MODE MATHEMATICAL CANVAS + FILTERS
+   FLUID CAUSTIC SHADER + SILK IRIS ENTRANCE + INTERACTIVE SPOTLIGHT ENGINE
    ========================================================================== */
 (function () {
   "use strict";
 
-  /* ── 1. LIVE BHUBANESWAR (IST) TELEMETRY CLOCK ── */
-  const clockEl = document.getElementById("ist-clock");
-  function updateClock() {
-    if (!clockEl) return;
-    try {
-      const now = new Date();
-      const fmt = new Intl.DateTimeFormat("en-GB", {
-        timeZone: "Asia/Kolkata",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: false
-      }).format(now);
-      clockEl.textContent = `BBI ${fmt} IST`;
-    } catch (_) {
-      clockEl.textContent = "BBI · INDIA";
+  /* ── 1. THEME PERSISTENCE (PORCELAIN DAYLIGHT <-> DEEP OCEAN NIGHT) ── */
+  const root = document.documentElement;
+  const themeBtn = document.getElementById("theme-toggle");
+  let isDark = false;
+
+  function applyTheme(dark) {
+    isDark = dark;
+    if (dark) {
+      root.setAttribute("data-theme", "dark");
+    } else {
+      root.removeAttribute("data-theme");
+    }
+    if (themeBtn) {
+      themeBtn.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+      themeBtn.innerHTML = dark
+        ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>'
+        : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
     }
   }
-  updateClock();
-  setInterval(updateClock, 1000);
 
-  /* ── 2. CHOREOGRAPHED ENTRY CALIBRATION SHUTTER ── */
-  const shutter = document.getElementById("intro-shutter");
-  const hud = document.getElementById("intro-hud");
-  const counterEl = document.getElementById("intro-counter-num");
-  const barFill = document.getElementById("intro-bar-fill");
-  const statusEl = document.getElementById("intro-status");
-  const skipBtn = document.getElementById("intro-skip");
-  const replayBtn = document.getElementById("replay-intro");
-
-  const STATUS_STEPS = [
-    "CALIBRATING COORDINATE FRAME // 20.30°N 85.82°E",
-    "LOADING GB1 C-ALPHA BACKBONE & ESM-2 TENSORS",
-    "LOCKING BENCHFLOW SIGNAL GATE // +0.108 LIFT",
-    "SIGNAL LOCKED — OPENING ARCHIVE"
-  ];
-
-  let introAnimId = null;
-
-  function finishIntro() {
-    if (introAnimId) cancelAnimationFrame(introAnimId);
-    document.body.classList.remove("intro-pending");
-    if (!shutter || !hud) return;
-    shutter.classList.add("is-opening");
-    hud.classList.add("is-hidden");
-    try {
-      sessionStorage.setItem("apara_intro_seen", "1");
-    } catch (_) {}
-    setTimeout(() => {
-      shutter.classList.add("is-hidden");
-      shutter.classList.remove("is-opening");
-      hud.classList.add("is-gone");
-    }, 900);
+  try {
+    const saved = localStorage.getItem("apara_theme");
+    if (saved === "dark") applyTheme(true);
+    else applyTheme(false);
+  } catch (_) {
+    applyTheme(false);
   }
 
-  function runIntro(force) {
-    if (!shutter || !hud) {
-      document.body.classList.remove("intro-pending");
-      return;
-    }
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem("apara_intro_seen") === "1";
-    } catch (_) {}
-
-    if (reduced || (seen && !force)) {
-      shutter.classList.add("is-hidden");
-      hud.classList.add("is-gone");
-      document.body.classList.remove("intro-pending");
-      return;
-    }
-
-    document.body.classList.add("intro-pending");
-    shutter.classList.remove("is-hidden", "is-opening");
-    hud.classList.remove("is-hidden", "is-gone");
-
-    const duration = 1350;
-    const start = performance.now();
-
-    function tick(now) {
-      const p = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - p, 3);
-      const pct = Math.round(eased * 100);
-      if (counterEl) counterEl.textContent = String(pct).padStart(3, "0");
-      if (barFill) barFill.style.transform = `scaleX(${eased.toFixed(4)})`;
-      if (statusEl) {
-        const idx = Math.min(STATUS_STEPS.length - 1, Math.floor(eased * STATUS_STEPS.length));
-        statusEl.textContent = STATUS_STEPS[idx];
-      }
-      if (p < 1) {
-        introAnimId = requestAnimationFrame(tick);
-      } else {
-        setTimeout(finishIntro, 140);
-      }
-    }
-    introAnimId = requestAnimationFrame(tick);
-  }
-
-  if (skipBtn) skipBtn.addEventListener("click", finishIntro);
-  window.addEventListener("keydown", (e) => {
-    if ((e.key === "Escape" || e.key === "Enter") && shutter && !shutter.classList.contains("is-hidden")) {
-      finishIntro();
-    }
-  });
-  if (replayBtn) {
-    replayBtn.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      runIntro(true);
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      const next = !isDark;
+      applyTheme(next);
+      try {
+        localStorage.setItem("apara_theme", next ? "dark" : "light");
+      } catch (_) {}
     });
   }
 
-  runIntro(false);
+  /* ── 2. NON-COUNTDOWN FLUID IRIS & BLUR-UNFOLD ENTRY ── */
+  const curtain = document.getElementById("iris-curtain");
+  const replayBtn = document.getElementById("replay-intro");
 
-  /* ── 3. ARCHIVE CATEGORY FILTER (WORK.HTML) ── */
-  const filterBtns = document.querySelectorAll("[data-filter]");
-  const filterCountEl = document.getElementById("filter-count");
-  if (filterBtns.length) {
-    const rows = document.querySelectorAll(".specimen-row[data-cat]");
-    filterBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const cat = btn.getAttribute("data-filter");
-        filterBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
-        let shown = 0;
-        rows.forEach((row) => {
-          const cats = (row.getAttribute("data-cat") || "").split(" ");
-          const match = cat === "all" || cats.includes(cat);
-          row.classList.toggle("is-filtered-out", !match);
-          if (match) shown++;
+  function playEntrance(force) {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem("apara_iris_seen") === "1";
+    } catch (_) {}
+
+    if (reduced || !curtain || (seen && !force)) {
+      if (curtain) curtain.classList.add("is-gone");
+      document.body.classList.add("is-ready");
+      return;
+    }
+
+    document.body.classList.remove("is-ready");
+    curtain.classList.remove("is-gone", "is-open");
+
+    // Trigger orb bloom & iris open smoothly without any numbers/countdown
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        curtain.classList.add("is-open");
+        document.body.classList.add("is-ready");
+        try {
+          sessionStorage.setItem("apara_iris_seen", "1");
+        } catch (_) {}
+      }, 260);
+
+      setTimeout(() => {
+        curtain.classList.add("is-gone");
+      }, 1450);
+    });
+  }
+
+  if (replayBtn) {
+    replayBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (curtain) {
+        // Reset orb animation cleanly
+        const orb = curtain.querySelector(".iris-orb");
+        if (orb) {
+          orb.style.animation = "none";
+          void orb.offsetWidth;
+          orb.style.animation = "";
+        }
+      }
+      playEntrance(true);
+    });
+  }
+
+  playEntrance(false);
+
+  /* ── 3. CURSOR-REACTIVE SOFT SPOTLIGHT ON GLASS CARDS ── */
+  document.addEventListener("pointermove", (e) => {
+    const cards = document.querySelectorAll(".glass-panel");
+    cards.forEach((card) => {
+      const r = card.getBoundingClientRect();
+      if (
+        e.clientX >= r.left - 120 &&
+        e.clientX <= r.right + 120 &&
+        e.clientY >= r.top - 120 &&
+        e.clientY <= r.bottom + 120
+      ) {
+        card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+        card.style.setProperty("--my", `${e.clientY - r.top}px`);
+      }
+    });
+  }, { passive: true });
+
+  /* ── 4. CATEGORY FILTER CHIPS (WORK.HTML) ── */
+  const filterChips = document.querySelectorAll("[data-filter]");
+  const filterMeta = document.getElementById("filter-meta");
+  if (filterChips.length) {
+    const cards = document.querySelectorAll("[data-cat]");
+    filterChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const cat = chip.getAttribute("data-filter");
+        filterChips.forEach((c) => c.classList.toggle("is-active", c === chip));
+        let count = 0;
+        cards.forEach((card) => {
+          const cats = (card.getAttribute("data-cat") || "").split(" ");
+          const show = cat === "all" || cats.includes(cat);
+          card.classList.toggle("is-hidden-card", !show);
+          if (show) count++;
         });
-        if (filterCountEl) filterCountEl.textContent = `SHOWING ${String(shown).padStart(2, "0")} / ${String(rows.length).padStart(2, "0")}`;
+        if (filterMeta) {
+          filterMeta.textContent = `Showing ${count} of ${cards.length} projects`;
+        }
       });
     });
   }
 
-  /* ── 4. MULTI-MODE GENERATIVE MATHEMATICAL SCULPTURE CANVAS ── */
-  const canvas = document.getElementById("atelier-canvas");
+  /* ── 5. GPU WEBGL DOMAIN-WARPED IRIDESCENT SILK CAUSTICS ── */
+  const canvas = document.getElementById("fluid-stage");
   if (!canvas) return;
-  const ctx = canvas.getContext("2d");
-  const modeReadout = document.getElementById("canvas-mode-label");
-  const coordReadout = document.getElementById("canvas-coord-label");
-  const modeBtns = document.querySelectorAll("[data-canvas-mode]");
+  const gl = canvas.getContext("webgl", { alpha: false, antialias: false, depth: false });
+  if (!gl) return;
 
-  const MODE_META = {
-    attractor: "MODE 00 // LORENZ-CLIFFORD PHASE FIELD",
-    protein: "MODE 01 // GB1 55-RESIDUE Cα + G9L↔L12G ARC",
-    signal: "MODE 02 // MULTI-DETRENDER TRANSIT SIGNAL GATE",
-    phason: "MODE 03 // QUASICRYSTAL PHASON LATTICE",
-    organoid: "MODE 04 // DAY-30 ORGANOID CONTOUR + MEA SPIKES"
-  };
+  const vertSrc = `
+    attribute vec2 a_pos;
+    void main() {
+      gl_Position = vec4(a_pos, 0.0, 1.0);
+    }
+  `;
 
-  let activeMode = canvas.getAttribute("data-default-mode") || "attractor";
-  let W = 0, H = 0, dpr = 1;
-  let pointer = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 };
+  const fragSrc = `
+    precision highp float;
+    uniform vec2 u_res;
+    uniform vec2 u_mouse;
+    uniform float u_time;
+    uniform float u_dark;
 
-  function setMode(mode) {
-    if (!MODE_META[mode]) return;
-    activeMode = mode;
-    if (modeReadout) modeReadout.textContent = MODE_META[mode];
-    modeBtns.forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-canvas-mode") === mode));
+    float hash(vec2 p) {
+      p = fract(p * vec2(123.34, 456.21));
+      p += dot(p, p + 45.32);
+      return fract(p.x * p.y);
+    }
+
+    float noise(vec2 p) {
+      vec2 i = floor(p);
+      vec2 f = fract(p);
+      vec2 u = f * f * (3.0 - 2.0 * f);
+      return mix(
+        mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
+        mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+        u.y
+      );
+    }
+
+    float fbm(vec2 p) {
+      float v = 0.0;
+      float a = 0.5;
+      mat2 rot = mat2(0.80, 0.60, -0.60, 0.80);
+      for (int i = 0; i < 5; i++) {
+        v += a * noise(p);
+        p = rot * p * 2.02 + vec2(1.7, 9.2);
+        a *= 0.5;
+      }
+      return v;
+    }
+
+    void main() {
+      vec2 uv = gl_FragCoord.xy / u_res.xy;
+      vec2 p = (gl_FragCoord.xy - 0.5 * u_res.xy) / min(u_res.x, u_res.y);
+      vec2 m = (u_mouse - 0.5) * vec2(u_res.x / min(u_res.x, u_res.y), 1.0);
+
+      float distM = length(p - m);
+      vec2 ripple = (p - m) * exp(-distM * 3.2) * 0.22;
+
+      float t = u_time * 0.14;
+      vec2 q = vec2(
+        fbm(p * 1.45 + ripple + vec2(0.0, t)),
+        fbm(p * 1.45 - ripple + vec2(5.2, 1.3 - t * 0.8))
+      );
+
+      vec2 r = vec2(
+        fbm(p * 1.6 + 3.2 * q + vec2(1.7 + t * 0.6, 9.2)),
+        fbm(p * 1.6 + 3.2 * q + vec2(8.3, 2.8 - t * 0.5))
+      );
+
+      float f = fbm(p * 1.3 + 2.6 * r);
+      float caustic = smoothstep(0.42, 0.88, f) * smoothstep(0.15, 0.78, length(q));
+
+      // Daylight Porcelain & Ocean Mist palette
+      vec3 lightBase = vec3(0.965, 0.976, 0.988);
+      vec3 lightTeal = vec3(0.760, 0.945, 0.935);
+      vec3 lightSky  = vec3(0.745, 0.885, 0.992);
+      vec3 lightMist = vec3(0.855, 0.895, 0.985);
+
+      vec3 colLight = mix(lightBase, lightSky, clamp(f * f * 1.45, 0.0, 1.0));
+      colLight = mix(colLight, lightTeal, clamp(length(q) * 0.62, 0.0, 1.0));
+      colLight = mix(colLight, lightMist, clamp(r.y * 0.45, 0.0, 1.0));
+      colLight += vec3(0.03, 0.055, 0.065) * caustic;
+
+      // Deep Ocean Sapphire Night palette
+      vec3 darkBase = vec3(0.024, 0.047, 0.090);
+      vec3 darkTeal = vec3(0.045, 0.310, 0.345);
+      vec3 darkSky  = vec3(0.035, 0.225, 0.415);
+      vec3 darkGlow = vec3(0.110, 0.520, 0.620);
+
+      vec3 colDark = mix(darkBase, darkSky, clamp(f * f * 1.5, 0.0, 1.0));
+      colDark = mix(colDark, darkTeal, clamp(length(q) * 0.7, 0.0, 1.0));
+      colDark += darkGlow * caustic * 0.42;
+
+      vec3 col = mix(colLight, colDark, u_dark);
+
+      // Anti-banding micro-dither
+      float grain = (hash(gl_FragCoord.xy + fract(u_time)) - 0.5) * (1.5 / 255.0);
+      gl_FragColor = vec4(col + grain, 1.0);
+    }
+  `;
+
+  function compile(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
   }
 
-  modeBtns.forEach((btn) => {
-    btn.addEventListener("click", () => setMode(btn.getAttribute("data-canvas-mode")));
-  });
+  const prog = gl.createProgram();
+  gl.attachShader(prog, compile(gl.VERTEX_SHADER, vertSrc));
+  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fragSrc));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
 
-  document.querySelectorAll("[data-hover-mode]").forEach((row) => {
-    row.addEventListener("mouseenter", () => setMode(row.getAttribute("data-hover-mode")));
-  });
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
+
+  const locPos = gl.getAttribLocation(prog, "a_pos");
+  gl.enableVertexAttribArray(locPos);
+  gl.vertexAttribPointer(locPos, 2, gl.FLOAT, false, 0, 0);
+
+  const uRes = gl.getUniformLocation(prog, "u_res");
+  const uMouse = gl.getUniformLocation(prog, "u_mouse");
+  const uTime = gl.getUniformLocation(prog, "u_time");
+  const uDark = gl.getUniformLocation(prog, "u_dark");
+
+  let mx = 0.62, my = 0.68, tx = 0.62, ty = 0.68;
+  let darkBlend = isDark ? 1.0 : 0.0;
 
   function resize() {
-    const rect = canvas.parentElement.getBoundingClientRect();
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = Math.max(260, rect.width);
-    H = Math.max(240, rect.height);
-    canvas.width = W * dpr;
-    canvas.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+    canvas.width = Math.floor(window.innerWidth * dpr);
+    canvas.height = Math.floor(window.innerHeight * dpr);
+    gl.viewport(0, 0, canvas.width, canvas.height);
   }
   resize();
   window.addEventListener("resize", resize);
 
-  canvas.parentElement.addEventListener("pointermove", (e) => {
-    const rect = canvas.getBoundingClientRect();
-    pointer.tx = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-    pointer.ty = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
-    if (coordReadout) {
-      coordReadout.textContent = `X:${pointer.tx.toFixed(2)} Y:${pointer.ty.toFixed(2)}`;
-    }
-  });
+  window.addEventListener("pointermove", (e) => {
+    tx = e.clientX / Math.max(1, window.innerWidth);
+    ty = 1.0 - e.clientY / Math.max(1, window.innerHeight);
+  }, { passive: true });
 
-  /* Precompute 55-residue GB1 beta-grasp-like 3D C-alpha fold (sheet + helix + sheet) */
-  const gb1Nodes = [];
-  for (let i = 0; i < 55; i++) {
-    const u = i / 54;
-    let x, y, z;
-    if (i < 18) {
-      // Beta hairpin 1 (sites 2..19 — includes G9 at idx 7 and L12 at idx 10!)
-      const s = i / 17;
-      const strand = i < 9 ? (i / 8) : (1 - (i - 9) / 8);
-      x = (strand - 0.5) * 1.55;
-      y = (i < 9 ? -0.52 : -0.18) + Math.sin(s * Math.PI) * 0.08;
-      z = Math.sin(i * 1.1) * 0.18 - 0.25;
-    } else if (i < 34) {
-      // Alpha helix (sites 20..35)
-      const h = (i - 18) / 15;
-      const ang = (i - 18) * 1.72;
-      x = (0.5 - h) * 1.45;
-      y = 0.22 + Math.cos(ang) * 0.28;
-      z = 0.34 + Math.sin(ang) * 0.28;
-    } else {
-      // Beta hairpin 2 (sites 36..56)
-      const strand = i < 45 ? ((i - 34) / 10) : (1 - (i - 45) / 9);
-      x = (strand - 0.5) * 1.5;
-      y = i < 45 ? 0.56 : 0.22;
-      z = -0.3 + Math.cos(i * 0.9) * 0.16;
-    }
-    gb1Nodes.push({ x, y, z, idx: i + 2 });
+  const tStart = performance.now();
+  function render(now) {
+    mx += (tx - mx) * 0.05;
+    my += (ty - my) * 0.05;
+    const targetDark = isDark ? 1.0 : 0.0;
+    darkBlend += (targetDark - darkBlend) * 0.08;
+
+    gl.uniform2f(uRes, canvas.width, canvas.height);
+    gl.uniform2f(uMouse, mx, my);
+    gl.uniform1f(uTime, (now - tStart) * 0.001);
+    gl.uniform1f(uDark, darkBlend);
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+    requestAnimationFrame(render);
   }
-
-  /* Precompute Attractor Ribbon Particles */
-  const particles = Array.from({ length: 150 }, (_, i) => ({
-    ang: (i / 150) * Math.PI * 2,
-    rad: 0.22 + (i % 13) * 0.055,
-    phase: i * 0.37,
-    speed: 0.35 + (i % 7) * 0.08
-  }));
-
-  function drawGridOverlay() {
-    ctx.strokeStyle = "rgba(242, 239, 233, 0.045)";
-    ctx.lineWidth = 1;
-    const step = 48;
-    ctx.beginPath();
-    for (let x = step; x < W; x += step) {
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, H);
-    }
-    for (let y = step; y < H; y += step) {
-      ctx.moveTo(0, y);
-      ctx.lineTo(W, y);
-    }
-    ctx.stroke();
-
-    // Subtle crosshair at pointer
-    const px = pointer.x * W;
-    const py = pointer.y * H;
-    ctx.strokeStyle = "rgba(228, 168, 74, 0.18)";
-    ctx.beginPath();
-    ctx.moveTo(px - 10, py);
-    ctx.lineTo(px + 10, py);
-    ctx.moveTo(px, py - 10);
-    ctx.lineTo(px, py + 10);
-    ctx.stroke();
-  }
-
-  function renderAttractor(t) {
-    const cx = W * 0.5;
-    const cy = H * 0.5;
-    const scale = Math.min(W, H) * 0.36;
-    const tiltX = (pointer.y - 0.5) * 1.4;
-    const tiltY = (pointer.x - 0.5) * 1.8;
-
-    for (let k = 0; k < particles.length; k++) {
-      const p = particles[k];
-      ctx.beginPath();
-      for (let s = 0; s < 14; s++) {
-        const ts = t * 0.55 * p.speed - s * 0.045 + p.phase;
-        const x3 = Math.sin(ts * 1.3 + tiltY) * Math.cos(ts * 0.7 + p.ang);
-        const y3 = Math.sin(ts * 0.9 - p.ang) * Math.cos(ts * 1.6 + tiltX);
-        const z3 = Math.cos(ts * 1.1 + p.ang);
-        const persp = 1 / (2.2 - z3 * 0.55);
-        const sx = cx + x3 * scale * 1.65 * persp;
-        const sy = cy + y3 * scale * 1.55 * persp;
-        if (s === 0) ctx.moveTo(sx, sy);
-        else ctx.lineTo(sx, sy);
-      }
-      if (k % 9 === 0) ctx.strokeStyle = "rgba(235, 90, 60, 0.55)";
-      else if (k % 5 === 0) ctx.strokeStyle = "rgba(62, 207, 178, 0.45)";
-      else ctx.strokeStyle = "rgba(228, 168, 74, 0.34)";
-      ctx.lineWidth = k % 9 === 0 ? 1.5 : 1;
-      ctx.stroke();
-    }
-  }
-
-  function renderProtein(t) {
-    const cx = W * 0.5;
-    const cy = H * 0.5;
-    const scale = Math.min(W, H) * 0.38;
-    const ry = t * 0.48 + (pointer.x - 0.5) * 2.4;
-    const rx = 0.35 + (pointer.y - 0.5) * 1.6;
-    const cosY = Math.cos(ry), sinY = Math.sin(ry);
-    const cosX = Math.cos(rx), sinX = Math.sin(rx);
-
-    const proj = gb1Nodes.map((n) => {
-      const x1 = n.x * cosY - n.z * sinY;
-      const z1 = n.x * sinY + n.z * cosY;
-      const y2 = n.y * cosX - z1 * sinX;
-      const z2 = n.y * sinX + z1 * cosX;
-      const p = 1.65 / (2.4 - z2 * 0.65);
-      return { x: cx + x1 * scale * p, y: cy + y2 * scale * p, z: z2, raw: n };
-    });
-
-    // Contact chords
-    ctx.lineWidth = 0.75;
-    for (let i = 0; i < proj.length; i++) {
-      for (let j = i + 3; j < proj.length; j++) {
-        const dx = gb1Nodes[i].x - gb1Nodes[j].x;
-        const dy = gb1Nodes[i].y - gb1Nodes[j].y;
-        const dz = gb1Nodes[i].z - gb1Nodes[j].z;
-        const dist = Math.hypot(dx, dy, dz);
-        if (dist < 0.52) {
-          ctx.strokeStyle = "rgba(242, 239, 233, 0.09)";
-          ctx.beginPath();
-          ctx.moveTo(proj[i].x, proj[i].y);
-          ctx.lineTo(proj[j].x, proj[j].y);
-          ctx.stroke();
-        }
-      }
-    }
-
-    // Backbone trace
-    ctx.strokeStyle = "rgba(228, 168, 74, 0.85)";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    proj.forEach((pt, idx) => {
-      if (idx === 0) ctx.moveTo(pt.x, pt.y);
-      else ctx.lineTo(pt.x, pt.y);
-    });
-    ctx.stroke();
-
-    // Compensatory pair highlight: G9 (idx 7) <-> L12 (idx 10)
-    const g9 = proj[7], l12 = proj[10];
-    const pulse = 0.5 + 0.5 * Math.sin(t * 3.5);
-    ctx.strokeStyle = `rgba(62, 207, 178, ${0.65 + 0.35 * pulse})`;
-    ctx.lineWidth = 2.2;
-    ctx.setLineDash([4, 3]);
-    ctx.beginPath();
-    ctx.moveTo(g9.x, g9.y);
-    ctx.lineTo(l12.x, l12.y);
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    proj.forEach((pt, idx) => {
-      const isPair = idx === 7 || idx === 10;
-      ctx.fillStyle = isPair ? "#3ECFB2" : (idx >= 18 && idx < 34 ? "#EB5A3C" : "#F2EFE9");
-      ctx.beginPath();
-      ctx.arc(pt.x, pt.y, isPair ? 5.2 : 2.5, 0, Math.PI * 2);
-      ctx.fill();
-    });
-
-    ctx.font = "500 10px 'JetBrains Mono', monospace";
-    ctx.fillStyle = "#3ECFB2";
-    ctx.fillText("G9L", g9.x + 8, g9.y - 6);
-    ctx.fillText("L12G (RESCUE 0.529)", l12.x + 8, l12.y + 12);
-  }
-
-  function renderSignal(t) {
-    const padX = W * 0.09;
-    const midTop = H * 0.36;
-    const midBot = H * 0.7;
-    const spanW = W - padX * 2;
-
-    // Upper trace: phase-folded transit dip
-    ctx.strokeStyle = "rgba(228, 168, 74, 0.85)";
-    ctx.lineWidth = 1.8;
-    ctx.beginPath();
-    for (let i = 0; i <= 180; i++) {
-      const u = i / 180;
-      const x = padX + u * spanW;
-      const center = 0.5 + (pointer.x - 0.5) * 0.25;
-      const dip = Math.exp(-Math.pow((u - center) / 0.045, 4)) * 46;
-      const noise = Math.sin(u * 43 + t * 2.4) * 3.2 + Math.cos(u * 97 - t * 1.7) * 2.1;
-      const y = midTop + dip + noise;
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    ctx.stroke();
-
-    // Lower trace: multi-detrender box-least-squares periodogram
-    const bars = 68;
-    for (let i = 0; i < bars; i++) {
-      const u = i / (bars - 1);
-      const x = padX + u * spanW;
-      const isTruePeak = i === 42;
-      const isAlias = i === 21;
-      let h = 10 + Math.abs(Math.sin(i * 1.9 + t * 0.8)) * 18;
-      if (isTruePeak) h = 84 + Math.sin(t * 3) * 6;
-      if (isAlias) h = 44;
-      ctx.fillStyle = isTruePeak ? "#3ECFB2" : (isAlias ? "rgba(235, 90, 60, 0.65)" : "rgba(242, 239, 233, 0.22)");
-      ctx.fillRect(x - 2, midBot - h, 4, h);
-      if (isTruePeak) {
-        ctx.font = "500 10px 'JetBrains Mono', monospace";
-        ctx.fillStyle = "#3ECFB2";
-        ctx.fillText("LOCKED PEAK", x - 34, midBot - h - 10);
-      }
-      if (isAlias) {
-        ctx.font = "500 9px 'JetBrains Mono', monospace";
-        ctx.fillStyle = "#EB5A3C";
-        ctx.fillText("ALIAS VETO", x - 28, midBot - h - 8);
-      }
-    }
-  }
-
-  function renderPhason(t) {
-    const cx = W * 0.5;
-    const cy = H * 0.5;
-    const rings = 5;
-    const symmetry = 10;
-    const maxR = Math.min(W, H) * 0.39;
-    const shift = (pointer.x - 0.5) * 0.65 + t * 0.15;
-
-    for (let r = 1; r <= rings; r++) {
-      const rad = (r / rings) * maxR;
-      const pts = [];
-      for (let k = 0; k < symmetry; k++) {
-        const ang = (k / symmetry) * Math.PI * 2 + shift * (r % 2 === 0 ? 1 : -0.7);
-        const phasonFlip = Math.sin(t * 1.6 + k * 1.257 + r + pointer.y * 4) * 8;
-        pts.push({
-          x: cx + Math.cos(ang) * (rad + phasonFlip),
-          y: cy + Math.sin(ang) * (rad + phasonFlip)
-        });
-      }
-      ctx.strokeStyle = r % 2 === 0 ? "rgba(228, 168, 74, 0.5)" : "rgba(62, 207, 178, 0.35)";
-      ctx.lineWidth = 1.1;
-      ctx.beginPath();
-      pts.forEach((p, idx) => {
-        if (idx === 0) ctx.moveTo(p.x, p.y);
-        else ctx.lineTo(p.x, p.y);
-      });
-      ctx.closePath();
-      ctx.stroke();
-
-      // Star chords
-      ctx.strokeStyle = "rgba(235, 90, 60, 0.22)";
-      ctx.beginPath();
-      for (let k = 0; k < symmetry; k++) {
-        const nxt = pts[(k + 3) % symmetry];
-        ctx.moveTo(pts[k].x, pts[k].y);
-        ctx.lineTo(nxt.x, nxt.y);
-      }
-      ctx.stroke();
-
-      pts.forEach((p) => {
-        ctx.fillStyle = "#F2EFE9";
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
-        ctx.fill();
-      });
-    }
-  }
-
-  function renderOrganoid(t) {
-    const cx = W * 0.42;
-    const cy = H * 0.5;
-    const baseR = Math.min(W, H) * 0.25;
-
-    // Ground truth manual contour vs Otsu contour
-    for (let layer = 0; layer < 2; layer++) {
-      ctx.beginPath();
-      for (let i = 0; i <= 120; i++) {
-        const a = (i / 120) * Math.PI * 2;
-        const lobe =
-          Math.sin(a * 3 + t * 0.5) * 11 +
-          Math.cos(a * 5 - t * 0.35) * 6 +
-          Math.sin(a * 8 + pointer.x * 5) * 3;
-        const r = baseR + lobe - layer * 7;
-        const x = cx + Math.cos(a) * r;
-        const y = cy + Math.sin(a) * r * 0.92;
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.closePath();
-      if (layer === 0) {
-        ctx.fillStyle = "rgba(228, 168, 74, 0.08)";
-        ctx.fill();
-        ctx.strokeStyle = "rgba(228, 168, 74, 0.85)";
-        ctx.lineWidth = 1.8;
-        ctx.stroke();
-      } else {
-        ctx.setLineDash([4, 4]);
-        ctx.strokeStyle = "#3ECFB2";
-        ctx.lineWidth = 1.4;
-        ctx.stroke();
-        ctx.setLineDash([]);
-      }
-    }
-
-    // MEA 8-channel spike raster on right side
-    const rx = W * 0.72;
-    const rw = W * 0.21;
-    ctx.font = "500 9px 'JetBrains Mono', monospace";
-    ctx.fillStyle = "#E4A84A";
-    ctx.fillText("DICE 0.963 // MEA", rx, cy - baseR - 10);
-
-    for (let ch = 0; ch < 6; ch++) {
-      const y = cy - baseR * 0.75 + ch * (baseR * 0.3);
-      ctx.strokeStyle = "rgba(242, 239, 233, 0.14)";
-      ctx.beginPath();
-      ctx.moveTo(rx, y);
-      ctx.lineTo(rx + rw, y);
-      ctx.stroke();
-
-      for (let s = 0; s < 9; s++) {
-        const phase = ((s * 0.13 + ch * 0.19 + t * 0.22) % 1);
-        const fire = Math.sin(s * 7.3 + ch * 3.1) > 0.15;
-        if (fire) {
-          const sx = rx + phase * rw;
-          ctx.strokeStyle = ch % 2 === 0 ? "#3ECFB2" : "#EB5A3C";
-          ctx.lineWidth = 1.4;
-          ctx.beginPath();
-          ctx.moveTo(sx, y - 6);
-          ctx.lineTo(sx, y + 6);
-          ctx.stroke();
-        }
-      }
-    }
-  }
-
-  const t0 = performance.now();
-  function animate(now) {
-    const t = (now - t0) / 1000;
-    pointer.x += (pointer.tx - pointer.x) * 0.08;
-    pointer.y += (pointer.ty - pointer.y) * 0.08;
-
-    ctx.clearRect(0, 0, W, H);
-    drawGridOverlay();
-
-    if (activeMode === "protein") renderProtein(t);
-    else if (activeMode === "signal") renderSignal(t);
-    else if (activeMode === "phason") renderPhason(t);
-    else if (activeMode === "organoid") renderOrganoid(t);
-    else renderAttractor(t);
-
-    requestAnimationFrame(animate);
-  }
-  requestAnimationFrame(animate);
+  requestAnimationFrame(render);
 })();

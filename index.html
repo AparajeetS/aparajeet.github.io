@@ -3,280 +3,226 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aparajeet Shadangi — ML, Scientific Software & Computational Science</title>
-  <meta name="description" content="Aparajeet Shadangi — Machine Learning, Scientific Software, Computational Biology & Physics. Founder of Phason Labs, $5,000 Kaggle BenchFlow 1st Place, Emergent Ventures Grantee.">
+  <title>Aparajeet Shadangi — Machine Learning, Scientific Software &amp; Computational Science</title>
+  <meta name="description" content="Aparajeet Shadangi — Machine Learning, Drug-Discovery Modeling, LLM Reliability &amp; Scientific Python Software. Founder of Phason Labs, $5,000 Kaggle BenchFlow 1st Place, Emergent Ventures Grantee.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body class="intro-pending">
+<body>
 
-  <!-- CHOREOGRAPHED CALIBRATION SHUTTER -->
-  <div class="intro-shutter" id="intro-shutter" aria-hidden="true">
-    <div class="shutter-half shutter-top"></div>
-    <div class="shutter-half shutter-bottom"></div>
-  </div>
-  <div class="intro-hud" id="intro-hud" aria-hidden="true">
-    <span class="intro-cross tl"></span>
-    <span class="intro-cross tr"></span>
-    <span class="intro-cross bl"></span>
-    <span class="intro-cross br"></span>
-    <div class="intro-hud-top">
-      <span>APARAJEET SHADANGI // ATELIER v2.6</span>
-      <button type="button" class="intro-skip" id="intro-skip">SKIP INTRO [ESC]</button>
-    </div>
-    <div class="intro-center">
-      <div class="intro-counter"><strong id="intro-counter-num">000</strong><span>%</span></div>
-      <div class="intro-bar-track"><div class="intro-bar-fill" id="intro-bar-fill"></div></div>
-      <div class="intro-status" id="intro-status">CALIBRATING COORDINATE FRAME // 20.30°N 85.82°E</div>
-    </div>
-    <div class="intro-hud-bottom">
-      <span>BHUBANESWAR · INDIA</span>
-      <span>ML · BIO · SCIENTIFIC SOFTWARE</span>
-    </div>
+  <!-- GPU WEBGL FLUID CAUSTIC SHADER BACKGROUND -->
+  <canvas id="fluid-stage" aria-hidden="true"></canvas>
+  <div class="ambient-veil" aria-hidden="true"></div>
+
+  <!-- NON-COUNTDOWN OPTICAL IRIS ENTRANCE -->
+  <div class="iris-curtain" id="iris-curtain" aria-hidden="true">
+    <div class="iris-orb"></div>
   </div>
 
-  <!-- ARCHITECTURAL SITE FRAME -->
-  <div class="site-frame">
+  <div class="page-shell">
 
-    <!-- TOP NAVIGATION RAIL -->
-    <header class="top-bar">
-      <a href="index.html" class="brand-mark">
-        <span class="brand-glyph"></span>
-        <span>APARAJEET SHADANGI</span>
+    <!-- FLOATING FROSTED NAVIGATION PILL -->
+    <header class="glass-nav choreo" style="--d: 40ms;">
+      <a href="index.html" class="nav-brand">
+        <span class="brand-orb"></span>
+        <span>Aparajeet Shadangi</span>
       </a>
-      <nav class="nav-tabs" aria-label="Primary">
-        <a href="index.html" class="nav-tab is-active">01 / INDEX</a>
-        <a href="work.html" class="nav-tab">02 / ALL WORK [11]</a>
-        <a href="https://aparajeets.github.io/phason-labs/" target="_blank" rel="noopener" class="nav-tab">PHASON LABS ↗</a>
+      <nav class="nav-center" aria-label="Primary">
+        <a href="index.html" class="nav-pill is-active">Overview</a>
+        <a href="work.html" class="nav-pill">All Work (11)</a>
+        <a href="https://aparajeets.github.io/phason-labs/" target="_blank" rel="noopener" class="nav-pill">Phason Labs ↗</a>
       </nav>
-      <div class="top-meta">
-        <span id="ist-clock" class="hide-mobile">BBI IST</span>
-        <a href="resume.pdf" target="_blank" rel="noopener" class="resume-cta">RESUME PDF ↗</a>
+      <div class="nav-right">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme"></button>
+        <a href="resume.pdf" target="_blank" rel="noopener" class="resume-pill">Resume PDF ↗</a>
       </div>
     </header>
 
-    <!-- KINETIC METRIC TICKER -->
-    <div class="ticker-wrap" aria-hidden="true">
-      <div class="ticker-track">
-        <div class="ticker-item">
-          <span><b>1ST PLACE ($5,000)</b> BENCHFLOW KAGGLE HACKATHON</span><span class="ticker-sep">✦</span>
-          <span><b>EMERGENT VENTURES</b> GRANTEE (2026)</span><span class="ticker-sep">✦</span>
-          <span><b>PR #1048 MERGED</b> LLMS-FROM-SCRATCH (100K+★)</span><span class="ticker-sep">✦</span>
-          <span><b>520,316</b> GB1 PROTEIN DOUBLE MUTANTS BENCHMARKED</span><span class="ticker-sep">✦</span>
-          <span><b>2 PYPI PACKAGES</b> TRAINTOOLS &amp; MBE-EVAL</span><span class="ticker-sep">✦</span>
-          <span><b>0.963 DICE</b> BRAIN ORGANOID DRUG-SCREENING</span><span class="ticker-sep">✦</span>
-        </div>
-        <div class="ticker-item">
-          <span><b>1ST PLACE ($5,000)</b> BENCHFLOW KAGGLE HACKATHON</span><span class="ticker-sep">✦</span>
-          <span><b>EMERGENT VENTURES</b> GRANTEE (2026)</span><span class="ticker-sep">✦</span>
-          <span><b>PR #1048 MERGED</b> LLMS-FROM-SCRATCH (100K+★)</span><span class="ticker-sep">✦</span>
-          <span><b>520,316</b> GB1 PROTEIN DOUBLE MUTANTS BENCHMARKED</span><span class="ticker-sep">✦</span>
-          <span><b>2 PYPI PACKAGES</b> TRAINTOOLS &amp; MBE-EVAL</span><span class="ticker-sep">✦</span>
-          <span><b>0.963 DICE</b> BRAIN ORGANOID DRUG-SCREENING</span><span class="ticker-sep">✦</span>
-        </div>
+    <!-- HERO -->
+    <section class="hero-section">
+      <div class="choreo" style="--d: 120ms;">
+        <h1 class="hero-title">Aparajeet <span class="fluid-tint">Shadangi</span></h1>
       </div>
-    </div>
+      <p class="hero-subtitle choreo" style="--d: 190ms;">
+        Machine Learning, Scientific Software &amp; Computational Science &middot; Bhubaneswar, India
+      </p>
 
-    <!-- HERO SPLIT: MINIMALIST BULLETS + MAXIMALIST INTERACTIVE SCULPTURE -->
-    <section class="hero-grid">
-      <div class="hero-copy-col">
-        <div>
-          <div class="coord-tag">
-            <span>20.2961° N, 85.8245° E · BHUBANESWAR</span>
-            <span>SIGNAL // ACTIVE</span>
-          </div>
-          <h1 class="kinetic-headline">
-            <span class="kinetic-line"><span>APARAJEET</span></span>
-            <span class="kinetic-line"><span class="outline-stroke">SHADANGI</span></span>
-          </h1>
+      <div class="hero-bento choreo" style="--d: 260ms;">
+        <!-- Minimalist Snapshot Bullets -->
+        <div class="glass-panel">
+          <div class="panel-heading">At a Glance</div>
+          <ul class="clean-bullets">
+            <li><strong>Research &amp; Engineering:</strong> Biomolecular &amp; drug-discovery ML, LLM reliability, PyTorch/CUDA diagnostics, and numerical modeling.</li>
+            <li><strong>Education:</strong> Integrated MSc in Biotechnology (Year 1 of 5), Siksha &lsquo;O&rsquo; Anusandhan University (2026–2031).</li>
+            <li><strong>Recognition:</strong> <strong>1st Place ($5,000 Prize)</strong> in the Kaggle BenchFlow Hackathon &amp; <strong>Emergent Ventures</strong> Grantee (Mercatus Center).</li>
+            <li><strong>Open Source &amp; Lab:</strong> Founder of <a href="https://aparajeets.github.io/phason-labs/" target="_blank" rel="noopener" class="text-link">Phason Labs ↗</a> &middot; Merged GPT-2 KV-cache fix in <code>LLMs-from-scratch</code> (100k+★, <a href="https://github.com/rasbt/LLMs-from-scratch/pull/1048" target="_blank" rel="noopener" class="text-link">PR #1048 ↗</a>).</li>
+          </ul>
         </div>
 
-        <ul class="signal-bullets">
-          <li><strong>Focus:</strong> Machine learning, biomolecular &amp; drug-discovery modeling, LLM reliability, and scientific Python software.</li>
-          <li><strong>Education:</strong> Integrated MSc Biotechnology (Year 1 of 5), Siksha &lsquo;O&rsquo; Anusandhan University <span class="accent-num">[2026–2031]</span>.</li>
-          <li><strong>Awards &amp; Backing:</strong> <span class="accent-num">1st Place ($5,000)</span> Kaggle BenchFlow Hackathon &middot; <strong>Emergent Ventures</strong> Grantee (Mercatus Center).</li>
-          <li><strong>Lab &amp; Open Source:</strong> Founder of <a href="https://aparajeets.github.io/phason-labs/" target="_blank" rel="noopener" class="inline-link">Phason Labs ↗</a> &middot; Merged GPT-2 KV-cache fix in <code>LLMs-from-scratch</code> (<span class="accent-num">100k+★</span>) <a href="https://github.com/rasbt/LLMs-from-scratch/pull/1048" target="_blank" rel="noopener" class="inline-link">PR #1048 ↗</a></li>
-        </ul>
-
-        <div class="hero-actions">
-          <a href="work.html" class="action-btn action-btn--primary">EXPLORE ALL 11 PROJECTS →</a>
-          <a href="resume.pdf" target="_blank" rel="noopener" class="action-btn">RESUME PDF ↗</a>
-          <a href="https://github.com/AparajeetS" target="_blank" rel="noopener" class="action-btn">GITHUB ↗</a>
-          <a href="https://substack.com/@aparajeetshadangi" target="_blank" rel="noopener" class="action-btn">SUBSTACK ↗</a>
+        <!-- Sculpted Proof Tiles -->
+        <div class="glass-panel">
+          <div class="panel-heading">Verified Output</div>
+          <div class="metrics-mini-grid">
+            <div class="metric-tile">
+              <span class="metric-val">$5,000</span>
+              <span class="metric-lbl">1st Place, BenchFlow Kaggle Hackathon</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-val">100k+★</span>
+              <span class="metric-lbl">Upstream PyTorch LLM fix merged (#1048)</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-val">520k</span>
+              <span class="metric-lbl">GB1 protein double mutants benchmarked</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-val">2 on PyPI</span>
+              <span class="metric-lbl">Open-source packages (traintools, mbe-eval)</span>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- INTERACTIVE GENERATIVE MATHEMATICAL CANVAS -->
-      <div class="stage-col">
-        <canvas id="atelier-canvas" data-default-mode="protein"></canvas>
-        <div class="stage-hud-top">
-          <span id="canvas-mode-label" class="mode-Readout">MODE 01 // GB1 55-RESIDUE Cα + G9L↔L12G ARC</span>
-          <span id="canvas-coord-label">INTERACTIVE · MOVE CURSOR</span>
-        </div>
-        <div class="stage-hud-bottom">
-          <span>SCULPTURE MODE:</span>
-          <div class="mode-pills" role="group" aria-label="Canvas visualization mode">
-            <button type="button" class="mode-btn" data-canvas-mode="attractor">00 FIELD</button>
-            <button type="button" class="mode-btn is-active" data-canvas-mode="protein">01 PROTEIN Cα</button>
-            <button type="button" class="mode-btn" data-canvas-mode="signal">02 SIGNAL</button>
-            <button type="button" class="mode-btn" data-canvas-mode="phason">03 PHASON</button>
-            <button type="button" class="mode-btn" data-canvas-mode="organoid">04 ORGANOID</button>
-          </div>
-        </div>
+      <div class="quick-links-row choreo" style="--d: 330ms;">
+        <a href="work.html" class="btn-primary">Browse All 11 Projects &rarr;</a>
+        <a href="resume.pdf" target="_blank" rel="noopener" class="btn-ghost">One-Page Resume ↗</a>
+        <a href="https://github.com/AparajeetS" target="_blank" rel="noopener" class="btn-ghost">GitHub ↗</a>
+        <a href="https://substack.com/@aparajeetshadangi" target="_blank" rel="noopener" class="btn-ghost">Substack ↗</a>
+        <a href="mailto:aparajeet.shadangi@proton.me" class="btn-ghost">Email ↗</a>
       </div>
     </section>
 
-    <!-- SELECTED FLAGSHIP WORK (HOVER MORPHS CANVAS) -->
-    <div class="section-band">
-      <div class="section-band-title">
-        <span class="section-idx">01 // SELECTED</span>
-        <h2>Flagship Systems &amp; Benchmarks</h2>
-      </div>
-      <span class="section-band-sub">HOVER ROW TO SWITCH SCULPTURE · <a href="work.html" class="inline-link">FULL 11-PROJECT INDEX →</a></span>
+    <!-- SELECTED HIGHLIGHTS -->
+    <div class="section-head choreo" style="--d: 380ms;">
+      <h2>Selected Work</h2>
+      <a href="work.html" class="section-more">See complete 11-project index &rarr;</a>
     </div>
 
-    <main class="specimen-list">
+    <main class="projects-stack choreo" style="--d: 430ms;">
 
-      <article class="specimen-row" data-hover-mode="protein">
-        <div class="spec-num">01</div>
-        <div class="spec-head">
-          <h3>SecondSite</h3>
-          <div class="spec-meta">
-            <span>ALPHAFOLD · ESM-2-150M · CUDA</span>
-            <span>2026</span>
+      <!-- SecondSite -->
+      <article class="glass-panel project-card">
+        <div>
+          <div class="project-top">
+            <div class="project-title-group">
+              <h3>SecondSite</h3>
+              <div class="project-sub">AlphaFold &middot; ESM-2-150M &middot; PyTorch / CUDA</div>
+            </div>
+            <span class="award-pill">Protein ML</span>
           </div>
         </div>
-        <ul class="spec-bullets">
-          <li>Benchmarked AlphaFold 3D geometry + CUDA T4 ESM-2-150M across <strong>520,316</strong> GB1 double mutants &amp; <strong>1,045</strong> contexts (<strong>33/33 tests</strong>, 5-fold site-held-out splits).</li>
-          <li>Supervised models matched single-mutant baselines (<strong>48.1% vs. 49.0%</strong> top-5 rescue); zero-shot ESM shift bidirectionally retrieved <code>G9L + L12G</code>.</li>
+        <ul class="project-bullets">
+          <li>Python package, CLI &amp; structural explorer (<strong>33/33 unit tests</strong>) across <strong>520,316</strong> GB1 double mutants &amp; <strong>1,045</strong> contexts (5-fold site-held-out splits).</li>
+          <li>Supervised AlphaFold + ESM-2-150M (CUDA T4) matched single-mutant baselines (<strong>48.1% vs. 49.0%</strong> top-5 rescue); zero-shot ESM shift recovered <code>G9L + L12G</code>.</li>
         </ul>
-        <div class="spec-links">
-          <a href="https://aparajeets.github.io/SecondSite/results/esm-150m/report.html" target="_blank" rel="noopener" class="chip-link chip-link--live">LIVE EXPLORER ↗</a>
-          <a href="https://github.com/AparajeetS/SecondSite" target="_blank" rel="noopener" class="chip-link">GITHUB ↗</a>
+        <div class="link-pills">
+          <a href="https://aparajeets.github.io/SecondSite/results/esm-150m/report.html" target="_blank" rel="noopener" class="pill-link pill-link--accent">Live Explorer ↗</a>
+          <a href="https://github.com/AparajeetS/SecondSite" target="_blank" rel="noopener" class="pill-link">GitHub ↗</a>
         </div>
       </article>
 
-      <article class="specimen-row" data-hover-mode="signal">
-        <div class="spec-num">02</div>
-        <div class="spec-head">
-          <h3>BenchFlow Verification Library</h3>
-          <div class="spec-meta">
-            <span class="spec-badge">1ST PLACE · $5,000</span>
-            <span>KAGGLE · SCIPY · ASTROPY</span>
+      <!-- OrganoidLens -->
+      <article class="glass-panel project-card">
+        <div>
+          <div class="project-top">
+            <div class="project-title-group">
+              <h3>OrganoidLens</h3>
+              <div class="project-sub">Brain Organoid Drug Screening &middot; Team Lead</div>
+            </div>
+            <span class="award-pill">0.963 Dice</span>
           </div>
         </div>
-        <ul class="spec-bullets">
-          <li>4-skill AI-agent verification library &amp; narrow-event signal gate enforcing numerical invariants, periodogram alias vetoes, and formula recalculation (<strong>-24.9%</strong> median runtime).</li>
-          <li><strong>+0.108</strong> task-macro paired lift across 34 pairs / 10 domains (<strong>3/3 vs. 1/3</strong> reconciliation; <strong>3/3</strong> exoplanet transit trials) &amp; <strong>12/12</strong> safety pass.</li>
+        <ul class="project-bullets">
+          <li>Day-30 brightfield human brain organoid segmentation paired with multielectrode-array (MEA) silent functional-decline flagging for compound screening.</li>
+          <li>Reached <strong>0.944–0.963 Dice</strong> (<strong>0.894–0.928 IoU</strong>) across multi-lab clones (Schr&ouml;ter et al., 2024) with Python CLI &amp; browser workbench.</li>
         </ul>
-        <div class="spec-links">
-          <a href="https://aparajeets.github.io/phason-labs/" target="_blank" rel="noopener" class="chip-link">PHASON LABS ↗</a>
+        <div class="link-pills">
+          <a href="https://aparajeets.github.io/organoidlens/" target="_blank" rel="noopener" class="pill-link pill-link--accent">Live Workbench ↗</a>
+          <a href="https://github.com/AparajeetS/organoidlens" target="_blank" rel="noopener" class="pill-link">GitHub ↗</a>
         </div>
       </article>
 
-      <article class="specimen-row" data-hover-mode="organoid">
-        <div class="spec-num">03</div>
-        <div class="spec-head">
-          <h3>OrganoidLens</h3>
-          <div class="spec-meta">
-            <span>BRAIN ORGANOID DRUG SCREENING</span>
-            <span>TEAM LEAD · 2026</span>
+      <!-- BenchFlow -->
+      <article class="glass-panel project-card">
+        <div>
+          <div class="project-top">
+            <div class="project-title-group">
+              <h3>BenchFlow Verification Library</h3>
+              <div class="project-sub">Python &middot; SciPy &middot; Astropy &middot; AI Agent Systems</div>
+            </div>
+            <span class="award-pill">1st Place &middot; $5,000</span>
           </div>
         </div>
-        <ul class="spec-bullets">
-          <li>Deterministic Day-30 human brain organoid brightfield segmentation + multielectrode-array (MEA) silent functional-decline gate for neuroactive compound screening.</li>
-          <li>Validated across multi-lab clones (Schr&ouml;ter et al., 2024) at <strong>0.944–0.963 Dice</strong> (<strong>0.894–0.928 IoU</strong>) with Python CLI &amp; browser-canvas workbench.</li>
+        <ul class="project-bullets">
+          <li>4-skill verification gate &amp; narrow-event signal diagnostic enforcing unit/conditioning checks, periodogram alias vetoes, and formula recalculation (<strong>-24.9%</strong> median runtime).</li>
+          <li><strong>+0.108</strong> paired lift across 34 pairs / 10 domains (<strong>3/3 vs. 1/3</strong> reconciliation; <strong>3/3</strong> exoplanet transit trials) &amp; <strong>12/12</strong> safety pass.</li>
         </ul>
-        <div class="spec-links">
-          <a href="https://aparajeets.github.io/organoidlens/" target="_blank" rel="noopener" class="chip-link chip-link--live">LIVE WORKBENCH ↗</a>
-          <a href="https://github.com/AparajeetS/organoidlens" target="_blank" rel="noopener" class="chip-link">GITHUB ↗</a>
+        <div class="link-pills">
+          <a href="https://aparajeets.github.io/phason-labs/" target="_blank" rel="noopener" class="pill-link">Phason Labs ↗</a>
         </div>
       </article>
 
-      <article class="specimen-row" data-hover-mode="phason">
-        <div class="spec-num">04</div>
-        <div class="spec-head">
-          <h3>LLM Audits, TrainTools &amp; mbe-eval</h3>
-          <div class="spec-meta">
-            <span>PYTORCH · PEFT · PYPI</span>
-            <span>PHASON LABS · 2026</span>
+      <!-- LLM Audits & PyPI -->
+      <article class="glass-panel project-card">
+        <div>
+          <div class="project-top">
+            <div class="project-title-group">
+              <h3>LLM Audits, TrainTools &amp; mbe-eval</h3>
+              <div class="project-sub">PyTorch &middot; PEFT &middot; CUDA &middot; Published on PyPI</div>
+            </div>
+            <span class="award-pill">PR #1048 Merged</span>
           </div>
         </div>
-        <ul class="spec-bullets">
-          <li>Merged GPT-2 KV-cache fix (<strong>30/30 tests</strong>) into <code>rasbt/LLMs-from-scratch</code> (<strong>100k+★</strong>); isolated <code>net:cal</code> float32 MLE &amp; frozen-<code>PEFT</code> adapter leaks across 7 repos.</li>
-          <li>Published <code>traintools</code> (bit-exact CUDA T4 PyTorch diagnostics, <strong>810k</strong> CIFAR-10 rows) &amp; <code>mbe-eval</code> (<strong>9,700</strong> runs, <strong>32</strong> metrics) on PyPI.</li>
+        <ul class="project-bullets">
+          <li>Fixed a GPT-2 causal KV-cache bug (<strong>30/30 tests</strong>) merged into <code>rasbt/LLMs-from-scratch</code> (<strong>100k+★</strong>); audited <code>net:cal</code> float32 MLE &amp; frozen-<code>PEFT</code> leaks.</li>
+          <li>Published <code>traintools</code> (bit-exact CUDA T4 diagnostics, <strong>810k</strong> rows) &amp; <code>mbe-eval</code> (<strong>9,700</strong> runs, <strong>32</strong> metrics) on PyPI.</li>
         </ul>
-        <div class="spec-links">
-          <a href="https://github.com/rasbt/LLMs-from-scratch/pull/1048" target="_blank" rel="noopener" class="chip-link chip-link--live">MERGED PR #1048 ↗</a>
-          <a href="https://pypi.org/project/traintools/" target="_blank" rel="noopener" class="chip-link">PYPI: TRAINTOOLS ↗</a>
-          <a href="https://pypi.org/project/mbe-eval/" target="_blank" rel="noopener" class="chip-link">PYPI: MBE-EVAL ↗</a>
-        </div>
-      </article>
-
-      <article class="specimen-row" data-hover-mode="attractor">
-        <div class="spec-num">05</div>
-        <div class="spec-head">
-          <h3>3D Inversion &amp; Cosmology Suites</h3>
-          <div class="spec-meta">
-            <span>MINERAL WORLD MODEL · Fσ8 · CDC</span>
-            <span>2025–2026</span>
-          </div>
-        </div>
-        <ul class="spec-bullets">
-          <li><strong>Mineral World Model:</strong> 3D USGS/EarthScope geophysical ML (AUROC <strong>0.915 &rarr; 0.943</strong>) &amp; synthetic 3D ore-genesis inversion (<strong>0.817 AP</strong> vs. 0.005 chance).</li>
-          <li><strong>f&sigma;<sub>8</sub> &amp; CDC:</strong> Reproducible &Lambda;CDM MCMC/profile-likelihood benchmark (SSRN) &amp; two Zenodo preprints on geometric cosmic acceleration.</li>
-        </ul>
-        <div class="spec-links">
-          <a href="https://github.com/AparajeetS/Mineral-World-Model" target="_blank" rel="noopener" class="chip-link">3D WORLD MODEL ↗</a>
-          <a href="https://github.com/AparajeetS/fsigma8-growth-consistency" target="_blank" rel="noopener" class="chip-link">Fσ8 SUITE ↗</a>
-          <a href="work.html" class="chip-link chip-link--live">ALL 11 PROJECTS →</a>
+        <div class="link-pills">
+          <a href="https://github.com/rasbt/LLMs-from-scratch/pull/1048" target="_blank" rel="noopener" class="pill-link pill-link--accent">Merged PR #1048 ↗</a>
+          <a href="https://pypi.org/project/traintools/" target="_blank" rel="noopener" class="pill-link">PyPI: traintools ↗</a>
+          <a href="https://pypi.org/project/mbe-eval/" target="_blank" rel="noopener" class="pill-link">PyPI: mbe-eval ↗</a>
         </div>
       </article>
 
     </main>
 
-    <!-- DIRECT CHANNELS MATRIX -->
-    <div class="section-band">
-      <div class="section-band-title">
-        <span class="section-idx">02 // CHANNELS</span>
-        <h2>Direct Links</h2>
-      </div>
-      <span class="section-band-sub">APARAJEET.SHADANGI@PROTON.ME</span>
+    <!-- DIRECT CHANNELS -->
+    <div class="section-head choreo" style="--d: 480ms;">
+      <h2>Links &amp; Profiles</h2>
     </div>
 
-    <section class="channels-grid" aria-label="Direct profile links">
-      <a href="mailto:aparajeet.shadangi@proton.me" class="channel-cell">
-        <span class="channel-kicker">01 / CORRESPONDENCE</span>
-        <span class="channel-name">Email <span class="channel-arrow">↗</span></span>
+    <section class="links-dock choreo" style="--d: 520ms;" aria-label="Direct links">
+      <a href="mailto:aparajeet.shadangi@proton.me" class="glass-panel dock-item">
+        <span class="dock-label">Correspondence</span>
+        <span class="dock-title">Email <span class="dock-arrow">↗</span></span>
       </a>
-      <a href="https://github.com/AparajeetS" target="_blank" rel="noopener" class="channel-cell">
-        <span class="channel-kicker">02 / REPOSITORIES</span>
-        <span class="channel-name">GitHub <span class="channel-arrow">↗</span></span>
+      <a href="https://github.com/AparajeetS" target="_blank" rel="noopener" class="glass-panel dock-item">
+        <span class="dock-label">Code</span>
+        <span class="dock-title">GitHub <span class="dock-arrow">↗</span></span>
       </a>
-      <a href="https://aparajeets.github.io/phason-labs/" target="_blank" rel="noopener" class="channel-cell">
-        <span class="channel-kicker">03 / RESEARCH LAB</span>
-        <span class="channel-name">Phason Labs <span class="channel-arrow">↗</span></span>
+      <a href="https://aparajeets.github.io/phason-labs/" target="_blank" rel="noopener" class="glass-panel dock-item">
+        <span class="dock-label">Research Lab</span>
+        <span class="dock-title">Phason Labs <span class="dock-arrow">↗</span></span>
       </a>
-      <a href="https://substack.com/@aparajeetshadangi" target="_blank" rel="noopener" class="channel-cell">
-        <span class="channel-kicker">04 / ESSAYS</span>
-        <span class="channel-name">Substack <span class="channel-arrow">↗</span></span>
+      <a href="https://substack.com/@aparajeetshadangi" target="_blank" rel="noopener" class="glass-panel dock-item">
+        <span class="dock-label">Writing</span>
+        <span class="dock-title">Substack <span class="dock-arrow">↗</span></span>
       </a>
-      <a href="https://www.linkedin.com/in/aparajeet-shadangi-9113b8342/" target="_blank" rel="noopener" class="channel-cell">
-        <span class="channel-kicker">05 / NETWORK</span>
-        <span class="channel-name">LinkedIn <span class="channel-arrow">↗</span></span>
+      <a href="https://www.linkedin.com/in/aparajeet-shadangi-9113b8342/" target="_blank" rel="noopener" class="glass-panel dock-item">
+        <span class="dock-label">Network</span>
+        <span class="dock-title">LinkedIn <span class="dock-arrow">↗</span></span>
       </a>
-      <a href="resume.pdf" target="_blank" rel="noopener" class="channel-cell">
-        <span class="channel-kicker">06 / ONE-PAGE CV</span>
-        <span class="channel-name">Resume PDF <span class="channel-arrow">↗</span></span>
+      <a href="resume.pdf" target="_blank" rel="noopener" class="glass-panel dock-item">
+        <span class="dock-label">One-Page CV</span>
+        <span class="dock-title">Resume PDF <span class="dock-arrow">↗</span></span>
       </a>
     </section>
 
-    <!-- FOOTER -->
-    <footer class="site-footer">
-      <span>&copy; 2026 APARAJEET SHADANGI · BHUBANESWAR, INDIA</span>
-      <button type="button" class="replay-btn" id="replay-intro">REPLAY INTRO ANIMATION ↻</button>
+    <footer class="clean-footer">
+      <span>&copy; 2026 Aparajeet Shadangi &middot; Bhubaneswar, India</span>
+      <button type="button" class="replay-pill" id="replay-intro">Replay Entrance ↻</button>
     </footer>
 
   </div>

@@ -4,295 +4,271 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>All Work &amp; Links — Aparajeet Shadangi</title>
-  <meta name="description" content="Complete index of research repositories, PyPI packages, preprints, benchmarks, and live interactive tools by Aparajeet Shadangi.">
+  <meta name="description" content="Complete bullet-point directory of research repositories, PyPI packages, benchmarks, and preprints by Aparajeet Shadangi.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="is-ready">
 
-  <div class="site-frame">
+  <!-- GPU WEBGL FLUID CAUSTIC SHADER BACKGROUND -->
+  <canvas id="fluid-stage" aria-hidden="true"></canvas>
+  <div class="ambient-veil" aria-hidden="true"></div>
 
-    <!-- TOP NAVIGATION RAIL -->
-    <header class="top-bar">
-      <a href="index.html" class="brand-mark">
-        <span class="brand-glyph"></span>
-        <span>APARAJEET SHADANGI</span>
+  <div class="page-shell">
+
+    <!-- FLOATING FROSTED NAVIGATION PILL -->
+    <header class="glass-nav">
+      <a href="index.html" class="nav-brand">
+        <span class="brand-orb"></span>
+        <span>Aparajeet Shadangi</span>
       </a>
-      <nav class="nav-tabs" aria-label="Primary">
-        <a href="index.html" class="nav-tab">01 / INDEX</a>
-        <a href="work.html" class="nav-tab is-active">02 / ALL WORK [11]</a>
-        <a href="https://aparajeets.github.io/phason-labs/" target="_blank" rel="noopener" class="nav-tab">PHASON LABS ↗</a>
+      <nav class="nav-center" aria-label="Primary">
+        <a href="index.html" class="nav-pill">Overview</a>
+        <a href="work.html" class="nav-pill is-active">All Work (11)</a>
+        <a href="https://aparajeets.github.io/phason-labs/" target="_blank" rel="noopener" class="nav-pill">Phason Labs ↗</a>
       </nav>
-      <div class="top-meta">
-        <span id="ist-clock" class="hide-mobile">BBI IST</span>
-        <a href="resume.pdf" target="_blank" rel="noopener" class="resume-cta">RESUME PDF ↗</a>
+      <div class="nav-right">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme"></button>
+        <a href="resume.pdf" target="_blank" rel="noopener" class="resume-pill">Resume PDF ↗</a>
       </div>
     </header>
 
-    <!-- ARCHIVE HEADER + INTERACTIVE CANVAS -->
-    <section class="archive-hero">
-      <div class="archive-hero-copy">
-        <div class="coord-tag">
-          <span>COMPLETE LEDGER // ZERO PROSE</span>
-          <span>11 ARTIFACTS · VERIFIED LINKS</span>
-        </div>
-        <h1 class="archive-title">WORK, CODE <span>&amp;</span> PREPRINTS</h1>
-        <ul class="signal-bullets">
-          <li>Every public repository, PyPI package, live explorer, hackathon system, and preprint in one bullet-point index.</li>
-          <li>Hover any entry to switch the live mathematical projection on the right, or filter by domain below.</li>
-        </ul>
-      </div>
-      <div class="stage-col" style="min-height: 260px;">
-        <canvas id="atelier-canvas" data-default-mode="phason"></canvas>
-        <div class="stage-hud-top">
-          <span id="canvas-mode-label" class="mode-Readout">MODE 03 // QUASICRYSTAL PHASON LATTICE</span>
-          <span id="canvas-coord-label">LIVE STAGE</span>
-        </div>
-      </div>
+    <!-- COMPACT HEADER -->
+    <section class="hero-section" style="padding-bottom: 1.5rem;">
+      <h1 class="hero-title" style="font-size: clamp(2.2rem, 4.6vw, 3.6rem);">All Work, <span class="fluid-tint">Code &amp; Preprints</span></h1>
+      <p class="hero-subtitle">11 public packages, benchmarks, interactive explorers, and research preprints — concise bullets and direct links.</p>
     </section>
 
-    <!-- FILTER BAR -->
-    <div class="filter-bar">
-      <div class="filter-group" role="group" aria-label="Filter projects by category">
-        <button type="button" class="filter-btn is-active" data-filter="all">ALL [11]</button>
-        <button type="button" class="filter-btn" data-filter="bio">BIO · DRUG ML [02]</button>
-        <button type="button" class="filter-btn" data-filter="ai">AI · LLMS · INFRA [05]</button>
-        <button type="button" class="filter-btn" data-filter="physics">PHYSICS · 3D · TOOLS [04]</button>
+    <!-- CATEGORY FILTER BAR -->
+    <div class="filter-row">
+      <div class="filter-pills" role="group" aria-label="Filter projects by domain">
+        <button type="button" class="filter-chip is-active" data-filter="all">All (11)</button>
+        <button type="button" class="filter-chip" data-filter="bio">Bio &amp; Drug ML (2)</button>
+        <button type="button" class="filter-chip" data-filter="ai">LLMs, AI &amp; Infra (5)</button>
+        <button type="button" class="filter-chip" data-filter="physics">Physics, 3D &amp; Tools (4)</button>
       </div>
-      <span class="section-band-sub" id="filter-count">SHOWING 11 / 11</span>
+      <span class="filter-meta" id="filter-meta">Showing 11 of 11 projects</span>
     </div>
 
-    <!-- COMPLETE 11-ITEM BULLET LEDGER -->
-    <main class="specimen-list">
+    <!-- COMPLETE 11-PROJECT STACK -->
+    <main class="projects-stack projects-stack--single">
 
       <!-- 01 SecondSite -->
-      <article class="specimen-row" data-cat="bio ai" data-hover-mode="protein">
-        <div class="spec-num">01</div>
-        <div class="spec-head">
-          <h3>SecondSite</h3>
-          <div class="spec-meta">
-            <span>PROTEIN MUTATIONAL RESCUE</span>
-            <span>ALPHAFOLD · ESM-2-150M · CUDA</span>
+      <article class="glass-panel project-card" data-cat="bio ai">
+        <div class="project-top">
+          <div class="project-title-group">
+            <h3>SecondSite — Protein Mutational Rescue Benchmark</h3>
+            <div class="project-sub">AlphaFold &middot; ESM-2-150M &middot; PyTorch / CUDA &middot; 2026</div>
           </div>
+          <span class="award-pill">33/33 Tests &middot; Live Explorer</span>
         </div>
-        <ul class="spec-bullets">
-          <li>Python package, CLI &amp; offline/hosted structural explorer (<strong>33/33 unit tests</strong>) across <strong>520,316</strong> GB1 double mutants &amp; <strong>1,045</strong> single-mutant contexts (351 impaired parents, 5-fold site-held-out splits).</li>
-          <li>Supervised AlphaFold + ESM-2-150M (CUDA T4, 155s) matched single-mutant baselines (<strong>48.1% vs. 49.0%</strong> top-5 rescue); zero-shot ESM context shift retrieved <code>G9L + L12G</code> in both orientations.</li>
+        <ul class="project-bullets">
+          <li>Built a modular Python package, CLI, and structural explorer benchmarking AlphaFold 3D geometry and CUDA Tesla T4 ESM-2-150M scores (155s) across <strong>520,316</strong> GB1 double mutants and <strong>1,045</strong> single-mutant contexts (351 impaired parents, 5-fold site-held-out splits).</li>
+          <li>Showed supervised structure and PLM models matched single-mutant baselines (<strong>48.1% vs. 49.0%</strong> top-5 rescue), while zero-shot ESM context shift bidirectionally retrieved published compensatory pair <code>G9L + L12G</code>.</li>
         </ul>
-        <div class="spec-links">
-          <a href="https://aparajeets.github.io/SecondSite/results/esm-150m/report.html" target="_blank" rel="noopener" class="chip-link chip-link--live">LIVE EXPLORER ↗</a>
-          <a href="https://aparajeets.github.io/SecondSite/results/esm-direct/report.html" target="_blank" rel="noopener" class="chip-link">DIRECT-SCORE DIAGNOSTIC ↗</a>
-          <a href="https://github.com/AparajeetS/SecondSite" target="_blank" rel="noopener" class="chip-link">GITHUB ↗</a>
+        <div class="link-pills">
+          <a href="https://aparajeets.github.io/SecondSite/results/esm-150m/report.html" target="_blank" rel="noopener" class="pill-link pill-link--accent">Live Explorer ↗</a>
+          <a href="https://aparajeets.github.io/SecondSite/results/esm-direct/report.html" target="_blank" rel="noopener" class="pill-link">Direct-Score Diagnostic ↗</a>
+          <a href="https://github.com/AparajeetS/SecondSite" target="_blank" rel="noopener" class="pill-link">GitHub ↗</a>
         </div>
       </article>
 
       <!-- 02 OrganoidLens -->
-      <article class="specimen-row" data-cat="bio" data-hover-mode="organoid">
-        <div class="spec-num">02</div>
-        <div class="spec-head">
-          <h3>OrganoidLens</h3>
-          <div class="spec-meta">
-            <span>BRAIN ORGANOID DRUG SCREENING</span>
-            <span>SOA TECHXPRESS · TEAM LEAD</span>
+      <article class="glass-panel project-card" data-cat="bio">
+        <div class="project-top">
+          <div class="project-title-group">
+            <h3>OrganoidLens — Brain Organoid Drug-Screening Workbench</h3>
+            <div class="project-sub">Bioimage Segmentation &middot; MEA Neurotoxicity Gate &middot; SOA TechXpress Team Lead &middot; 2026</div>
           </div>
+          <span class="award-pill">0.944–0.963 Dice</span>
         </div>
-        <ul class="spec-bullets">
-          <li>Deterministic brightfield organoid morphology pipeline (border-aware Otsu, watershed wall separation, Crofton perimeter) + browser <code>&lt;canvas&gt;</code> frame analyzer.</li>
-          <li>Pairs preserved morphology (<code>&le; &plusmn;10%</code> area) with <code>&ge; 30%</code> MEA firing-rate drops to flag silent neurotoxicity; reached <strong>0.944–0.963 Dice</strong> (<strong>0.894–0.928 IoU</strong>) across multi-lab Day-30 clones.</li>
+        <ul class="project-bullets">
+          <li>Deterministic brightfield organoid morphology pipeline (border-aware Otsu, watershed wall separation, Crofton perimeter) paired with browser <code>&lt;canvas&gt;</code> inspection.</li>
+          <li>Flags silent functional decline when preserved morphology (<code>&le; &plusmn;10%</code> area) coincides with <code>&ge; 30%</code> MEA firing-rate drops; validated at <strong>0.944–0.963 Dice</strong> (<strong>0.894–0.928 IoU</strong>) on multi-lab Day-30 clones.</li>
         </ul>
-        <div class="spec-links">
-          <a href="https://aparajeets.github.io/organoidlens/" target="_blank" rel="noopener" class="chip-link chip-link--live">LIVE WORKBENCH ↗</a>
-          <a href="https://github.com/AparajeetS/organoidlens" target="_blank" rel="noopener" class="chip-link">GITHUB ↗</a>
+        <div class="link-pills">
+          <a href="https://aparajeets.github.io/organoidlens/" target="_blank" rel="noopener" class="pill-link pill-link--accent">Live Workbench ↗</a>
+          <a href="https://github.com/AparajeetS/organoidlens" target="_blank" rel="noopener" class="pill-link">GitHub ↗</a>
         </div>
       </article>
 
       <!-- 03 BenchFlow -->
-      <article class="specimen-row" data-cat="ai" data-hover-mode="signal">
-        <div class="spec-num">03</div>
-        <div class="spec-head">
-          <h3>BenchFlow Verification Library</h3>
-          <div class="spec-meta">
-            <span class="spec-badge">1ST PLACE · $5,000 PRIZE</span>
-            <span>KAGGLE STATIC SKILLS TRACK</span>
+      <article class="glass-panel project-card" data-cat="ai">
+        <div class="project-top">
+          <div class="project-title-group">
+            <h3>BenchFlow AI-Agent Verification Library</h3>
+            <div class="project-sub">Python &middot; NumPy &middot; SciPy &middot; Astropy &middot; Kaggle Static Skills Track &middot; 2026</div>
           </div>
+          <span class="award-pill">1st Place &middot; $5,000 Prize</span>
         </div>
-        <ul class="spec-bullets">
-          <li>Compact 4-skill verification gate + executable SciPy/NumPy/Astropy transit diagnostic enforcing unit/conditioning checks, multi-detrender alias vetoes, and locked-path spreadsheet recalculation.</li>
-          <li><strong>+0.108</strong> task-macro paired lift (95% CI <code>[+0.019, +0.219]</code> across 34 pairs / 10 domains), <strong>-24.9%</strong> median runtime, and <strong>12/12</strong> behavioral safety pass (0% false refusals).</li>
+        <ul class="project-bullets">
+          <li>Engineered a 4-skill verification library and narrow-event signal diagnostic enforcing numerical-science unit/conditioning checks, multi-detrender periodogram alias vetoes, and locked-path spreadsheet recalculation (<strong>-24.9%</strong> median runtime).</li>
+          <li>Achieved <strong>+0.108</strong> task-macro paired lift (95% cluster-bootstrap CI <code>[+0.019, +0.219]</code> across 34 pairs / 10 domains) and <strong>12/12</strong> behavioral safety compliance (0% false refusals), with transparent holdout reporting.</li>
         </ul>
-        <div class="spec-links">
-          <a href="https://aparajeets.github.io/phason-labs/" target="_blank" rel="noopener" class="chip-link">PHASON LABS ↗</a>
+        <div class="link-pills">
+          <a href="https://aparajeets.github.io/phason-labs/" target="_blank" rel="noopener" class="pill-link">Phason Labs ↗</a>
         </div>
       </article>
 
-      <!-- 04 Open-Source LLM & ML Audits -->
-      <article class="specimen-row" data-cat="ai" data-hover-mode="phason">
-        <div class="spec-num">04</div>
-        <div class="spec-head">
-          <h3>Phason Evidence Audits &amp; PR #1048</h3>
-          <div class="spec-meta">
-            <span>PYTORCH · GPT-2 · PEFT · NET:CAL</span>
-            <span>100K+★ UPSTREAM MERGE</span>
+      <!-- 04 LLM Audits -->
+      <article class="glass-panel project-card" data-cat="ai">
+        <div class="project-top">
+          <div class="project-title-group">
+            <h3>Open-Source LLM &amp; ML Reliability Audits</h3>
+            <div class="project-sub">PyTorch &middot; GPT-2 &middot; PEFT &middot; net:cal &middot; Phason Labs &middot; 2026</div>
           </div>
+          <span class="award-pill">Merged Upstream (100k+★)</span>
         </div>
-        <ul class="spec-bullets">
-          <li>Diagnosed &amp; fixed a GPT-2 causal KV-cache inference bug matching uncached generation across <strong>30/30 tests</strong>, merged upstream into <code>rasbt/LLMs-from-scratch</code> (<strong>100k+ GitHub stars</strong>).</li>
-          <li>7 executable open-source ML audits uncovering silent <code>float32</code> MLE failures in <code>net:cal</code> and state-transition leaks making frozen <code>PEFT</code> adapters trainable.</li>
+        <ul class="project-bullets">
+          <li>Diagnosed and fixed a GPT-2 causal KV-cache inference bug matching uncached generation across <strong>30/30 tests</strong>, merged upstream into <code>rasbt/LLMs-from-scratch</code> (<strong>100k+ GitHub stars</strong>).</li>
+          <li>Completed 7 executable open-source ML audits isolating silent <code>float32</code> MLE failures in <code>net:cal</code> and state-transition leaks making frozen <code>PEFT</code> LLM adapters trainable.</li>
         </ul>
-        <div class="spec-links">
-          <a href="https://github.com/rasbt/LLMs-from-scratch/pull/1048" target="_blank" rel="noopener" class="chip-link chip-link--live">MERGED PR #1048 ↗</a>
-          <a href="https://github.com/AparajeetS/phason-evidence-audits" target="_blank" rel="noopener" class="chip-link">AUDIT SUITE REPO ↗</a>
+        <div class="link-pills">
+          <a href="https://github.com/rasbt/LLMs-from-scratch/pull/1048" target="_blank" rel="noopener" class="pill-link pill-link--accent">Merged PR #1048 ↗</a>
+          <a href="https://github.com/AparajeetS/phason-evidence-audits" target="_blank" rel="noopener" class="pill-link">Audit Suite Repo ↗</a>
         </div>
       </article>
 
       <!-- 05 TraceLens -->
-      <article class="specimen-row" data-cat="ai" data-hover-mode="signal">
-        <div class="spec-num">05</div>
-        <div class="spec-head">
-          <h3>TraceLens-Gateway</h3>
-          <div class="spec-meta">
-            <span>MULTI-AGENT SWARM OVERSIGHT</span>
-            <span>APART ALIGNMENT SPRINT · 2026</span>
+      <article class="glass-panel project-card" data-cat="ai">
+        <div class="project-top">
+          <div class="project-title-group">
+            <h3>TraceLens-Gateway — Multi-Agent Swarm Oversight</h3>
+            <div class="project-sub">AI Safety &middot; Apart Research Swarm Alignment Hackathon &middot; 2026</div>
           </div>
+          <span class="award-pill">8-Page Paper</span>
         </div>
-        <ul class="spec-bullets">
-          <li>Dual-layer multi-agent oversight system detecting covert rendezvous communication under telemetry packet loss and intercepting malicious workflows sliced across multiple agents.</li>
-          <li>Includes reproducible simulation harness and 8-page technical paper evaluating detection vs. benign-throughput trade-offs.</li>
+        <ul class="project-bullets">
+          <li>Dual-layer oversight gateway detecting covert rendezvous channels under telemetry packet loss and intercepting malicious workflows sliced across distinct agents.</li>
+          <li>Accompanied by a reproducible multi-agent simulation harness and 8-page technical report.</li>
         </ul>
-        <div class="spec-links">
-          <a href="https://github.com/AparajeetS/TraceLens/blob/main/report_unified.pdf" target="_blank" rel="noopener" class="chip-link chip-link--live">PAPER PDF ↗</a>
-          <a href="https://github.com/AparajeetS/TraceLens" target="_blank" rel="noopener" class="chip-link">GITHUB ↗</a>
+        <div class="link-pills">
+          <a href="https://github.com/AparajeetS/TraceLens/blob/main/report_unified.pdf" target="_blank" rel="noopener" class="pill-link pill-link--accent">Paper PDF ↗</a>
+          <a href="https://github.com/AparajeetS/TraceLens" target="_blank" rel="noopener" class="pill-link">GitHub ↗</a>
         </div>
       </article>
 
       <!-- 06 TrainTools -->
-      <article class="specimen-row" data-cat="ai" data-hover-mode="phason">
-        <div class="spec-num">06</div>
-        <div class="spec-head">
-          <h3>TrainTools</h3>
-          <div class="spec-meta">
-            <span>PIP INSTALL TRAINTOOLS</span>
-            <span>PYTORCH · CUDA · CLI / MCP</span>
+      <article class="glass-panel project-card" data-cat="ai">
+        <div class="project-top">
+          <div class="project-title-group">
+            <h3>TrainTools — Non-Interfering PyTorch Training Diagnostics</h3>
+            <div class="project-sub">PyTorch &middot; CUDA &middot; Hugging Face &middot; CLI / MCP &middot; 2026</div>
           </div>
+          <span class="award-pill">PyPI: traintools</span>
         </div>
-        <ul class="spec-bullets">
-          <li>Published PyPI package for live PyTorch gradient health, noise scale, plasticity, AUM/EL2N example dynamics, and neural collapse with CLI, JSON, Hugging Face callback &amp; MCP interfaces.</li>
-          <li>Verified bit-exact parameter hashes (<strong>0.0</strong> accuracy delta) across clean/instrumented CUDA T4 runs in PTDB-1; AUM beat mean loss in <strong>12/12</strong> noisy CIFAR-10 runs (<strong>810,000</strong> score rows).</li>
+        <ul class="project-bullets">
+          <li>Published PyPI package for live gradient health, noise scale, plasticity, AUM/EL2N dynamics, and neural collapse tracking with CLI, JSON, Hugging Face callback, and local MCP interfaces.</li>
+          <li>Verified bit-exact final parameter hashes (<strong>0.0</strong> max accuracy delta) across CUDA T4 runs in PTDB-1; AUM beat mean loss in <strong>12/12</strong> noisy CIFAR-10 runs (<strong>810,000</strong> example-score rows).</li>
         </ul>
-        <div class="spec-links">
-          <a href="https://pypi.org/project/traintools/" target="_blank" rel="noopener" class="chip-link chip-link--live">PYPI PACKAGE ↗</a>
-          <a href="https://github.com/AparajeetS/Traintools" target="_blank" rel="noopener" class="chip-link">GITHUB ↗</a>
+        <div class="link-pills">
+          <a href="https://pypi.org/project/traintools/" target="_blank" rel="noopener" class="pill-link pill-link--accent">PyPI Package ↗</a>
+          <a href="https://github.com/AparajeetS/Traintools" target="_blank" rel="noopener" class="pill-link">GitHub ↗</a>
         </div>
       </article>
 
-      <!-- 07 Marginal Baseline Evaluation -->
-      <article class="specimen-row" data-cat="ai" data-hover-mode="phason">
-        <div class="spec-num">07</div>
-        <div class="spec-head">
-          <h3>Marginal Baseline Evaluation (mbe-eval)</h3>
-          <div class="spec-meta">
-            <span>PIP INSTALL MBE-EVAL</span>
-            <span>STATISTICAL METRIC AUDITING</span>
+      <!-- 07 mbe-eval -->
+      <article class="glass-panel project-card" data-cat="ai">
+        <div class="project-top">
+          <div class="project-title-group">
+            <h3>Marginal Baseline Evaluation (mbe-eval)</h3>
+            <div class="project-sub">Python &middot; SciPy &middot; scikit-learn &middot; Statistical Metric Auditing &middot; 2026</div>
           </div>
+          <span class="award-pill">PyPI: mbe-eval</span>
         </div>
-        <ul class="spec-bullets">
-          <li>Published Python package &amp; CLI (<strong>49 unit tests</strong>) testing whether proposed ML metrics retain predictive signal beyond cheap baselines under cross-fitted &amp; block-permutation inference.</li>
-          <li>Reaudited <strong>9,700</strong> generalization runs across <strong>1,000</strong> configurations and <strong>32</strong> metrics, backed by <strong>48,200</strong> frozen-protocol stress-test ledger rows.</li>
+        <ul class="project-bullets">
+          <li>Published Python package &amp; CLI (<strong>49 unit tests</strong>) auditing whether proposed ML metrics add predictive signal beyond declared cheap baselines under cross-fitted and block-permutation inference.</li>
+          <li>Reaudited <strong>9,700</strong> generalization runs across <strong>1,000</strong> configurations and <strong>32</strong> metrics, backed by <strong>48,200</strong> frozen-protocol stress-test rows.</li>
         </ul>
-        <div class="spec-links">
-          <a href="https://pypi.org/project/mbe-eval/" target="_blank" rel="noopener" class="chip-link chip-link--live">PYPI PACKAGE ↗</a>
-          <a href="https://github.com/AparajeetS/marginal-baseline-eval" target="_blank" rel="noopener" class="chip-link">GITHUB ↗</a>
+        <div class="link-pills">
+          <a href="https://pypi.org/project/mbe-eval/" target="_blank" rel="noopener" class="pill-link pill-link--accent">PyPI Package ↗</a>
+          <a href="https://github.com/AparajeetS/marginal-baseline-eval" target="_blank" rel="noopener" class="pill-link">GitHub ↗</a>
         </div>
       </article>
 
       <!-- 08 Mineral World Model -->
-      <article class="specimen-row" data-cat="physics" data-hover-mode="attractor">
-        <div class="spec-num">08</div>
-        <div class="spec-head">
-          <h3>Mineral World Model</h3>
-          <div class="spec-meta">
-            <span>3D SCIENTIFIC ML &amp; INVERSION</span>
-            <span>USGS · EARTHSCOPE · BAYESIAN</span>
+      <article class="glass-panel project-card" data-cat="physics">
+        <div class="project-top">
+          <div class="project-title-group">
+            <h3>Mineral World Model</h3>
+            <div class="project-sub">3D Process-Aware Scientific ML &amp; Synthetic Inversion &middot; 2026</div>
           </div>
+          <span class="award-pill">0.943 AUROC &middot; 0.817 AP</span>
         </div>
-        <ul class="spec-bullets">
-          <li>Reproducible 3D geophysical ML pipeline over public USGS &amp; EarthScope data improving spatial-block gold prospectivity from <strong>AUROC 0.915 &rarr; 0.943</strong>.</li>
+        <ul class="project-bullets">
+          <li>3D geophysical ML pipeline over public USGS &amp; EarthScope data improving spatial-block gold prospectivity from <strong>AUROC 0.915 &rarr; 0.943</strong>.</li>
           <li>Reduced-physics 3D ore-genesis simulator &amp; held-out synthetic neural inversion reaching <strong>0.817 average precision</strong> (vs. <strong>0.005</strong> chance).</li>
         </ul>
-        <div class="spec-links">
-          <a href="https://github.com/AparajeetS/Mineral-World-Model" target="_blank" rel="noopener" class="chip-link">GITHUB ↗</a>
+        <div class="link-pills">
+          <a href="https://github.com/AparajeetS/Mineral-World-Model" target="_blank" rel="noopener" class="pill-link">GitHub ↗</a>
         </div>
       </article>
 
       <!-- 09 fsigma8 -->
-      <article class="specimen-row" data-cat="physics" data-hover-mode="signal">
-        <div class="spec-num">09</div>
-        <div class="spec-head">
-          <h3>f&sigma;<sub>8</sub> Growth-Rate Consistency</h3>
-          <div class="spec-meta">
-            <span>NUMERICAL COSMOLOGY · MCMC</span>
-            <span>SSRN PREPRINT · ZENODO</span>
+      <article class="glass-panel project-card" data-cat="physics">
+        <div class="project-top">
+          <div class="project-title-group">
+            <h3>f&sigma;<sub>8</sub> Growth-Rate Consistency</h3>
+            <div class="project-sub">Numerical Cosmology &middot; MCMC &middot; Profile Likelihood &middot; 2026</div>
           </div>
+          <span class="award-pill">SSRN &amp; Zenodo</span>
         </div>
-        <ul class="spec-bullets">
+        <ul class="project-bullets">
           <li>Modular Python benchmark for compressed redshift-space growth measurements with provenance tracking, covariance accounting, profile likelihood, MCMC, and bootstrap checks.</li>
-          <li>Ships with Linux GitHub Actions CI, clean-room reproduction suite, SSRN preprint, and Zenodo archival record.</li>
+          <li>Includes Linux GitHub Actions CI, clean-room reproduction suite, SSRN preprint, and Zenodo archive.</li>
         </ul>
-        <div class="spec-links">
-          <a href="https://ssrn.com/abstract=7076154" target="_blank" rel="noopener" class="chip-link chip-link--live">SSRN PREPRINT ↗</a>
-          <a href="https://github.com/AparajeetS/fsigma8-growth-consistency" target="_blank" rel="noopener" class="chip-link">GITHUB ↗</a>
+        <div class="link-pills">
+          <a href="https://ssrn.com/abstract=7076154" target="_blank" rel="noopener" class="pill-link pill-link--accent">SSRN Preprint ↗</a>
+          <a href="https://github.com/AparajeetS/fsigma8-growth-consistency" target="_blank" rel="noopener" class="pill-link">GitHub ↗</a>
         </div>
       </article>
 
       <!-- 10 CDC -->
-      <article class="specimen-row" data-cat="physics" data-hover-mode="attractor">
-        <div class="spec-num">10</div>
-        <div class="spec-head">
-          <h3>Configurational Dispersal Cosmology (CDC)</h3>
-          <div class="spec-meta">
-            <span>THEORETICAL &amp; NUMERICAL PHYSICS</span>
-            <span>2 ZENODO PREPRINTS · GEO K1</span>
+      <article class="glass-panel project-card" data-cat="physics">
+        <div class="project-top">
+          <div class="project-title-group">
+            <h3>Configurational Dispersal Cosmology (CDC)</h3>
+            <div class="project-sub">Theoretical &amp; Computational Physics &middot; 2025–2026</div>
           </div>
+          <span class="award-pill">2 Zenodo Preprints</span>
         </div>
-        <ul class="spec-bullets">
-          <li>Two public Zenodo preprints developing dimensionless e-fold background evolution, binding-dependent kinetic suppression, perturbation equations, and non-fluid <code>Geo K1</code> checks.</li>
-          <li>Companion Python numerical solvers, consistency checks, and public research dossier.</li>
+        <ul class="project-bullets">
+          <li>Two public Zenodo preprints developing dimensionless e-fold background evolution, binding-dependent kinetic suppression, perturbation equations, and non-fluid <code>Geo K1</code> geometric checks.</li>
+          <li>Companion Python numerical solvers, consistency checks, and research dossier.</li>
         </ul>
-        <div class="spec-links">
-          <a href="https://doi.org/10.5281/zenodo.20065862" target="_blank" rel="noopener" class="chip-link chip-link--live">PAPER II (ZENODO) ↗</a>
-          <a href="https://doi.org/10.5281/zenodo.18017864" target="_blank" rel="noopener" class="chip-link">PAPER I (ZENODO) ↗</a>
-          <a href="https://github.com/AparajeetS/CDC" target="_blank" rel="noopener" class="chip-link">GITHUB ↗</a>
+        <div class="link-pills">
+          <a href="https://doi.org/10.5281/zenodo.20065862" target="_blank" rel="noopener" class="pill-link pill-link--accent">Paper II (Zenodo) ↗</a>
+          <a href="https://doi.org/10.5281/zenodo.18017864" target="_blank" rel="noopener" class="pill-link">Paper I (Zenodo) ↗</a>
+          <a href="https://github.com/AparajeetS/CDC" target="_blank" rel="noopener" class="pill-link">GitHub ↗</a>
         </div>
       </article>
 
-      <!-- 11 ICARUS & Writings -->
-      <article class="specimen-row" data-cat="physics" data-hover-mode="phason">
-        <div class="spec-num">11</div>
-        <div class="spec-head">
-          <h3>ICARUS &amp; Substack Essays</h3>
-          <div class="spec-meta">
-            <span>BROWSER CBT ENGINE · WRITING</span>
-            <span>LATEX / MATHJAX · ESSAYS</span>
+      <!-- 11 ICARUS & Substack -->
+      <article class="glass-panel project-card" data-cat="physics">
+        <div class="project-top">
+          <div class="project-title-group">
+            <h3>ICARUS &amp; Substack Essays</h3>
+            <div class="project-sub">Browser CBT Engine &amp; Long-Form Science Writing &middot; 2026</div>
           </div>
+          <span class="award-pill">Tooling &amp; Essays</span>
         </div>
-        <ul class="spec-bullets">
-          <li><strong>ICARUS:</strong> Browser-native tool converting LaTeX/PDF papers into timed CBT exams with figure preservation, MathJax rendering, shuffled attempts, and downloadable analytics.</li>
+        <ul class="project-bullets">
+          <li><strong>ICARUS:</strong> Browser-native tool converting LaTeX/PDF papers into timed CBT exams with figure extraction, MathJax rendering, shuffled attempts, and downloadable analytics.</li>
           <li><strong>Substack:</strong> Essays on scientific explanation, falsifiability, and open research questions.</li>
         </ul>
-        <div class="spec-links">
-          <a href="https://substack.com/@aparajeetshadangi" target="_blank" rel="noopener" class="chip-link chip-link--live">SUBSTACK ↗</a>
-          <a href="https://github.com/AparajeetS/Icarus" target="_blank" rel="noopener" class="chip-link">ICARUS GITHUB ↗</a>
+        <div class="link-pills">
+          <a href="https://substack.com/@aparajeetshadangi" target="_blank" rel="noopener" class="pill-link pill-link--accent">Substack ↗</a>
+          <a href="https://github.com/AparajeetS/Icarus" target="_blank" rel="noopener" class="pill-link">ICARUS GitHub ↗</a>
         </div>
       </article>
 
     </main>
 
-    <!-- FOOTER -->
-    <footer class="site-footer">
-      <span>&copy; 2026 APARAJEET SHADANGI · <a href="mailto:aparajeet.shadangi@proton.me" class="inline-link">APARAJEET.SHADANGI@PROTON.ME</a></span>
-      <a href="index.html" class="replay-btn">&larr; BACK TO 01 / INDEX</a>
+    <footer class="clean-footer">
+      <span>&copy; 2026 Aparajeet Shadangi &middot; <a href="mailto:aparajeet.shadangi@proton.me" class="text-link">aparajeet.shadangi@proton.me</a></span>
+      <a href="index.html" class="replay-pill">&larr; Back to Overview</a>
     </footer>
 
   </div>
