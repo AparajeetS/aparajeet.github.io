@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Work &amp; Links — Aparajeet Shadangi</title>
+  <meta name="description" content="Complete index of research repositories, PyPI packages, preprints, benchmarks, and live interactive tools by Aparajeet Shadangi.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="site-frame">
+
+    <!-- TOP NAVIGATION RAIL -->
+    <header class="top-bar">
+      <a href="index.html" class="brand-mark">
+        <span class="brand-glyph"></span>
+        <span>APARAJEET SHADANGI</span>
+      </a>
+      <nav class="nav-tabs" aria-label="Primary">
+        <a href="index.html" class="nav-tab">01 / INDEX</a>
+        <a href="work.html" class="nav-tab is-active">02 / ALL WORK [11]</a>
+        <a href="https://aparajeets.github.io/phason-labs/" target="_blank" rel="noopener" class="nav-tab">PHASON LABS ↗</a>
+      </nav>
+      <div class="top-meta">
+        <span id="ist-clock" class="hide-mobile">BBI IST</span>
+        <a href="resume.pdf" target="_blank" rel="noopener" class="resume-cta">RESUME PDF ↗</a>
+      </div>
+    </header>
+
+    <!-- ARCHIVE HEADER + INTERACTIVE CANVAS -->
+    <section class="archive-hero">
+      <div class="archive-hero-copy">
+        <div class="coord-tag">
+          <span>COMPLETE LEDGER // ZERO PROSE</span>
+          <span>11 ARTIFACTS · VERIFIED LINKS</span>
+        </div>
+        <h1 class="archive-title">WORK, CODE <span>&amp;</span> PREPRINTS</h1>
+        <ul class="signal-bullets">
+          <li>Every public repository, PyPI package, live explorer, hackathon system, and preprint in one bullet-point index.</li>
+          <li>Hover any entry to switch the live mathematical projection on the right, or filter by domain below.</li>
+        </ul>
+      </div>
+      <div class="stage-col" style="min-height: 260px;">
+        <canvas id="atelier-canvas" data-default-mode="phason"></canvas>
+        <div class="stage-hud-top">
+          <span id="canvas-mode-label" class="mode-Readout">MODE 03 // QUASICRYSTAL PHASON LATTICE</span>
+          <span id="canvas-coord-label">LIVE STAGE</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+      <div class="filter-group" role="group" aria-label="Filter projects by category">
+        <button type="button" class="filter-btn is-active" data-filter="all">ALL [11]</button>
+        <button type="button" class="filter-btn" data-filter="bio">BIO · DRUG ML [02]</button>
+        <button type="button" class="filter-btn" data-filter="ai">AI · LLMS · INFRA [05]</button>
+        <button type="button" class="filter-btn" data-filter="physics">PHYSICS · 3D · TOOLS [04]</button>
+      </div>
+      <span class="section-band-sub" id="filter-count">SHOWING 11 / 11</span>
+    </div>
+
+    <!-- COMPLETE 11-ITEM BULLET LEDGER -->
+    <main class="specimen-list">
+
+      <!-- 01 SecondSite -->
+      <article class="specimen-row" data-cat="bio ai" data-hover-mode="protein">
+        <div class="spec-num">01</div>
+        <div class="spec-head">
+          <h3>SecondSite</h3>
+          <div class="spec-meta">
+            <span>PROTEIN MUTATIONAL RESCUE</span>
+            <span>ALPHAFOLD · ESM-2-150M · CUDA</span>
+          </div>
+        </div>
+        <ul class="spec-bullets">
+          <li>Python package, CLI &amp; offline/hosted structural explorer (<strong>33/33 unit tests</strong>) across <strong>520,316</strong> GB1 double mutants &amp; <strong>1,045</strong> single-mutant contexts (351 impaired parents, 5-fold site-held-out splits).</li>
+          <li>Supervised AlphaFold + ESM-2-150M (CUDA T4, 155s) matched single-mutant baselines (<strong>48.1% vs. 49.0%</strong> top-5 rescue); zero-shot ESM context shift retrieved <code>G9L + L12G</code> in both orientations.</li>
+        </ul>
+        <div class="spec-links">
+          <a href="https://aparajeets.github.io/SecondSite/results/esm-150m/report.html" target="_blank" rel="noopener" class="chip-link chip-link--live">LIVE EXPLORER ↗</a>
+          <a href="https://aparajeets.github.io/SecondSite/results/esm-direct/report.html" target="_blank" rel="noopener" class="chip-link">DIRECT-SCORE DIAGNOSTIC ↗</a>
+          <a href="https://github.com/AparajeetS/SecondSite" target="_blank" rel="noopener" class="chip-link">GITHUB ↗</a>
+        </div>
+      </article>
+
+      <!-- 02 OrganoidLens -->
+      <article class="specimen-row" data-cat="bio" data-hover-mode="organoid">
+        <div class="spec-num">02</div>
+        <div class="spec-head">
+          <h3>OrganoidLens</h3>
+          <div class="spec-meta">
+            <span>BRAIN ORGANOID DRUG SCREENING</span>
+            <span>SOA TECHXPRESS · TEAM LEAD</span>
+          </div>
+        </div>
+        <ul class="spec-bullets">
+          <li>Deterministic brightfield organoid morphology pipeline (border-aware Otsu, watershed wall separation, Crofton perimeter) + browser <code>&lt;canvas&gt;</code> frame analyzer.</li>
+          <li>Pairs preserved morphology (<code>&le; &plusmn;10%</code> area) with <code>&ge; 30%</code> MEA firing-rate drops to flag silent neurotoxicity; reached <strong>0.944–0.963 Dice</strong> (<strong>0.894–0.928 IoU</strong>) across multi-lab Day-30 clones.</li>
+        </ul>
+        <div class="spec-links">
+          <a href="https://aparajeets.github.io/organoidlens/" target="_blank" rel="noopener" class="chip-link chip-link--live">LIVE WORKBENCH ↗</a>
+          <a href="https://github.com/AparajeetS/organoidlens" target="_blank" rel="noopener" class="chip-link">GITHUB ↗</a>
+        </div>
+      </article>
+
+      <!-- 03 BenchFlow -->
+      <article class="specimen-row" data-cat="ai" data-hover-mode="signal">
+        <div class="spec-num">03</div>
+        <div class="spec-head">
+          <h3>BenchFlow Verification Library</h3>
+          <div class="spec-meta">
+            <span class="spec-badge">1ST PLACE · $5,000 PRIZE</span>
+            <span>KAGGLE STATIC SKILLS TRACK</span>
+          </div>
+        </div>
+        <ul class="spec-bullets">
+          <li>Compact 4-skill verification gate + executable SciPy/NumPy/Astropy transit diagnostic enforcing unit/conditioning checks, multi-detrender alias vetoes, and locked-path spreadsheet recalculation.</li>
+          <li><strong>+0.108</strong> task-macro paired lift (95% CI <code>[+0.019, +0.219]</code> across 34 pairs / 10 domains), <strong>-24.9%</strong> median runtime, and <strong>12/12</strong> behavioral safety pass (0% false refusals).</li>
+        </ul>
+        <div class="spec-links">
+          <a href="https://aparajeets.github.io/phason-labs/" target="_blank" rel="noopener" class="chip-link">PHASON LABS ↗</a>
+        </div>
+      </article>
+
+      <!-- 04 Open-Source LLM & ML Audits -->
+      <article class="specimen-row" data-cat="ai" data-hover-mode="phason">
+        <div class="spec-num">04</div>
+        <div class="spec-head">
+          <h3>Phason Evidence Audits &amp; PR #1048</h3>
+          <div class="spec-meta">
+            <span>PYTORCH · GPT-2 · PEFT · NET:CAL</span>
+            <span>100K+★ UPSTREAM MERGE</span>
+          </div>
+        </div>
+        <ul class="spec-bullets">
+          <li>Diagnosed &amp; fixed a GPT-2 causal KV-cache inference bug matching uncached generation across <strong>30/30 tests</strong>, merged upstream into <code>rasbt/LLMs-from-scratch</code> (<strong>100k+ GitHub stars</strong>).</li>
+          <li>7 executable open-source ML audits uncovering silent <code>float32</code> MLE failures in <code>net:cal</code> and state-transition leaks making frozen <code>PEFT</code> adapters trainable.</li>
+        </ul>
+        <div class="spec-links">
+          <a href="https://github.com/rasbt/LLMs-from-scratch/pull/1048" target="_blank" rel="noopener" class="chip-link chip-link--live">MERGED PR #1048 ↗</a>
+          <a href="https://github.com/AparajeetS/phason-evidence-audits" target="_blank" rel="noopener" class="chip-link">AUDIT SUITE REPO ↗</a>
+        </div>
+      </article>
+
+      <!-- 05 TraceLens -->
+      <article class="specimen-row" data-cat="ai" data-hover-mode="signal">
+        <div class="spec-num">05</div>
+        <div class="spec-head">
+          <h3>TraceLens-Gateway</h3>
+          <div class="spec-meta">
+            <span>MULTI-AGENT SWARM OVERSIGHT</span>
+            <span>APART ALIGNMENT SPRINT · 2026</span>
+          </div>
+        </div>
+        <ul class="spec-bullets">
+          <li>Dual-layer multi-agent oversight system detecting covert rendezvous communication under telemetry packet loss and intercepting malicious workflows sliced across multiple agents.</li>
+          <li>Includes reproducible simulation harness and 8-page technical paper evaluating detection vs. benign-throughput trade-offs.</li>
+        </ul>
+        <div class="spec-links">
+          <a href="https://github.com/AparajeetS/TraceLens/blob/main/report_unified.pdf" target="_blank" rel="noopener" class="chip-link chip-link--live">PAPER PDF ↗</a>
+          <a href="https://github.com/AparajeetS/TraceLens" target="_blank" rel="noopener" class="chip-link">GITHUB ↗</a>
+        </div>
+      </article>
+
+      <!-- 06 TrainTools -->
+      <article class="specimen-row" data-cat="ai" data-hover-mode="phason">
+        <div class="spec-num">06</div>
+        <div class="spec-head">
+          <h3>TrainTools</h3>
+          <div class="spec-meta">
+            <span>PIP INSTALL TRAINTOOLS</span>
+            <span>PYTORCH · CUDA · CLI / MCP</span>
+          </div>
+        </div>
+        <ul class="spec-bullets">
+          <li>Published PyPI package for live PyTorch gradient health, noise scale, plasticity, AUM/EL2N example dynamics, and neural collapse with CLI, JSON, Hugging Face callback &amp; MCP interfaces.</li>
+          <li>Verified bit-exact parameter hashes (<strong>0.0</strong> accuracy delta) across clean/instrumented CUDA T4 runs in PTDB-1; AUM beat mean loss in <strong>12/12</strong> noisy CIFAR-10 runs (<strong>810,000</strong> score rows).</li>
+        </ul>
+        <div class="spec-links">
+          <a href="https://pypi.org/project/traintools/" target="_blank" rel="noopener" class="chip-link chip-link--live">PYPI PACKAGE ↗</a>
+          <a href="https://github.com/AparajeetS/Traintools" target="_blank" rel="noopener" class="chip-link">GITHUB ↗</a>
+        </div>
+      </article>
+
+      <!-- 07 Marginal Baseline Evaluation -->
+      <article class="specimen-row" data-cat="ai" data-hover-mode="phason">
+        <div class="spec-num">07</div>
+        <div class="spec-head">
+          <h3>Marginal Baseline Evaluation (mbe-eval)</h3>
+          <div class="spec-meta">
+            <span>PIP INSTALL MBE-EVAL</span>
+            <span>STATISTICAL METRIC AUDITING</span>
+          </div>
+        </div>
+        <ul class="spec-bullets">
+          <li>Published Python package &amp; CLI (<strong>49 unit tests</strong>) testing whether proposed ML metrics retain predictive signal beyond cheap baselines under cross-fitted &amp; block-permutation inference.</li>
+          <li>Reaudited <strong>9,700</strong> generalization runs across <strong>1,000</strong> configurations and <strong>32</strong> metrics, backed by <strong>48,200</strong> frozen-protocol stress-test ledger rows.</li>
+        </ul>
+        <div class="spec-links">
+          <a href="https://pypi.org/project/mbe-eval/" target="_blank" rel="noopener" class="chip-link chip-link--live">PYPI PACKAGE ↗</a>
+          <a href="https://github.com/AparajeetS/marginal-baseline-eval" target="_blank" rel="noopener" class="chip-link">GITHUB ↗</a>
+        </div>
+      </article>
+
+      <!-- 08 Mineral World Model -->
+      <article class="specimen-row" data-cat="physics" data-hover-mode="attractor">
+        <div class="spec-num">08</div>
+        <div class="spec-head">
+          <h3>Mineral World Model</h3>
+          <div class="spec-meta">
+            <span>3D SCIENTIFIC ML &amp; INVERSION</span>
+            <span>USGS · EARTHSCOPE · BAYESIAN</span>
+          </div>
+        </div>
+        <ul class="spec-bullets">
+          <li>Reproducible 3D geophysical ML pipeline over public USGS &amp; EarthScope data improving spatial-block gold prospectivity from <strong>AUROC 0.915 &rarr; 0.943</strong>.</li>
+          <li>Reduced-physics 3D ore-genesis simulator &amp; held-out synthetic neural inversion reaching <strong>0.817 average precision</strong> (vs. <strong>0.005</strong> chance).</li>
+        </ul>
+        <div class="spec-links">
+          <a href="https://github.com/AparajeetS/Mineral-World-Model" target="_blank" rel="noopener" class="chip-link">GITHUB ↗</a>
+        </div>
+      </article>
+
+      <!-- 09 fsigma8 -->
+      <article class="specimen-row" data-cat="physics" data-hover-mode="signal">
+        <div class="spec-num">09</div>
+        <div class="spec-head">
+          <h3>f&sigma;<sub>8</sub> Growth-Rate Consistency</h3>
+          <div class="spec-meta">
+            <span>NUMERICAL COSMOLOGY · MCMC</span>
+            <span>SSRN PREPRINT · ZENODO</span>
+          </div>
+        </div>
+        <ul class="spec-bullets">
+          <li>Modular Python benchmark for compressed redshift-space growth measurements with provenance tracking, covariance accounting, profile likelihood, MCMC, and bootstrap checks.</li>
+          <li>Ships with Linux GitHub Actions CI, clean-room reproduction suite, SSRN preprint, and Zenodo archival record.</li>
+        </ul>
+        <div class="spec-links">
+          <a href="https://ssrn.com/abstract=7076154" target="_blank" rel="noopener" class="chip-link chip-link--live">SSRN PREPRINT ↗</a>
+          <a href="https://github.com/AparajeetS/fsigma8-growth-consistency" target="_blank" rel="noopener" class="chip-link">GITHUB ↗</a>
+        </div>
+      </article>
+
+      <!-- 10 CDC -->
+      <article class="specimen-row" data-cat="physics" data-hover-mode="attractor">
+        <div class="spec-num">10</div>
+        <div class="spec-head">
+          <h3>Configurational Dispersal Cosmology (CDC)</h3>
+          <div class="spec-meta">
+            <span>THEORETICAL &amp; NUMERICAL PHYSICS</span>
+            <span>2 ZENODO PREPRINTS · GEO K1</span>
+          </div>
+        </div>
+        <ul class="spec-bullets">
+          <li>Two public Zenodo preprints developing dimensionless e-fold background evolution, binding-dependent kinetic suppression, perturbation equations, and non-fluid <code>Geo K1</code> checks.</li>
+          <li>Companion Python numerical solvers, consistency checks, and public research dossier.</li>
+        </ul>
+        <div class="spec-links">
+          <a href="https://doi.org/10.5281/zenodo.20065862" target="_blank" rel="noopener" class="chip-link chip-link--live">PAPER II (ZENODO) ↗</a>
+          <a href="https://doi.org/10.5281/zenodo.18017864" target="_blank" rel="noopener" class="chip-link">PAPER I (ZENODO) ↗</a>
+          <a href="https://github.com/AparajeetS/CDC" target="_blank" rel="noopener" class="chip-link">GITHUB ↗</a>
+        </div>
+      </article>
+
+      <!-- 11 ICARUS & Writings -->
+      <article class="specimen-row" data-cat="physics" data-hover-mode="phason">
+        <div class="spec-num">11</div>
+        <div class="spec-head">
+          <h3>ICARUS &amp; Substack Essays</h3>
+          <div class="spec-meta">
+            <span>BROWSER CBT ENGINE · WRITING</span>
+            <span>LATEX / MATHJAX · ESSAYS</span>
+          </div>
+        </div>
+        <ul class="spec-bullets">
+          <li><strong>ICARUS:</strong> Browser-native tool converting LaTeX/PDF papers into timed CBT exams with figure preservation, MathJax rendering, shuffled attempts, and downloadable analytics.</li>
+          <li><strong>Substack:</strong> Essays on scientific explanation, falsifiability, and open research questions.</li>
+        </ul>
+        <div class="spec-links">
+          <a href="https://substack.com/@aparajeetshadangi" target="_blank" rel="noopener" class="chip-link chip-link--live">SUBSTACK ↗</a>
+          <a href="https://github.com/AparajeetS/Icarus" target="_blank" rel="noopener" class="chip-link">ICARUS GITHUB ↗</a>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <span>&copy; 2026 APARAJEET SHADANGI · <a href="mailto:aparajeet.shadangi@proton.me" class="inline-link">APARAJEET.SHADANGI@PROTON.ME</a></span>
+      <a href="index.html" class="replay-btn">&larr; BACK TO 01 / INDEX</a>
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

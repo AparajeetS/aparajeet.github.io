@@ -1,1681 +1,286 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aparajeet Shadangi</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --bg:            #0A090D;
-    --fg:            #EDE9E3;
-    --fg-muted:      #7A7672;
-    --fg-faint:      #3D3B38;
-    --accent:        #A855F7;
-    --accent-mid:    #7C3AED;
-    --accent-light:  rgba(168, 85, 247, 0.10);
-    --border:        rgba(237, 233, 227, 0.07);
-    --border-accent: rgba(168, 85, 247, 0.22);
-    --serif: 'Cormorant Garamond', Georgia, serif;
-    --sans:  'DM Sans', system-ui, sans-serif;
-    --mono:  'DM Mono', monospace;
-  }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: var(--sans);
-    background: var(--bg);
-    color: var(--fg);
-    font-size: 16px;
-    line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-
-  /* ── STARFIELD CANVAS ── */
-  #starfield {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-  }
-
-  /* ── GRAIN OVERLAY ── */
-  body::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    opacity: 0.032;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-    background-repeat: repeat;
-    background-size: 200px 200px;
-  }
-
-  nav, main, footer, section, .hero { position: relative; z-index: 2; }
-
-  /* ── NAV ── */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 200;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1.2rem 3rem;
-    background: rgba(10, 9, 13, 0.75);
-    backdrop-filter: blur(20px);
-    border-bottom: 0.5px solid var(--border);
-  }
-
-  .nav-left {
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-    text-decoration: none;
-  }
-
-  .star-logo {
-    width: 20px; height: 20px;
-    flex-shrink: 0;
-    animation: starPulse 3s ease-in-out infinite;
-    filter: drop-shadow(0 0 6px rgba(168,85,247,0.6));
-  }
-
-  @keyframes starPulse {
-    0%, 100% { opacity: 0.85; transform: scale(1); }
-    50%       { opacity: 1; transform: scale(1.12); filter: drop-shadow(0 0 10px rgba(168,85,247,0.9)); }
-  }
-
-  .nav-name {
-    font-family: var(--serif);
-    font-size: 1.05rem;
-    font-weight: 400;
-    letter-spacing: 0.01em;
-    color: var(--fg);
-    white-space: nowrap;
-  }
-
-  .nav-links { display: flex; gap: 1.4rem; list-style: none; flex-wrap: nowrap; }
-
-  .nav-links a {
-    font-size: 0.7rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--fg-muted);
-    text-decoration: none;
-    transition: color 0.2s;
-    position: relative;
-  }
-
-  .nav-links a::after {
-    content: '';
-    position: absolute;
-    bottom: -2px; left: 0; right: 100%;
-    height: 0.5px;
-    background: var(--accent);
-    transition: right 0.25s ease;
-  }
-
-  .nav-links a:hover { color: var(--fg); }
-  .nav-links a:hover::after { right: 0; }
-
-  /* ── HERO ── */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    padding: 0 3rem 8vh;
-    border-bottom: 0.5px solid var(--border);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .hero-glow {
-    position: absolute;
-    bottom: -15%; left: -5%;
-    width: 55vw; height: 55vw;
-    background: radial-gradient(ellipse, rgba(124,58,237,0.14) 0%, transparent 68%);
-    pointer-events: none;
-    animation: glowBreath 7s ease-in-out infinite alternate;
-  }
-
-  @keyframes glowBreath {
-    from { opacity: 0.7; transform: scale(1); }
-    to   { opacity: 1;   transform: scale(1.08); }
-  }
-
-  .hero-star-deco {
-    position: absolute;
-    top: 8%; right: 5%;
-    width: 480px; height: 480px;
-    opacity: 0.055;
-    animation: rotateSlow 90s linear infinite;
-    filter: blur(0.5px);
-    will-change: transform;
-  }
-
-  @keyframes rotateSlow { to { transform: rotate(360deg); } }
-
-  .hero-star-deco2 {
-    position: absolute;
-    bottom: 15%; left: 42%;
-    width: 120px; height: 120px;
-    opacity: 0.04;
-    animation: rotateSlow 50s linear infinite reverse;
-  }
-
-  .hero-label {
-    font-family: var(--mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.16em;
-    color: var(--fg-faint);
-    text-transform: uppercase;
-    margin-bottom: 1.5rem;
-    opacity: 0;
-    animation: fadeUp 0.8s ease 0.2s forwards;
-  }
-
-  .hero-name {
-    font-family: var(--serif);
-    font-size: clamp(3.5rem, 8vw, 7rem);
-    font-weight: 300;
-    line-height: 1.0;
-    letter-spacing: -0.01em;
-    color: var(--fg);
-    opacity: 0;
-    animation: fadeUp 0.9s ease 0.35s forwards;
-  }
-
-  .hero-name em {
-    font-style: italic;
-    background: linear-gradient(100deg, #A855F7 0%, #E4BCFF 38%, #A855F7 55%, #7C3AED 100%);
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: shimmer 4s linear infinite;
-    filter: drop-shadow(0 0 28px rgba(168,85,247,0.5));
-  }
-
-  @keyframes shimmer {
-    from { background-position: 0% center; }
-    to   { background-position: 200% center; }
-  }
-
-  .hero-sub {
-    margin-top: 2rem;
-    max-width: 560px;
-    font-size: 1rem;
-    font-weight: 300;
-    color: var(--fg-muted);
-    line-height: 1.75;
-    opacity: 0;
-    animation: fadeUp 0.9s ease 0.55s forwards;
-  }
-
-  .hero-meta {
-    margin-top: 3rem;
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    opacity: 0;
-    animation: fadeUp 0.9s ease 0.7s forwards;
-    flex-wrap: wrap;
-  }
-
-  .badge {
-    text-decoration: none;
-    font-family: var(--mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.08em;
-    color: var(--accent);
-    background: var(--accent-light);
-    border: 0.5px solid var(--border-accent);
-    padding: 0.35rem 0.85rem;
-    border-radius: 2rem;
-    text-transform: uppercase;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    transition: background 0.2s, box-shadow 0.2s;
-  }
-
-  .badge:hover {
-    background: rgba(168,85,247,0.16);
-    box-shadow: 0 0 16px rgba(168,85,247,0.2);
-  }
-
-  .badge-star { width: 10px; height: 10px; flex-shrink: 0; }
-
-  .hero-scroll {
-    font-size: 0.72rem;
-    color: var(--fg-faint);
-    letter-spacing: 0.06em;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .hero-scroll::before {
-    content: '';
-    display: inline-block;
-    width: 1px; height: 24px;
-    background: linear-gradient(to bottom, transparent, var(--fg-faint));
-    animation: scrollPulse 2s ease-in-out infinite;
-  }
-
-  @keyframes scrollPulse {
-    0%, 100% { opacity: 0.3; }
-    50%       { opacity: 1; }
-  }
-
-  /* ── SCROLL REVEAL ── */
-  #liquid-field{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.hero-vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 68% 45%,transparent 0 16%,rgba(10,9,13,.08) 42%,rgba(10,9,13,.83) 100%),linear-gradient(90deg,rgba(10,9,13,.88),transparent 64%)}.hero-orbit{position:absolute;width:min(54vw,680px);aspect-ratio:1;right:2vw;top:50%;translate:0 -50%;border:1px solid rgba(228,188,255,.12);border-radius:50%;pointer-events:none;animation:orbitBreathe 8s ease-in-out infinite}.hero-orbit:before,.hero-orbit:after{content:'';position:absolute;inset:13%;border:1px solid rgba(168,85,247,.12);border-radius:48% 52% 55% 45%;animation:rotateSlow 30s linear infinite}.hero-orbit:after{inset:29%;border-color:rgba(255,255,255,.16);animation-direction:reverse;animation-duration:18s}@keyframes orbitBreathe{50%{transform:scale(1.035);opacity:.72}}.hero-content{position:relative;z-index:3;width:min(820px,72vw)}.story-index{display:flex;align-items:center;gap:.8rem;margin-bottom:1.25rem;font:300 .62rem var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#b5aeb9}.story-index:before{content:'';width:38px;height:1px;background:linear-gradient(90deg,#a855f7,transparent)}.story-index span{color:#e4bcff}.hero-name .line{display:block;overflow:hidden}.hero-name .line>span{display:block;animation:nameReveal 1.15s cubic-bezier(.16,1,.3,1) both}.hero-name .line:nth-child(2)>span{animation-delay:.16s}@keyframes nameReveal{from{transform:translateY(110%) skewY(5deg);filter:blur(8px)}to{transform:none;filter:none}}.hero-manifesto{color:#d7d1d8;max-width:620px}.hero-manifesto strong{color:#fff;font-weight:400}.signal-readout{position:absolute;z-index:3;right:3rem;bottom:8vh;width:205px;padding:1rem 1.1rem;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.025));backdrop-filter:blur(18px) saturate(1.4);box-shadow:inset 0 1px rgba(255,255,255,.11),0 18px 60px rgba(0,0,0,.25)}.signal-title{font:400 .58rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#b6adb9}.signal-value{margin:.45rem 0 .75rem;font:300 1.45rem var(--serif);color:#fff}.signal-line{height:22px;display:flex;gap:3px;align-items:end}.signal-line i{width:2px;height:var(--h);background:linear-gradient(#e4bcff,#7c3aed);border-radius:2px;animation:signal 1.8s ease-in-out infinite alternate;animation-delay:var(--d)}@keyframes signal{to{height:4px;opacity:.35}}@media(max-width:720px){.hero{padding:0 1.35rem 8vh}.hero-content{width:100%}.hero-orbit{width:92vw;right:-36vw;top:34%}.signal-readout{display:none}.hero-sub{font-size:.9rem;max-width:92%}}@media(prefers-reduced-motion:reduce){#liquid-field{display:none}.hero-orbit,.hero-orbit:before,.hero-orbit:after,.signal-line i{animation:none}}
-
-  /* Cosmic research narrative */
-  .hero-vignette{background:radial-gradient(circle at 72% 45%,transparent 0 12%,rgba(10,9,13,.1) 38%,rgba(10,9,13,.88) 100%),linear-gradient(90deg,rgba(10,9,13,.94),transparent 68%)}
-  .hero-orbit{width:min(52vw,650px);right:1vw;top:48%}
-  .hero-orbit:before,.hero-orbit:after{inset:18%;border-radius:50%;transform:rotate(-18deg) scaleY(.42);animation:precess 24s linear infinite}
-  .hero-orbit:after{inset:31%;animation-direction:reverse;animation-duration:17s}
-  @keyframes precess{to{transform:rotate(342deg) scaleY(.42)}}
-  .hero-content{width:min(760px,68vw)}
-  .hero-glow,.hero-star-deco,.hero-star-deco2,.signal-readout{display:none}
-  .cosmic-sequence{position:absolute;z-index:4;right:3.2rem;bottom:7vh;width:min(330px,27vw);border-left:1px solid rgba(228,188,255,.18);padding-left:1.25rem}
-  .cosmic-step{position:relative;padding:.55rem 0 .55rem 1rem;font:300 .62rem var(--mono);letter-spacing:.11em;text-transform:uppercase;color:#5f5a64;transition:color .5s,transform .5s}
-  .cosmic-step:before{content:'';position:absolute;left:-1.47rem;top:1rem;width:7px;height:7px;border-radius:50%;background:#39333f;border:1px solid #776c82}
-  .cosmic-step.active{color:#e7dbea;transform:translateX(4px)}.cosmic-step.active:before{background:#d9b5ff;box-shadow:0 0 15px #a855f7}
-  .cosmic-coordinate{position:absolute;z-index:4;right:3.2rem;top:19vh;font:300 .55rem var(--mono);letter-spacing:.14em;color:#6d6670;text-transform:uppercase;text-align:right}
-  .cosmic-coordinate b{display:block;margin-top:.35rem;font:300 1.05rem var(--serif);color:#e8dfea;letter-spacing:.04em;text-transform:none}
-  @media(max-width:720px){.hero-content{width:100%}.cosmic-sequence{right:1.2rem;bottom:3vh;width:46vw}.cosmic-step{font-size:.5rem;padding:.3rem 0 .3rem .5rem}.cosmic-coordinate{display:none}}
-
-  .hero-content>.hero-sub:not(.cosmic-intro){display:none}.cosmic-intro{font-family:var(--serif);font-size:clamp(1rem,1.5vw,1.3rem);line-height:1.55;max-width:590px}.cosmic-intro em{color:#e4bcff;font-style:italic}
-
-  /* Site-wide cosmic research system */
-  section:not(.hero){isolation:isolate;background-image:linear-gradient(rgba(168,85,247,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(168,85,247,.022) 1px,transparent 1px),radial-gradient(circle at 88% 18%,rgba(124,58,237,.075),transparent 26%);background-size:72px 72px,72px 72px,auto}
-  section:not(.hero)::before{content:attr(data-stage);position:absolute;right:3rem;top:3.2rem;font:300 .55rem var(--mono);letter-spacing:.17em;text-transform:uppercase;color:#4f4a52;z-index:-1}
-  section:not(.hero)::after{content:'';position:absolute;right:3.15rem;top:5.4rem;width:1px;height:clamp(90px,18vh,180px);background:linear-gradient(#7c3aed,transparent);opacity:.32;z-index:-1}
-  .section-label{color:#a69eaa;letter-spacing:.2em}.section-label::before{box-shadow:0 0 12px rgba(168,85,247,.75)}
-  .research-item,.tl-item,.stack-item,.math-item,.contact-link{position:relative;background:linear-gradient(90deg,rgba(255,255,255,.018),transparent 68%);border-color:rgba(228,188,255,.1)}
-  .research-item:hover,.contact-link:hover{background:linear-gradient(90deg,rgba(168,85,247,.095),rgba(168,85,247,.018) 58%,transparent);box-shadow:inset 1px 0 #a855f7}
-  .wip-block{position:relative;border:1px solid rgba(228,188,255,.09)!important;border-radius:22px;padding:2rem!important;margin-bottom:1rem!important;background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.008));box-shadow:inset 0 1px rgba(255,255,255,.045)}
-  .wip-block::after{content:'IN ANALYSIS';position:absolute;right:1.3rem;top:1.2rem;font:300 .5rem var(--mono);letter-spacing:.16em;color:#756d79}
-  .timeline::before{content:'';position:absolute;left:8.7rem;top:0;bottom:0;width:1px;background:linear-gradient(transparent,rgba(168,85,247,.35),transparent)}
-  .tl-item::after{content:'';position:absolute;left:8.48rem;top:2.25rem;width:7px;height:7px;border-radius:50%;background:#342e39;border:1px solid #776b80}
-  .tl-item--active::after{background:#e4bcff;box-shadow:0 0 15px #a855f7}
-  .approach-body,.contact-grid{position:relative}.approach-body::before,.contact-grid::before{content:'';position:absolute;inset:-2rem;border:1px solid rgba(228,188,255,.055);border-radius:28px;pointer-events:none}
-  footer{background:linear-gradient(90deg,rgba(124,58,237,.06),transparent 45%);border-top-color:rgba(228,188,255,.1)}
-  @media(max-width:720px){section:not(.hero)::before,section:not(.hero)::after{display:none}.wip-block{padding:1.25rem!important}.timeline::before{left:4.2rem}.tl-item::after{left:3.98rem}}
-
-  nav::after{content:'';position:absolute;left:0;bottom:-1px;width:var(--cosmic-progress,0%);height:1px;background:linear-gradient(90deg,#7c3aed,#e4bcff);box-shadow:0 0 10px rgba(168,85,247,.8);transition:width .12s linear}
-  .nav-name::after{content:' / RESEARCH LOG';font:300 .5rem var(--mono);letter-spacing:.12em;color:#5f5962;margin-left:.7rem}
-  @media(max-width:720px){.nav-name::after{display:none}}
-
-  /* FULL MOTION REDESIGN — COSMOS LEARNING ITSELF */
-  #continuum{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.9;mix-blend-mode:screen}
-  section:not(.hero){min-height:72vh;overflow:hidden;transition:background-color .8s ease}
-  section:not(.hero).chapter-active{background-color:rgba(14,10,20,.42)}
-  .chapter-viz{position:absolute;right:3rem;top:7.2rem;width:260px;height:160px;z-index:-1;opacity:.56;perspective:700px;transition:opacity .8s,transform 1.2s cubic-bezier(.16,1,.3,1);transform:translateY(24px) scale(.94)}
-  .chapter-active .chapter-viz{opacity:.95;transform:none}
-  .chapter-viz::before{content:attr(data-readout);position:absolute;right:0;top:-1.6rem;font:300 .5rem var(--mono);letter-spacing:.16em;color:#756d7d;text-transform:uppercase}
-  .viz-halo{position:absolute;left:50%;top:50%;width:116px;height:116px;border:1px solid rgba(215,174,255,.24);border-radius:50%;transform:translate(-50%,-50%) rotateX(68deg);box-shadow:0 0 34px rgba(124,58,237,.12),inset 0 0 22px rgba(168,85,247,.08);animation:vizOrbit 12s linear infinite}
-  .viz-halo::before,.viz-halo::after{content:'';position:absolute;inset:16px;border:1px dashed rgba(228,188,255,.28);border-radius:50%;animation:vizOrbit 8s linear infinite reverse}.viz-halo::after{inset:38px;background:#dcbaff;border:0;box-shadow:0 0 18px #a855f7}
-  .viz-node{position:absolute;left:var(--x);top:var(--y);width:5px;height:5px;border:1px solid rgba(228,188,255,.65);border-radius:50%;background:#160f1d;box-shadow:0 0 9px rgba(168,85,247,.55);animation:nodeThink 2.8s ease-in-out infinite;animation-delay:var(--d)}
-  .viz-node::after{content:'';position:absolute;width:var(--w);height:1px;left:4px;top:1px;background:linear-gradient(90deg,rgba(168,85,247,.65),transparent);transform:rotate(var(--r));transform-origin:left}
-  .viz-pixel{position:absolute;left:var(--x);top:var(--y);width:3px;height:3px;border-radius:50%;background:rgba(224,191,255,.72);box-shadow:0 0 8px rgba(168,85,247,.45);animation:pixelInfer 3.2s ease-in-out infinite;animation-delay:var(--d)}
-  @keyframes vizOrbit{to{rotate:360deg}}@keyframes nodeThink{50%{transform:scale(1.8);background:#e4bcff;box-shadow:0 0 16px #a855f7}}@keyframes pixelInfer{0%,100%{opacity:.16;transform:translate(0,0)}50%{opacity:1;transform:translate(var(--dx),var(--dy))}}
-  #research .chapter-viz .viz-halo{border-radius:42% 58%;animation-duration:17s}
-  #work .chapter-viz{transform-style:preserve-3d}.chapter-active#work .chapter-viz{transform:rotateX(5deg) rotateY(-8deg)}
-  #timeline .viz-halo{width:150px;height:70px}.chapter-active#timeline .viz-halo{animation-duration:7s}
-  #approach .viz-halo{border-radius:0;transform:translate(-50%,-50%) rotate(45deg);width:92px;height:92px}
-  #contact .chapter-viz{filter:drop-shadow(0 0 22px rgba(168,85,247,.22))}.chapter-active#contact .chapter-viz{animation:transmit 2.6s ease-in-out infinite}@keyframes transmit{50%{filter:drop-shadow(0 0 38px rgba(228,188,255,.48))}}
-  .research-item{isolation:isolate}.research-item::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,transparent 35%,rgba(228,188,255,.08) 50%,transparent 65%);translate:-120% 0;transition:translate .75s cubic-bezier(.16,1,.3,1)}.research-item:hover::after{translate:120% 0}
-  .research-num{position:relative}.research-num::after{content:'';position:absolute;left:0;top:1.4rem;width:22px;height:1px;background:#5d5167;box-shadow:5px 4px #332a3b,12px 8px #6e4f86;transition:box-shadow .35s,width .35s}.research-item:hover .research-num::after{width:34px;box-shadow:9px 4px #a855f7,20px 8px #e4bcff}
-  .tag{backdrop-filter:blur(8px);transition:transform .25s,border-color .25s,background .25s}.research-item:hover .tag{transform:translateY(-2px);background:rgba(168,85,247,.08)}
-  .wip-block{overflow:hidden;transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s}.wip-block:hover{transform:translateY(-5px);box-shadow:0 28px 70px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.08)}.wip-block::before{content:'';position:absolute;width:180px;height:180px;right:-80px;bottom:-110px;border:1px solid rgba(168,85,247,.18);border-radius:50%;box-shadow:0 0 0 24px rgba(168,85,247,.025),0 0 0 48px rgba(168,85,247,.018);animation:cardOrbit 9s ease-in-out infinite}@keyframes cardOrbit{50%{transform:scale(1.12) rotate(16deg);opacity:.55}}
-  .tl-item{transition:transform .4s,color .4s}.tl-item:hover{transform:translateX(8px)}.tl-item::after{transition:transform .4s,background .4s,box-shadow .4s}.tl-item:hover::after{transform:scale(1.7);background:#e4bcff;box-shadow:0 0 18px #a855f7}
-  .approach-pull em,.contact-pull em{background:linear-gradient(90deg,#a855f7,#f0d7ff,#7c3aed);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:shimmer 5s linear infinite}
-  @media(max-width:900px){.chapter-viz{right:1.5rem;top:5rem;opacity:.3;width:190px}.chapter-active .chapter-viz{opacity:.48}}
-  @media(max-width:720px){#continuum{opacity:.5}.chapter-viz{top:4.5rem;right:-2rem;transform:scale(.72);opacity:.22}.chapter-active .chapter-viz{transform:scale(.72);opacity:.34}section:not(.hero){min-height:auto}}
-  @media(prefers-reduced-motion:reduce){#continuum{display:none}.chapter-viz *,.chapter-viz,.wip-block::before{animation:none!important}.chapter-viz{transform:none}.research-item::after{display:none}}
-
-  /* FUNDER-FACING EDITORIAL PASS */
-  #liquid-field{opacity:.5;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(ellipse at 72% 48%,#000 0 32%,rgba(0,0,0,.72) 52%,transparent 78%);mask-image:radial-gradient(ellipse at 72% 48%,#000 0 32%,rgba(0,0,0,.72) 52%,transparent 78%)}
-  .hero-vignette{background:radial-gradient(ellipse at 72% 47%,transparent 0 25%,rgba(10,9,13,.22) 51%,rgba(10,9,13,.93) 82%),linear-gradient(90deg,#0a090d 0,rgba(10,9,13,.86) 32%,transparent 72%)}
-  .hero-name{line-height:1.04}.hero-name .line{overflow:visible;padding-bottom:.09em}.hero-name .line:nth-child(2){margin-top:-.05em}.hero-name em{filter:none;text-shadow:0 0 32px rgba(168,85,247,.18)}
-  .hero-label{font-size:0}.hero-label::after{content:'Independent Researcher / Founder, Phason Labs';font:300 .72rem var(--mono);letter-spacing:.16em}
-  #continuum{opacity:.42}.chapter-viz{opacity:.22}.chapter-active .chapter-viz{opacity:.5}
-  section:not(.hero){background-image:radial-gradient(circle at 88% 18%,rgba(124,58,237,.045),transparent 28%);background-size:auto;background-repeat:no-repeat}
-  .wip-block{backdrop-filter:none!important;background:rgba(255,255,255,.012)!important;border-radius:4px!important;box-shadow:none!important}
-  #timeline,#work>.wip-block{display:none}
-  #research>.research-list,.approach-text{display:none}
-  .about-brief{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(3rem,7vw,7rem);align-items:start;max-width:1120px}
-  .about-brief h2,.phason-intro h2{font:300 clamp(2rem,4vw,4rem)/1.02 var(--serif);letter-spacing:-.025em;color:var(--fg)}
-  .about-brief h2 em,.phason-intro h2 em{font-style:italic;color:#c58bf5}
-  .about-brief-copy{font-size:.98rem;line-height:1.78;color:#918a94}.about-brief-copy strong{color:#e8e1e9;font-weight:400}
-  .about-brief-copy p+p{margin-top:1.15rem}
-  .about-proof-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:1.5rem;border-top:1px solid rgba(228,188,255,.13);border-bottom:1px solid rgba(228,188,255,.09)}
-  .about-proof{min-height:150px;padding:1.4rem 2rem 1.5rem 0;border-right:1px solid rgba(228,188,255,.08)}.about-proof+.about-proof{padding-left:2rem}.about-proof:last-child{border-right:0}
-  .about-proof strong{display:block;margin-bottom:.35rem;font:300 clamp(2rem,3.4vw,3rem)/1 var(--serif);color:#eee7ef}.about-proof span{display:block;margin-bottom:.6rem;font:300 .52rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#a379bd}.about-proof p{max-width:290px;font-size:.76rem;line-height:1.58;color:#7f7882}
-  .funding-signal{margin-top:1.5rem;padding:1.25rem 0;border-top:1px solid rgba(228,188,255,.14);border-bottom:1px solid rgba(228,188,255,.08);display:grid;grid-template-columns:10rem 1fr auto;gap:1.5rem;align-items:center}
-  .funding-signal-label{font:300 .58rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#9c7ab4}.funding-signal-copy{font:300 1.05rem var(--serif);color:#d9d1dc}.funding-signal-year{font:300 .62rem var(--mono);color:#68616b}
-  .research-brief-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(228,188,255,.12);border-bottom:1px solid rgba(228,188,255,.08)}
-  .research-brief{position:relative;min-height:340px;padding:2rem 2rem 2.3rem;border-right:1px solid rgba(228,188,255,.08);text-decoration:none;color:inherit;overflow:hidden;transition:background .45s,transform .45s}
-  .research-brief:last-child{border-right:0}.research-brief:hover{background:rgba(168,85,247,.045);transform:translateY(-4px)}
-  .research-brief::before{content:'';position:absolute;width:78px;height:78px;right:-26px;top:-26px;border:1px solid rgba(168,85,247,.18);border-radius:50%;transition:transform .7s}.research-brief:hover::before{transform:scale(1.45)}
-  .brief-kicker{font:300 .56rem var(--mono);letter-spacing:.15em;color:#746b78;text-transform:uppercase}.research-brief h3{margin:4.2rem 0 1rem;font:400 1.55rem/1.13 var(--serif);color:#eee8ef}.research-brief p{font-size:.84rem;line-height:1.72;color:#827b86}.brief-link{position:absolute;left:2rem;bottom:1.5rem;font:300 .58rem var(--mono);letter-spacing:.1em;color:#a677c5;text-transform:uppercase}
-  .phason-intro{display:grid;grid-template-columns:1fr 1fr;gap:clamp(3rem,8vw,8rem);align-items:end;margin-bottom:4rem}.phason-intro p{font-size:.95rem;line-height:1.8;color:#8e8791}.phason-intro strong{color:#e7e0e9;font-weight:400}
-  .phason-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(228,188,255,.09);border:1px solid rgba(228,188,255,.09)}
-  .phason-card{position:relative;min-height:310px;padding:1.8rem;background:#0c0a0f;overflow:hidden;transition:background .4s;text-decoration:none;color:inherit}.phason-card:hover{background:#120d17}
-  .phason-card::after{content:'';position:absolute;left:0;bottom:0;width:var(--signal,42%);height:2px;background:linear-gradient(90deg,#7c3aed,#e4bcff);transition:width .6s}.phason-card:hover::after{width:100%}
-  .phason-index{font:300 .55rem var(--mono);letter-spacing:.14em;color:#6e6672}.phason-card h3{margin:4.5rem 0 .75rem;font:400 1.65rem var(--serif);color:#eee7ef}.phason-card p{font-size:.82rem;line-height:1.7;color:#817985}.phason-status{position:absolute;left:1.8rem;bottom:1.6rem;font:300 .56rem var(--mono);letter-spacing:.12em;color:#a378bf;text-transform:uppercase}
-  .phason-ongoing{margin-top:1px;padding:1.25rem 1.5rem;display:flex;align-items:center;gap:1rem;background:rgba(168,85,247,.035);border:1px solid rgba(228,188,255,.08);font-size:.78rem;color:#817a84}.phason-ongoing b{font:300 .56rem var(--mono);letter-spacing:.13em;text-transform:uppercase;color:#b58aca}.phason-ongoing span{color:#c9c0cc}
-  .principle-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(228,188,255,.12)}.principle{padding:1.5rem 1.5rem 1.5rem 0;border-right:1px solid rgba(228,188,255,.08)}.principle+.principle{padding-left:1.5rem}.principle:last-child{border-right:0}.principle b{display:block;margin-bottom:.6rem;font:400 1.1rem var(--serif);color:#ddd5df}.principle span{font-size:.78rem;line-height:1.65;color:#7d7680}
-  @media(max-width:800px){.about-brief,.phason-intro{grid-template-columns:1fr;gap:1.5rem}.about-proof-grid{grid-template-columns:1fr}.about-proof,.about-proof+.about-proof{min-height:auto;padding:1.25rem 0;border-right:0;border-bottom:1px solid rgba(228,188,255,.08)}.about-proof:last-child{border-bottom:0}.funding-signal{grid-template-columns:1fr;gap:.5rem}.research-brief-list,.phason-grid,.principle-grid{grid-template-columns:1fr}.research-brief{min-height:270px;border-right:0;border-bottom:1px solid rgba(228,188,255,.08)}.phason-card{min-height:270px}.principle{border-right:0;border-bottom:1px solid rgba(228,188,255,.08);padding:1.2rem 0!important}.phason-ongoing{align-items:flex-start;flex-direction:column}}
-
-  /* PHASON RESEARCH SYSTEM — TEXT IS PART OF THE ANIMATION */
-  .phason-site-link{display:inline-block;color:#e8dfeb;text-decoration:none;border-bottom:1px solid rgba(197,139,245,.42);transition:color .25s,border-color .25s,letter-spacing .25s}.phason-site-link:hover{color:#d9b3f6;border-color:#d9b3f6;letter-spacing:.015em}.phason-intro-copy{display:flex;flex-direction:column;gap:1.35rem}.phason-definition{padding-left:1.15rem;border-left:1px solid rgba(197,139,245,.28);font-size:.86rem!important;line-height:1.75!important;color:#77717a!important}.phason-definition b{display:block;margin-bottom:.28rem;font:400 1rem var(--serif);color:#cfc5d1}
-  #work>.chapter-viz{display:none}
-  .phason-system{position:relative;height:clamp(600px,68vw,720px);border-top:1px solid rgba(228,188,255,.1);border-bottom:1px solid rgba(228,188,255,.1);overflow:hidden;isolation:isolate}
-  .phason-system::before{content:'';position:absolute;inset:8% 18%;border:1px solid rgba(168,85,247,.1);border-radius:50%;transform:rotate(-8deg) scaleY(.62);animation:systemPrecess 18s linear infinite;z-index:-1}
-  .phason-system::after{content:'';position:absolute;left:50%;top:50%;width:420px;height:420px;translate:-50% -50%;background:radial-gradient(circle,rgba(124,58,237,.11),rgba(124,58,237,.035) 32%,transparent 68%);animation:systemBreathe 5s ease-in-out infinite;z-index:-1}
-  .phason-links{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:0}.phason-links path{fill:none;stroke:rgba(183,125,224,.27);stroke-width:1;stroke-dasharray:4 9;animation:pathFlow 18s linear infinite}.phason-links .pulse{fill:#e8caff;filter:drop-shadow(0 0 7px #a855f7)}
-  .phason-core{position:absolute;left:50%;top:50%;width:190px;height:190px;translate:-50% -50%;z-index:2;border:1px solid rgba(228,188,255,.26);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:inherit;text-decoration:none;background:radial-gradient(circle,#0a090d 0 58%,rgba(10,9,13,.94) 72%,transparent 73%);box-shadow:0 0 0 18px rgba(168,85,247,.018),0 0 55px rgba(124,58,237,.1);animation:coreFloat 5s ease-in-out infinite}
-  .phason-core::before,.phason-core::after{content:'';position:absolute;inset:-22px;border:1px solid rgba(168,85,247,.12);border-radius:50%;animation:coreOrbit 11s linear infinite}.phason-core::after{inset:-42px;border-style:dashed;animation-direction:reverse;animation-duration:17s}
-  .phason-core span,.system-node>span{font:300 .51rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#887d8f}.phason-core strong{margin:.55rem 0;font:300 2rem/1 var(--serif);color:#f0e8f3}.phason-core small,.system-node small{font:300 .53rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#ad7fca}
-  .system-node{position:absolute;width:min(275px,27%);z-index:2;color:inherit;text-decoration:none;background:radial-gradient(ellipse at 38% 50%,#0a090d 0 58%,rgba(10,9,13,.96) 74%,transparent 100%);transition:transform .5s cubic-bezier(.16,1,.3,1),filter .5s}.system-node::before{content:'';position:absolute;left:-17px;top:8px;width:4px;height:4px;border-radius:50%;background:#b978e7;box-shadow:7px 0 rgba(228,188,255,.34),0 7px rgba(168,85,247,.25),7px 7px rgba(228,188,255,.16);animation:nodePixels 2.8s steps(2,end) infinite}.system-node::after{content:'';position:absolute;left:-27px;top:-3px;width:26px;height:26px;border:1px solid rgba(168,85,247,.16);border-radius:50%;animation:nodeHalo 3.4s ease-in-out infinite}
-  .system-node:hover{transform:translateY(-6px);filter:drop-shadow(0 9px 20px rgba(168,85,247,.13))}.system-node strong{display:block;margin:.45rem 0 .45rem;font:400 clamp(1.35rem,2.6vw,2.15rem) var(--serif);color:#eee7ef}.system-node p{font-size:.78rem;line-height:1.62;color:#89818c;max-width:270px}.system-node small{display:block;margin-top:.7rem}
-  .node-mbe{left:6%;top:18%}.node-pea{right:3%;top:20%}.node-train{left:11%;bottom:13%}.node-frontier{right:4%;bottom:14%}.node-pea::before{animation-delay:-.7s}.node-train::before{animation-delay:-1.4s}.node-frontier::before{animation-delay:-2.1s}
-  .phason-ongoing{background:transparent;border:0;border-bottom:1px solid rgba(228,188,255,.08);padding:1.3rem 0;margin:0}.phason-ongoing b{min-width:10rem}
-  .research-brief-list{grid-template-columns:repeat(2,minmax(0,1fr))}.research-brief{min-height:300px}.research-brief:nth-child(2n){border-right:0}.research-brief:nth-child(-n+2){border-bottom:1px solid rgba(228,188,255,.08)}.research-brief-mbe::before{box-shadow:0 0 32px rgba(168,85,247,.12)}
-  @keyframes pathFlow{to{stroke-dashoffset:-130}}@keyframes coreFloat{50%{transform:translateY(-8px);box-shadow:0 0 0 28px rgba(168,85,247,.012),0 0 72px rgba(124,58,237,.17)}}@keyframes coreOrbit{to{rotate:360deg}}@keyframes systemPrecess{to{rotate:352deg}}@keyframes systemBreathe{50%{transform:scale(1.17);opacity:.68}}@keyframes nodePixels{50%{opacity:.32;transform:translate(3px,3px)}}@keyframes nodeHalo{50%{transform:scale(1.35);opacity:.25}}
-  @media(max-width:800px){.phason-system{height:auto;padding:5rem 0 2rem;display:grid;grid-template-columns:1fr;gap:2.4rem}.phason-links,.phason-system::before{display:none}.phason-core,.system-node{position:relative;inset:auto!important;left:auto;right:auto;top:auto;bottom:auto;translate:none;width:auto}.phason-core{width:160px;height:160px;margin:0 auto 2rem}.system-node{margin-left:2rem;padding-bottom:1.2rem;border-bottom:1px solid rgba(228,188,255,.08)}.system-node p{max-width:100%}.research-brief-list{grid-template-columns:1fr}.research-brief{border-right:0!important;border-bottom:1px solid rgba(228,188,255,.08)}}
-  /* Orbital project instruments */
-  .system-node{width:min(310px,31%);min-height:122px;padding-left:72px;background:none}.system-node::before,.system-node::after{content:none}.node-glyph{position:absolute;left:0;top:28px;width:54px;height:54px;border:1px solid rgba(202,151,236,.34);border-radius:50%;box-shadow:0 0 24px rgba(130,64,177,.1);transition:transform .5s,box-shadow .5s}.node-glyph::before,.node-glyph::after{content:'';position:absolute}.node-glyph::before{left:50%;top:50%;width:6px;height:6px;translate:-50% -50%;border-radius:50%;background:#e1b9f8;box-shadow:0 0 12px #a855f7}
-  .node-mbe .node-glyph::after{left:8px;right:8px;top:26px;height:1px;background:linear-gradient(90deg,transparent,#a855f7,#edd6fa,transparent);animation:glyphScan 2.4s ease-in-out infinite}.node-mbe .node-glyph{background:radial-gradient(circle at 50% 50%,transparent 0 10px,rgba(168,85,247,.12) 11px,transparent 12px)}
-  .node-pea .node-glyph::after{inset:8px;border:1px dashed rgba(228,188,255,.42);border-radius:50%;animation:coreOrbit 7s linear infinite}.node-pea .node-glyph::before{box-shadow:0 0 0 7px rgba(168,85,247,.08),0 0 14px #a855f7}
-  .node-train .node-glyph::after{left:8px;right:8px;top:18px;height:18px;background:linear-gradient(135deg,transparent 0 18%,#b96ce5 19% 22%,transparent 23% 38%,#e3c3f6 39% 42%,transparent 43% 58%,#9950c8 59% 62%,transparent 63%);animation:glyphWave 1.8s ease-in-out infinite}.node-train .node-glyph::before{width:4px;height:4px}
-  .node-frontier .node-glyph{border-style:dashed;animation:frontierRing 8s linear infinite}.node-frontier .node-glyph::after{inset:11px;border:1px solid rgba(168,85,247,.28);border-radius:42% 58% 61% 39%;animation:coreOrbit 5s linear infinite reverse}
-  .system-node:hover .node-glyph{transform:scale(1.12) rotate(-5deg);box-shadow:0 0 34px rgba(168,85,247,.22)}
-  @keyframes glyphScan{0%,100%{transform:translateY(-10px);opacity:.2}50%{transform:translateY(10px);opacity:1}}@keyframes glyphWave{50%{transform:scaleY(1.6);filter:brightness(1.4)}}@keyframes frontierRing{to{rotate:360deg}}
-  @media(max-width:800px){.system-node{padding-left:72px;min-height:130px}.node-glyph{top:25px}}
-  @media(prefers-reduced-motion:reduce){.phason-system *,.phason-system::before,.phason-system::after{animation:none!important}}
-
-  /* SECTION MOTION THAT CARRIES MEANING */
-  .chapter-viz::before{animation:readoutSignal 3.2s steps(2,end) infinite}
-  .funding-signal{position:relative;overflow:hidden}.funding-signal::after{content:'';position:absolute;left:-28%;bottom:-1px;width:28%;height:1px;background:linear-gradient(90deg,transparent,#d9adf5,transparent);animation:evidenceSweep 5s ease-in-out infinite}
-  #research.chapter-active .research-brief h3{animation:titleResolve .85s cubic-bezier(.16,1,.3,1) both}#research.chapter-active .research-brief:nth-child(2) h3{animation-delay:.08s}#research.chapter-active .research-brief:nth-child(3) h3{animation-delay:.16s}#research.chapter-active .research-brief:nth-child(4) h3{animation-delay:.24s}
-  #approach.chapter-active .principle b{animation:titleResolve .8s cubic-bezier(.16,1,.3,1) both}#approach.chapter-active .principle:nth-child(2) b{animation-delay:.12s}#approach.chapter-active .principle:nth-child(3) b{animation-delay:.24s}
-  #contact.chapter-active .contact-grid::after{content:'';position:absolute;right:10%;top:50%;width:20px;height:20px;border:1px solid rgba(196,139,235,.38);border-radius:50%;animation:contactWave 2.8s ease-out infinite;pointer-events:none}
-  @keyframes readoutSignal{50%{color:#c497df;letter-spacing:.2em}}@keyframes evidenceSweep{50%,100%{left:100%}}@keyframes titleResolve{from{opacity:0;transform:translateY(15px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}@keyframes contactWave{to{transform:scale(12);opacity:0}}
-
-  /* CONTENT-LED MOTION */
-  .section-label{overflow:hidden}.chapter-active>.section-label{animation:labelResolve .8s cubic-bezier(.16,1,.3,1) both}.chapter-active>.section-label::before{animation:labelLine .9s cubic-bezier(.16,1,.3,1) both}
-  #about.chapter-active .about-brief h2{animation:contentHeadline 1s cubic-bezier(.16,1,.3,1) both}#about.chapter-active .about-brief-copy p{animation:contentCopy .85s cubic-bezier(.16,1,.3,1) both}#about.chapter-active .about-brief-copy p+ p{animation-delay:.14s}#about.chapter-active .funding-signal>*{animation:contentCopy .8s cubic-bezier(.16,1,.3,1) both}#about.chapter-active .funding-signal>:nth-child(2){animation-delay:.1s}#about.chapter-active .funding-signal>:nth-child(3){animation-delay:.2s}
-  #research.chapter-active .research-brief{animation:researchEnter .9s cubic-bezier(.16,1,.3,1) both}#research.chapter-active .research-brief:nth-child(2){animation-delay:.08s}#research.chapter-active .research-brief:nth-child(3){animation-delay:.16s}#research.chapter-active .research-brief:nth-child(4){animation-delay:.24s}
-  .research-brief h3{position:relative;display:inline-block}.research-brief h3::after{content:'';position:absolute;left:0;right:100%;bottom:-.35rem;height:1px;background:linear-gradient(90deg,#9f57cc,#e2c2f8);transition:right .55s cubic-bezier(.16,1,.3,1)}.research-brief:hover h3::after{right:0}.research-brief p{transition:color .35s,transform .35s}.research-brief:hover p{color:#aaa1ad;transform:translateY(4px)}.brief-link{transition:letter-spacing .35s,color .35s}.research-brief:hover .brief-link{letter-spacing:.15em;color:#d7a8f3}
-  #work.chapter-active .phason-intro h2{animation:contentHeadline 1s cubic-bezier(.16,1,.3,1) both}#work.chapter-active .phason-intro p{animation:contentCopy .9s .12s cubic-bezier(.16,1,.3,1) both}#work.chapter-active .phason-intro .phason-definition{animation-delay:.24s}.phason-core strong{transition:letter-spacing .45s,color .45s}.phason-core:hover strong{letter-spacing:.04em;color:#fff}.system-node strong{position:relative;display:inline-block}.system-node strong::after{content:'';position:absolute;left:0;right:100%;bottom:-2px;height:1px;background:#bd7ce5;transition:right .45s}.system-node:hover strong::after{right:0}.system-node p{transition:color .35s,transform .35s}.system-node:hover p{color:#b1a8b4;transform:translateX(5px)}
-  #approach.chapter-active .approach-pull{animation:contentHeadline 1s cubic-bezier(.16,1,.3,1) both}.principle{position:relative;overflow:hidden;transition:transform .4s,color .4s}.principle::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:linear-gradient(90deg,#7c3aed,#e4bcff);transition:width .55s cubic-bezier(.16,1,.3,1)}.principle:hover{transform:translateY(-5px)}.principle:hover::after{width:100%}.principle span{display:block;transition:color .35s,transform .35s}.principle:hover span{color:#a79fac;transform:translateY(3px)}
-  #contact.chapter-active .contact-pull{animation:contentHeadline 1s cubic-bezier(.16,1,.3,1) both}#contact.chapter-active .contact-link{animation:contactEnter .75s cubic-bezier(.16,1,.3,1) both}#contact.chapter-active .contact-link:nth-child(2){animation-delay:.07s}#contact.chapter-active .contact-link:nth-child(3){animation-delay:.14s}#contact.chapter-active .contact-link:nth-child(4){animation-delay:.21s}#contact.chapter-active .contact-link:nth-child(5){animation-delay:.28s}.contact-link-value{transition:letter-spacing .35s,color .35s}.contact-link:hover .contact-link-value{letter-spacing:.025em;color:#e7c9f7}.contact-link-label{transition:color .35s,transform .35s}.contact-link:hover .contact-link-label{color:#b67ed6;transform:translateX(4px)}
-  .nav-links a[aria-current="true"]{color:#e5dce7}.nav-links a[aria-current="true"]::after{right:0;box-shadow:0 0 9px rgba(168,85,247,.72)}
-  @keyframes labelResolve{from{opacity:0;letter-spacing:.36em;transform:translateX(-18px)}to{opacity:1;letter-spacing:.2em;transform:none}}@keyframes labelLine{from{width:0;opacity:0}to{width:20px;opacity:1}}@keyframes contentHeadline{from{opacity:0;transform:translateY(38px) skewY(2deg);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}@keyframes contentCopy{from{opacity:0;transform:translateY(18px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}@keyframes researchEnter{from{opacity:0;clip-path:inset(0 100% 0 0);transform:translateY(20px)}to{opacity:1;clip-path:inset(0);transform:none}}@keyframes contactEnter{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
-  @media(prefers-reduced-motion:reduce){.chapter-active *{animation:none!important}.research-brief p,.system-node p,.principle,.principle span,.contact-link-value,.contact-link-label{transition:none!important}}
-
-  /* PHASON IDENTITY + INTERACTIVE 3D LATTICE */
-  .phason-intro{align-items:start}.phason-intro-visual{min-height:560px;display:flex;flex-direction:column}.phason-intro-visual h2{margin-top:auto}.phason-intro-copy{padding-top:2.2rem}
-  .phason-brand-lockup{align-self:flex-start;display:flex;align-items:center;gap:.8rem;color:#dcd5df;text-decoration:none;font:600 .62rem var(--sans);letter-spacing:.24em;transition:color .3s,letter-spacing .3s}.phason-brand-lockup:hover{color:#f2ebf5;letter-spacing:.28em}
-  .phason-mark{position:relative;display:inline-block;width:34px;height:34px;flex:0 0 34px;isolation:isolate}.phason-mark::before,.phason-mark::after{content:'';position:absolute;width:14px;height:23px;top:5px;border:2px solid #e5dee8;background:transparent;opacity:.85}.phason-mark::before{left:4px;transform:skewY(-9deg)}.phason-mark::after{right:4px;transform:skewY(9deg)}.phason-mark i{position:absolute;left:1px;top:16px;width:32px;height:2px;z-index:3;background:#a855f7}.phason-mark i::after{content:'';position:absolute;left:13px;top:-2px;width:6px;height:6px;border-radius:50%;background:#c47cf0;box-shadow:0 0 0 3px #0a090d,0 0 14px rgba(168,85,247,.78);animation:markPhase 2.8s ease-in-out infinite}
-  .phason-mark-core{width:26px;height:26px;flex-basis:26px;margin:.25rem 0}.phason-mark-core::before,.phason-mark-core::after{width:10px;height:17px;top:4px;border-width:1px}.phason-mark-core::before{left:3px}.phason-mark-core::after{right:3px}.phason-mark-core i{left:1px;top:12px;width:24px}.phason-mark-core i::after{left:9px}
-  .phason-model{position:relative;width:min(420px,100%);height:310px;margin:1.25rem 0 1.5rem;perspective:900px;cursor:crosshair;touch-action:none}.phason-model::before{content:'';position:absolute;left:50%;top:48%;width:260px;height:120px;translate:-50% -50%;background:radial-gradient(ellipse,rgba(123,57,168,.13),transparent 68%);filter:blur(10px)}
-  .phason-space{position:absolute;left:50%;top:46%;width:230px;height:230px;translate:-50% -50%;transform-style:preserve-3d;transform:rotateX(var(--view-y,62deg)) rotateZ(var(--view-x,45deg));transition:transform .18s ease-out;animation:latticeFloat 6s ease-in-out infinite}
-  .phase-plane{position:absolute;inset:0;border:1px solid rgba(224,188,246,.18);border-radius:38% 62% 52% 48%;transform-style:preserve-3d}.phase-reference{transform:translateZ(-38px);opacity:.38}.phase-shifting{transform:translateZ(38px);border-color:rgba(184,102,229,.3);box-shadow:inset 0 0 35px rgba(168,85,247,.04)}
-  .phase-site{position:absolute;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#87758f;box-shadow:0 0 6px rgba(217,176,242,.28);transform:translateZ(0)}.phase-shifting .phase-site{background:#dcb9f2;box-shadow:0 0 9px rgba(168,85,247,.65);animation:siteRearrange 5.2s ease-in-out infinite;animation-delay:var(--delay)}
-  .phase-axis{position:absolute;left:-26px;right:-26px;top:50%;height:1px;background:linear-gradient(90deg,transparent,#8d43b8,#e7c8f8,#8d43b8,transparent);transform:translateZ(62px);box-shadow:0 0 12px rgba(168,85,247,.4)}.phase-axis::after{content:'';position:absolute;left:calc(50% - 4px);top:-4px;width:8px;height:8px;border-radius:50%;background:#d9a8f3;box-shadow:0 0 16px #a855f7;animation:axisTravel 4s ease-in-out infinite}
-  .model-readout{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;font:300 .52rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#625b66}.model-readout b{font-weight:300;color:#b77bd4}
-  @keyframes markPhase{50%{transform:translateX(3px);filter:brightness(1.35)}}@keyframes latticeFloat{50%{translate:-50% calc(-50% - 8px)}}@keyframes siteRearrange{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(var(--shift-x),var(--shift-y),18px)}}@keyframes axisTravel{0%,100%{left:8%;opacity:.3}50%{left:88%;opacity:1}}
-  @media(max-width:800px){.phason-intro-visual{min-height:auto}.phason-model{height:280px;margin:1.5rem auto}.phason-intro-visual h2{margin-top:1rem}}
-  #phason-3d-canvas{position:absolute;inset:0 0 28px;width:100%;height:calc(100% - 28px);display:block}.phason-model{cursor:grab}.phason-model:active{cursor:grabbing}.model-legend{position:absolute;left:0;right:0;top:1rem;display:flex;justify-content:space-between;font:300 .48rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#5e5662}.model-legend span::before{content:'';display:inline-block;width:5px;height:5px;margin-right:.45rem;border-radius:50%;border:1px solid #776e7a}.model-legend span+span::before{border:0;background:#bf77e8;box-shadow:0 0 8px rgba(168,85,247,.7)}
-  .phason-mark::before,.phason-mark::after{border-color:#ede9e3;opacity:1}.phason-mark i{background:#7045ff}.phason-mark i::after{background:#7045ff;box-shadow:0 0 0 3px #0a090d,0 0 14px rgba(112,69,255,.78)}
-  @media(prefers-reduced-motion:reduce){.phason-model *,.phason-mark *{animation:none!important}}
-
-  /* Keep the lab identity fixed; motion belongs to the research signals. */
-  .phason-brand-lockup{gap:15px;font:700 12px/1 Arial,Helvetica,sans-serif;letter-spacing:3.6px;color:#f3f1eb}
-  .phason-brand-lockup:hover{color:#fff;letter-spacing:3.6px}
-  .phason-mark::after{left:12px;right:auto}
-  .phason-mark i::after{animation:none;transform:none;filter:none;box-shadow:0 0 0 3px #08090d}
-
-  /* Project constellation: each project is one complete orbital capsule. */
-  .phason-system{height:clamp(650px,64vw,720px);display:grid;grid-template-columns:minmax(0,1fr) 220px minmax(0,1fr);grid-template-rows:1fr 1fr;gap:2rem clamp(1.5rem,3.8vw,3.75rem);align-items:center;padding:3.25rem clamp(.5rem,2vw,1.5rem)}
-  .phason-system::after{width:390px;height:390px;animation:systemBreathe 7s ease-in-out infinite}
-  .phason-core{position:relative;left:auto;top:auto;translate:none;grid-column:2;grid-row:1 / span 2;justify-self:center;width:220px;height:220px;padding:2.2rem 1.5rem;border-color:rgba(228,188,255,.3);background:#08090d;box-shadow:0 0 0 18px rgba(168,85,247,.018),0 0 60px rgba(124,58,237,.13);animation:none;overflow:visible}
-  .phason-core-eyebrow{display:block;margin:0 0 1.05rem;font:300 .48rem/1.45 var(--mono)!important;letter-spacing:.14em!important;color:#817887!important}
-  .phason-core-brand{display:flex!important;align-items:center;justify-content:center;gap:12px;width:100%;font-family:Arial,Helvetica,sans-serif!important;color:#f3f1eb!important}
-  .phason-core-brand b{font:700 10px/1 Arial,Helvetica,sans-serif;letter-spacing:2.8px;white-space:nowrap}
-  .phason-core small{display:block;margin-top:1.1rem;font-size:.48rem;letter-spacing:.11em;color:#a77ac1}
-  .phason-core .phason-mark{width:34px;height:34px;flex:0 0 34px;margin:0}
-  .phason-core:hover .phason-core-brand b{color:#fff}
-
-  .system-node{position:relative;inset:auto;width:100%;max-width:340px;min-height:174px;margin:0;padding:1.55rem 1.65rem;display:grid;grid-template-columns:46px minmax(0,1fr);grid-template-rows:auto auto 1fr auto;column-gap:1rem;align-items:start;overflow:hidden;border:1px solid rgba(212,174,239,.18);border-radius:999px;background:linear-gradient(105deg,#0b090e 0%,#0a090d 72%,#0d0912 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.012),0 16px 46px rgba(0,0,0,.18);transition:border-color .4s,box-shadow .4s,transform .4s cubic-bezier(.16,1,.3,1)}
-  .system-node:hover{transform:translateY(-4px);filter:none;border-color:rgba(202,151,236,.38);box-shadow:inset 0 0 0 1px rgba(255,255,255,.018),0 18px 48px rgba(42,15,62,.22)}
-  .system-node>span,.system-node strong,.system-node p,.system-node small{grid-column:2;position:relative;z-index:2}
-  .system-node>span{grid-row:1;font-size:.47rem;line-height:1.45;letter-spacing:.12em;color:#746b78}
-  .system-node strong{grid-row:2;margin:.35rem 0 .3rem;font-size:clamp(1.25rem,2.1vw,1.7rem);line-height:1.05}
-  .system-node p{grid-row:3;margin:0;max-width:none;font-size:.72rem;line-height:1.55;color:#8b838e}
-  .system-node small{grid-row:4;margin-top:.55rem;font-size:.47rem;line-height:1.2}
-  .system-node:hover p{color:#aaa1ad;transform:none}
-  .system-node strong::after{bottom:-.18rem}
-  .node-glyph{position:relative;left:auto;top:auto;grid-column:1;grid-row:1 / span 4;align-self:center;width:46px;height:46px}
-  .node-mbe{grid-column:1;grid-row:1;justify-self:end;left:auto;top:auto}.node-pea{grid-column:3;grid-row:1;justify-self:start;right:auto;top:auto}.node-train{grid-column:1;grid-row:2;justify-self:end;left:auto;bottom:auto}.node-frontier{grid-column:3;grid-row:2;justify-self:start;right:auto;bottom:auto}
-
-  @media(max-width:1100px) and (min-width:761px){.phason-system{grid-template-columns:minmax(0,1fr) 200px minmax(0,1fr);gap:1.6rem 1.25rem;padding:3rem 0}.phason-core{width:200px;height:200px;padding:1.8rem 1.1rem}.system-node{min-height:188px;padding:1.45rem 1.25rem;grid-template-columns:42px minmax(0,1fr);column-gap:.8rem}.node-glyph{width:42px;height:42px}.system-node p{font-size:.69rem}}
-  @media(max-width:760px){.phason-system{height:auto;display:grid;grid-template-columns:1fr;grid-template-rows:auto;gap:1rem;padding:3rem 0}.phason-system::after{width:300px;height:300px}.phason-core{grid-column:1;grid-row:auto;width:200px;height:200px;margin:0 auto 1.75rem;padding:1.8rem 1.1rem}.system-node,.node-mbe,.node-pea,.node-train,.node-frontier{grid-column:1;grid-row:auto;justify-self:stretch;max-width:none;min-height:150px;margin:0;padding:1.4rem 1.5rem;border-radius:30px}.phason-links,.phason-system::before{display:none}}
-  @media(prefers-reduced-motion:reduce){.phason-core,.phason-core::before,.phason-core::after{animation:none!important}}
-
-  .reveal {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-  .reveal-delay-1 { transition-delay: 0.1s; }
-  .reveal-delay-2 { transition-delay: 0.2s; }
-  .reveal-delay-3 { transition-delay: 0.32s; }
-  .reveal-delay-4 { transition-delay: 0.44s; }
-
-  /* ── SECTIONS ── */
-  section {
-    padding: 6rem 3rem;
-    border-bottom: 0.5px solid var(--border);
-  }
-
-  .section-label {
-    font-family: var(--mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--fg-faint);
-    margin-bottom: 3.5rem;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  .section-label::before {
-    content: '';
-    display: inline-block;
-    width: 20px; height: 0.5px;
-    background: linear-gradient(to right, var(--accent), var(--fg-faint));
-  }
-
-  /* ── ABOUT ── */
-  #about { padding-top: 3rem; padding-bottom: 3rem; }
-
-  #about .section-label { margin-bottom: 2rem; }
-
-  /* ── RESEARCH / NOTES shared list ── */
-  .research-list { display: flex; flex-direction: column; }
-
-  .research-item {
-    display: grid;
-    grid-template-columns: 4rem 1fr auto;
-    align-items: start;
-    gap: 2rem;
-    padding: 2.25rem 0;
-    border-top: 0.5px solid var(--border);
-    text-decoration: none;
-    color: inherit;
-    transition: background 0.3s, padding-left 0.3s;
-    cursor: pointer;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .research-item:last-child { border-bottom: 0.5px solid var(--border); }
-
-  .research-item::before {
-    content: '';
-    position: absolute;
-    left: 0; top: 0; bottom: 0;
-    width: 2px;
-    background: linear-gradient(to bottom, transparent, var(--accent), transparent);
-    transform: scaleY(0);
-    transform-origin: center;
-    transition: transform 0.35s ease;
-  }
-
-  .research-item:hover::before { transform: scaleY(1); }
-  .research-item:hover { background: rgba(168,85,247,0.035); padding-left: 0.75rem; }
-  .research-item:hover .research-num { color: var(--accent); }
-
-  .research-num {
-    font-family: var(--mono);
-    font-size: 0.68rem;
-    color: var(--fg-faint);
-    padding-top: 0.3rem;
-    transition: color 0.2s;
-  }
-
-  .research-title {
-    font-family: var(--serif);
-    font-size: 1.45rem;
-    font-weight: 400;
-    line-height: 1.25;
-    color: var(--fg);
-    margin-bottom: 0.5rem;
-  }
-
-  .research-desc {
-    font-size: 0.85rem;
-    font-weight: 300;
-    color: var(--fg-muted);
-    line-height: 1.7;
-    max-width: 560px;
-  }
-
-  .research-tags {
-    display: flex;
-    gap: 0.45rem;
-    margin-top: 0.85rem;
-    flex-wrap: wrap;
-  }
-
-  .tag {
-    font-family: var(--mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--fg-muted);
-    border: 0.5px solid var(--border);
-    padding: 0.22rem 0.55rem;
-    border-radius: 2rem;
-    transition: border-color 0.2s;
-  }
-
-  .research-item:hover .tag { border-color: rgba(168,85,247,0.2); }
-
-  .research-arrow {
-    font-size: 1rem;
-    color: var(--fg-faint);
-    transition: color 0.2s, transform 0.2s;
-    padding-top: 0.25rem;
-  }
-
-  .research-item:hover .research-arrow {
-    color: var(--accent);
-    transform: translate(3px, -3px);
-    filter: drop-shadow(0 0 6px rgba(168,85,247,0.6));
-  }
-
-  /* ── TIMELINE ── */
-  .timeline {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    max-width: 680px;
-  }
-
-  .tl-item {
-    display: grid;
-    grid-template-columns: 5rem 1fr;
-    gap: 2rem;
-    padding: 1.6rem 0;
-    border-top: 0.5px solid var(--border);
-    position: relative;
-  }
-
-  .tl-item:last-child { border-bottom: 0.5px solid var(--border); }
-
-  .tl-year {
-    font-family: var(--mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.1em;
-    color: var(--fg-faint);
-    padding-top: 0.2rem;
-  }
-
-  .tl-content {}
-
-  .tl-title {
-    font-family: var(--serif);
-    font-size: 1.1rem;
-    font-weight: 400;
-    color: var(--fg);
-    margin-bottom: 0.3rem;
-  }
-
-  .tl-desc {
-    font-size: 0.85rem;
-    font-weight: 300;
-    color: var(--fg-muted);
-    line-height: 1.65;
-  }
-
-  /* ── METHODS grid ── */
-  .methods-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: start;
-  }
-
-  .methods-pull {
-    font-family: var(--serif);
-    font-size: clamp(1.5rem, 2.4vw, 2rem);
-    font-weight: 300;
-    line-height: 1.35;
-    color: var(--fg);
-  }
-
-  .methods-pull em { font-style: italic; color: var(--accent); }
-
-  .methods-body {
-    font-size: 0.95rem;
-    font-weight: 300;
-    color: var(--fg-muted);
-    line-height: 1.85;
-  }
-
-  .methods-body p + p { margin-top: 1.25rem; }
-
-  .methods-stack {
-    margin-top: 2rem;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .stack-item {
-    display: grid;
-    grid-template-columns: minmax(10.5rem, 12rem) 1fr;
-    align-items: baseline;
-    column-gap: 1.25rem;
-    padding: 0.85rem 0;
-    border-top: 0.5px solid var(--border);
-  }
-
-  .stack-item:last-child { border-bottom: 0.5px solid var(--border); }
-
-  .stack-label {
-    font-family: var(--mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--fg-faint);
-    min-width: 0;
-  }
-
-  .stack-value {
-    font-family: var(--serif);
-    font-size: 1rem;
-    color: var(--fg-muted);
-    min-width: 0;
-  }
-
-  /* ── MATHEMATICS ── */
-  .math-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: start;
-  }
-
-  .math-pull {
-    font-family: var(--serif);
-    font-size: clamp(1.5rem, 2.4vw, 2rem);
-    font-weight: 300;
-    line-height: 1.35;
-    color: var(--fg);
-  }
-
-  .math-pull em { font-style: italic; color: var(--accent); }
-
-  .math-body {
-    font-size: 0.95rem;
-    font-weight: 300;
-    color: var(--fg-muted);
-    line-height: 1.85;
-  }
-
-  .math-body p + p { margin-top: 1.25rem; }
-
-  .math-items {
-    margin-top: 2rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-  }
-
-  .math-item {
-    padding: 0.9rem 0;
-    border-top: 0.5px solid var(--border);
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  .math-item:last-child { border-bottom: 0.5px solid var(--border); }
-
-  .math-dot {
-    width: 5px; height: 5px;
-    border-radius: 50%;
-    background: var(--fg-faint);
-    flex-shrink: 0;
-  }
-
-  .math-text {
-    font-family: var(--serif);
-    font-size: 1rem;
-    color: var(--fg-muted);
-  }
-
-  .math-status {
-    font-family: var(--mono);
-    font-size: 0.6rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--fg-faint);
-    margin-left: auto;
-  }
-
-  /* ── PHILOSOPHY / APPROACH ── */
-  .approach-body {
-    max-width: 720px;
-  }
-
-  .approach-pull {
-    font-family: var(--serif);
-    font-size: clamp(1.6rem, 2.8vw, 2.4rem);
-    font-weight: 300;
-    line-height: 1.4;
-    letter-spacing: -0.005em;
-    color: var(--fg);
-    margin-bottom: 3rem;
-  }
-
-  .approach-pull em { font-style: italic; color: var(--accent); }
-
-  .approach-text {
-    font-size: 0.97rem;
-    font-weight: 300;
-    color: var(--fg-muted);
-    line-height: 1.9;
-  }
-
-  .approach-text p + p { margin-top: 1.4rem; }
-
-  /* ── CONTACT ── */
-  .contact-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: start;
-  }
-
-  .contact-pull {
-    font-family: var(--serif);
-    font-size: clamp(1.6rem, 2.5vw, 2rem);
-    font-weight: 300;
-    line-height: 1.4;
-    color: var(--fg);
-  }
-
-  .contact-pull em { font-style: italic; color: var(--accent); }
-
-  .contact-links { display: flex; flex-direction: column; }
-
-  .contact-link {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1.25rem 0;
-    border-top: 0.5px solid var(--border);
-    text-decoration: none;
-    color: inherit;
-    transition: padding-left 0.25s, border-color 0.25s;
-    cursor: pointer;
-  }
-
-  .contact-link:last-child { border-bottom: 0.5px solid var(--border); }
-
-  .contact-link:hover {
-    padding-left: 0.6rem;
-    border-color: rgba(168,85,247,0.2);
-  }
-
-  .contact-link-label {
-    font-size: 0.78rem;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
-    color: var(--fg-muted);
-  }
-
-  .contact-link-value {
-    font-family: var(--serif);
-    font-size: 1.1rem;
-    color: var(--fg);
-  }
-
-  .contact-link-arrow {
-    color: var(--fg-faint);
-    font-size: 0.85rem;
-    transition: color 0.2s, transform 0.2s;
-  }
-
-  .contact-link:hover .contact-link-arrow {
-    color: var(--accent);
-    transform: translate(2px, -2px);
-  }
-
-  /* ── FOOTER ── */
-  footer {
-    padding: 2rem 3rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: relative;
-    z-index: 2;
-  }
-
-  .footer-left { display: flex; align-items: center; gap: 0.6rem; }
-
-  .footer-name {
-    font-family: var(--serif);
-    font-size: 0.9rem;
-    color: var(--fg-faint);
-  }
-
-  .footer-note {
-    font-family: var(--mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-    color: var(--fg-faint);
-  }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(18px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  /* ── WORK IN PROGRESS ── */
-  #work { position: relative; overflow: hidden; }
-
-  .deco-work {
-    position: absolute;
-    top: 3rem; right: 3rem;
-    width: 100px; height: 100px;
-    opacity: 0.06;
-    animation: rotateSlow 40s linear infinite;
-  }
-
-  .wip-block {
-    margin-bottom: 3rem;
-    padding-bottom: 3rem;
-    border-bottom: 0.5px solid var(--border);
-  }
-
-  .wip-block:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-
-  .wip-block-head {
-    display: flex;
-    align-items: baseline;
-    gap: 1rem;
-    margin-bottom: 1.75rem;
-  }
-
-  .wip-block-num {
-    font-family: var(--mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.12em;
-    color: var(--accent);
-    opacity: 0.6;
-  }
-
-  .wip-block-title {
-    font-family: var(--serif);
-    font-size: 1.2rem;
-    font-weight: 400;
-    color: var(--fg);
-    letter-spacing: -0.005em;
-  }
-
-  .wip-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-    align-items: start;
-  }
-
-  .wip-left {
-    font-size: 0.92rem;
-    font-weight: 300;
-    color: var(--fg-muted);
-    line-height: 1.85;
-  }
-
-  .wip-right { display: flex; flex-direction: column; }
-
-  /* ── TIMELINE ── */
-  #timeline { position: relative; overflow: hidden; }
-
-  .deco-timeline {
-    position: absolute;
-    top: 50%; right: 2rem;
-    transform: translateY(-50%);
-    width: 160px; height: 160px;
-    opacity: 0.04;
-    animation: rotateSlow 60s linear infinite reverse;
-  }
-
-  .tl-item { position: relative; }
-
-  .tl-item--active .tl-year { color: var(--accent); }
-  .tl-item--active .tl-title { color: var(--fg); }
-  .tl-item--active::before {
-    content: '';
-    position: absolute;
-    left: 0; top: 0; bottom: 0;
-    width: 1.5px;
-    background: linear-gradient(to bottom, transparent, var(--accent), transparent);
-  }
-
-  /* ── APPROACH ── */
-  #approach { position: relative; overflow: hidden; }
-
-  .deco-approach {
-    position: absolute;
-    bottom: 2rem; right: 3rem;
-    width: 100px; height: 100px;
-    opacity: 0.05;
-    animation: glowBreath 8s ease-in-out infinite alternate;
-  }
-
-  /* ── CONTACT ── */
-  #contact { position: relative; overflow: hidden; }
-
-  .deco-contact {
-    position: absolute;
-    top: 50%; right: 3rem;
-    transform: translateY(-50%);
-    width: 90px; height: 90px;
-    opacity: 0.06;
-    animation: signalPulse 3s ease-in-out infinite;
-  }
-
-  @keyframes signalPulse {
-    0%, 100% { opacity: 0.04; transform: translateY(-50%) scale(1); }
-    50%       { opacity: 0.09; transform: translateY(-50%) scale(1.06); }
-  }
-
-  /* ── ABOUT DECO ── */
-  #about { position: relative; overflow: hidden; }
-
-  .deco-about {
-    position: absolute;
-    top: 2rem; right: 3rem;
-    width: 110px; height: 110px;
-    opacity: 0.05;
-    animation: rotateSlow 70s linear infinite;
-  }
-
-  /* ── RESEARCH DECO ── */
-  #research { position: relative; overflow: hidden; }
-
-  .deco-research {
-    position: absolute;
-    top: 2.5rem; right: 3rem;
-    width: 110px; height: 90px;
-    opacity: 0.06;
-  }
-
-  @media (max-width: 720px) {
-    nav { padding: 1rem 1.5rem; }
-    .nav-links { gap: 1rem; }
-    .hero { padding: 0 1.5rem 4rem; }
-    section { padding: 4rem 1.5rem; }
-    .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-    .wip-grid { grid-template-columns: 1fr; gap: 1.5rem; }
-    .stack-item { grid-template-columns: 1fr; row-gap: 0.35rem; align-items: start; }
-    .research-item { grid-template-columns: 3rem 1fr; }
-    .research-arrow { display: none; }
-    .deco-work, .deco-timeline, .deco-approach, .deco-contact, .deco-about, .deco-research { display: none; }
-    footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
-  }
-  .phason-intro-visual{min-height:auto}.phason-intro-visual h2{margin-top:3rem}
-  .phason-proof-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid rgba(228,188,255,.12);border-left:1px solid rgba(228,188,255,.12);margin:3rem 0 0}
-  .phason-proof-strip{display:grid;grid-template-columns:repeat(3,1fr);margin:2.4rem 0 0;border-top:1px solid rgba(228,188,255,.14);border-bottom:1px solid rgba(228,188,255,.14)}
-  .phason-proof-strip div{padding:1.35rem 1.5rem;border-right:1px solid rgba(228,188,255,.12)}.phason-proof-strip div:last-child{border-right:0}.phason-proof-strip strong{display:block;font:300 1.8rem var(--serif);color:#ece5ee}.phason-proof-strip span{font:300 .52rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#8f8493}
-  .phason-proof{min-height:220px;padding:2rem;display:flex;flex-direction:column;color:inherit;text-decoration:none;border-right:1px solid rgba(228,188,255,.12);border-bottom:1px solid rgba(228,188,255,.12);background:rgba(255,255,255,.018);transition:background .25s,border-color .25s}
-  a.phason-proof:hover{background:rgba(168,85,247,.055);border-color:rgba(211,160,245,.3)}
-  .phason-proof span{font:300 .55rem var(--mono);letter-spacing:.13em;text-transform:uppercase;color:#a478bd}.phason-proof strong{font:300 clamp(1.6rem,3vw,2.6rem) var(--serif);color:#eee7f0;margin:.8rem 0}.phason-proof p{max-width:34rem;font-size:.78rem;line-height:1.7;color:#837c86;margin:0}.phason-proof small{margin-top:auto;padding-top:1.5rem;font:300 .55rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#c28be2}
-  @media(max-width:760px){.phason-proof-grid,.phason-proof-strip{grid-template-columns:1fr}.phason-proof{min-height:210px}.phason-proof-strip div{border-right:0;border-bottom:1px solid rgba(228,188,255,.1)}.phason-proof-strip div:last-child{border-bottom:0}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aparajeet Shadangi — ML, Scientific Software & Computational Science</title>
+  <meta name="description" content="Aparajeet Shadangi — Machine Learning, Scientific Software, Computational Biology & Physics. Founder of Phason Labs, $5,000 Kaggle BenchFlow 1st Place, Emergent Ventures Grantee.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="intro-pending">
 
-<canvas id="starfield"></canvas>
-
-<svg width="0" height="0" style="position:absolute;z-index:0;">
-  <defs>
-    <path id="star8"
-      d="M16,1 Q16.77,14.15 26.61,5.39 Q17.85,15.23 31,16 Q17.85,16.77 26.61,26.61 Q16.77,17.85 16,31 Q15.23,17.85 5.39,26.61 Q14.15,16.77 1,16 Q14.15,15.23 5.39,5.39 Q15.23,14.15 16,1 Z"
-    />
-  </defs>
-</svg>
-
-<!-- NAV -->
-<nav>
-  <a href="#top" class="nav-left">
-    <svg class="star-logo" viewBox="0 0 32 32" fill="none">
-      <use href="#star8" fill="#A855F7"/>
-    </svg>
-    <span class="nav-name">Aparajeet Shadangi</span>
-  </a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#research">Research</a></li>
-    <li><a href="#work">Phason Labs</a></li>
-    <li><a href="#approach">Approach</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
-
-<!-- HERO -->
-<section class="hero" id="top">
-  <canvas id="liquid-field" aria-hidden="true"></canvas>
-  <div class="hero-vignette"></div><div class="hero-orbit"></div>
-  <div class="hero-content">
-  <div class="hero-glow"></div>
-  <svg class="hero-star-deco" viewBox="0 0 32 32" fill="none">
-    <use href="#star8" fill="#A855F7"/>
-  </svg>
-  <svg class="hero-star-deco2" viewBox="0 0 32 32" fill="none">
-    <use href="#star8" fill="#A855F7"/>
-  </svg>
-
-  <div class="hero-label">Student Researcher · Theoretical Physics · Machine Learning</div>
-  <div class="story-index"><span>01</span> The universe expands. The reason is unfinished.</div>
-  <h1 class="hero-name"><span class="line"><span>Aparajeet</span></span><span class="line"><span><em>Shadangi</em></span></span></h1>
-  <p class="hero-sub cosmic-intro">I build testable ideas across <em>cosmology and machine learning</em>&mdash;from new mechanisms for cosmic acceleration to evidence systems that make model claims harder to fool.</p>
-  <p class="hero-sub">
-    I’m a student researcher working in machine learning and theoretical physics, focused on ideas that can be turned into evidence.<br><br>
-    My current work includes Configurational Dispersal Cosmology (CDC), developing configurational dispersal as a possible mechanism behind cosmic acceleration, and Marginal Baseline Evaluation (MBE), ML research on generalization metrics, meaningful controls, and more reliable ways to evaluate model behavior.
-  </p>
-  <div class="hero-meta">
-    <span class="badge">
-      <svg class="badge-star" viewBox="0 0 32 32" fill="none">
-        <use href="#star8" fill="#A855F7"/>
-      </svg>
-      Physics · CDC
-    </span>
-    <a class="badge" href="https://aparajeets.github.io/phason-labs/" target="_blank">Phason Labs &middot; AI research &nearr;</a>
-    <span class="badge">Scientific Computing</span>
-    <span class="hero-scroll">Follow the signal</span>
+  <!-- CHOREOGRAPHED CALIBRATION SHUTTER -->
+  <div class="intro-shutter" id="intro-shutter" aria-hidden="true">
+    <div class="shutter-half shutter-top"></div>
+    <div class="shutter-half shutter-bottom"></div>
   </div>
-  </div>
-  <div class="cosmic-coordinate" aria-hidden="true">Observation / z = 0.00 &rarr; 2.00<b>Tracing an accelerating universe</b></div>
-  <div class="cosmic-sequence" aria-hidden="true"><div class="cosmic-step active">01 &nbsp; Observe the expansion</div><div class="cosmic-step">02 &nbsp; Isolate the anomaly</div><div class="cosmic-step">03 &nbsp; Build a mechanism</div><div class="cosmic-step">04 &nbsp; Confront the evidence</div></div>
-  <aside class="signal-readout" aria-hidden="true"><div class="signal-title">live field</div><div class="signal-value">forming order</div><div class="signal-line"><i style="--h:8px;--d:-.2s"></i><i style="--h:17px;--d:-.7s"></i><i style="--h:11px;--d:-1s"></i><i style="--h:21px;--d:-.4s"></i><i style="--h:14px;--d:-1.2s"></i><i style="--h:19px;--d:-.8s"></i><i style="--h:7px;--d:-.1s"></i><i style="--h:16px;--d:-.9s"></i><i style="--h:12px;--d:-.5s"></i><i style="--h:20px;--d:-1.1s"></i></div></aside>
-</section>
-
-<!-- ABOUT -->
-<section id="about" data-stage="Observation / define the question">
-  <!-- decorative: orbital rings -->
-  <svg class="deco-about" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <ellipse cx="60" cy="60" rx="50" ry="18" stroke="#A855F7" stroke-width="0.8"/>
-    <ellipse cx="60" cy="60" rx="50" ry="18" stroke="#A855F7" stroke-width="0.8" transform="rotate(60 60 60)"/>
-    <ellipse cx="60" cy="60" rx="50" ry="18" stroke="#A855F7" stroke-width="0.8" transform="rotate(120 60 60)"/>
-    <circle cx="60" cy="60" r="5" fill="#A855F7"/>
-  </svg>
-  <p class="section-label reveal">01 &nbsp; About</p>
-  <div class="about-brief reveal reveal-delay-1">
-    <h2>I build research programs that make ambitious ideas <em>answer to evidence.</em></h2>
-    <div class="about-brief-copy">
-      <p>I am Aparajeet Shadangi, a student researcher working across cosmology and machine learning. I turn questions into equations, software, controlled experiments, and public evidence&mdash;and document failure boundaries as carefully as successes.</p>
-      <p><strong>CDC</strong> tests a geometric route to cosmic acceleration. <strong>MBE</strong> asks whether machine-learning metrics survive ordinary baselines. Through <a class="phason-site-link" href="https://aparajeets.github.io/phason-labs/" target="_blank"><strong>Phason Labs</strong> &nearr;</a>, I turn this method into open tools and independent evidence audits.</p>
+  <div class="intro-hud" id="intro-hud" aria-hidden="true">
+    <span class="intro-cross tl"></span>
+    <span class="intro-cross tr"></span>
+    <span class="intro-cross bl"></span>
+    <span class="intro-cross br"></span>
+    <div class="intro-hud-top">
+      <span>APARAJEET SHADANGI // ATELIER v2.6</span>
+      <button type="button" class="intro-skip" id="intro-skip">SKIP INTRO [ESC]</button>
     </div>
-  </div>
-  <div class="funding-signal reveal reveal-delay-2"><span class="funding-signal-label">Independent support</span><span class="funding-signal-copy">Emergent Ventures grantee&mdash;supporting independent research, computational development, and faster iteration across the portfolio.</span><span class="funding-signal-year">EV / 2026</span></div>
-  <div class="about-proof-grid reveal reveal-delay-3" aria-label="Selected research evidence">
-    <div class="about-proof"><strong>02</strong><span>Foundational CDC preprints</span><p>The original hypothesis and mathematical framework now advance through a non-fluid Geo K1 implementation and observational tests.</p></div>
-    <div class="about-proof"><strong>MIT</strong><span>Open research infrastructure</span><p>The machine-learning work is released as inspectable packages, protocols, and reproducibility code through Phason Labs.</p></div>
-    <div class="about-proof"><strong>07</strong><span>Public evidence audits</span><p>Versioned PEA cases that reconstruct machine-learning claims, preserve failure modes, and publish the evidence.</p></div>
-  </div>
-</section>
-
-<!-- RESEARCH -->
-<section id="research" data-stage="Hypothesis / propose mechanisms">
-  <!-- decorative: scatter plot ascending curve -->
-  <svg class="deco-research" viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path d="M10 75 Q40 60 60 40 Q80 20 110 10" stroke="#A855F7" stroke-width="0.8" stroke-dasharray="3 3"/>
-    <circle cx="12" cy="74" r="2.5" fill="#A855F7"/>
-    <circle cx="28" cy="65" r="2" fill="#A855F7"/>
-    <circle cx="45" cy="52" r="2.5" fill="#A855F7"/>
-    <circle cx="62" cy="38" r="2" fill="#A855F7"/>
-    <circle cx="78" cy="28" r="2.5" fill="#A855F7"/>
-    <circle cx="95" cy="18" r="2" fill="#A855F7"/>
-    <circle cx="110" cy="10" r="2.5" fill="#A855F7"/>
-  </svg>
-  <p class="section-label reveal">02 &nbsp; Research &amp; Writing</p>
-  <div class="research-brief-list reveal reveal-delay-1">
-    <a class="research-brief" href="https://github.com/AparajeetS/CDC" target="_blank"><span class="brief-kicker">Cosmology / primary program</span><h3>Configurational Dispersal Cosmology</h3><p>A developing framework that asks whether cosmic acceleration can emerge from configurational dispersal. The work moves from mathematical formulation to numerical consistency and observational tests.</p><span class="brief-link">Research code &amp; current direction &nearr;</span></a>
-    <a class="research-brief" href="http://ssrn.com/abstract=7076154" target="_blank"><span class="brief-kicker">Cosmology / evidence</span><h3>Growth-rate consistency</h3><p>A reproducible baseline analysis of the S8 and growth-rate question, documenting what a curated f&sigma;8 compilation does&mdash;and does not&mdash;support under transparent assumptions.</p><span class="brief-link">Read the preprint &nearr;</span></a>
-    <a class="research-brief research-brief-mbe" href="https://github.com/AparajeetS/marginal-baseline-eval" target="_blank"><span class="brief-kicker">Machine learning / research direction</span><h3>Marginal Baseline Evaluation</h3><p>MBE tests whether a proposed metric contributes information beyond ordinary baselines. The current benchmark asks a related practical question: which training signals remain trustworthy for a specific task and intervention?</p><span class="brief-link">Research repository &nearr;</span></a>
-    <a class="research-brief" href="https://substack.com/@aparajeetshadangi" target="_blank"><span class="brief-kicker">Writing / wider inquiry</span><h3>Science, existence, and unfinished questions</h3><p>Long-form writing that connects the formal research program to broader questions about explanation, uncertainty, and how ideas become knowledge.</p><span class="brief-link">Read the essays &nearr;</span></a>
-  </div>
-  <div class="research-list">
-
-    <a class="research-item reveal reveal-delay-1" href="https://doi.org/10.5281/zenodo.18017864" target="_blank">
-      <span class="research-num">001</span>
-      <div>
-        <div class="research-title">CDC: Original Preprint</div>
-        <div class="research-desc">
-          Paper I of the CDC research program. Establishes the core hypothesis that cosmic acceleration may arise from a dispersal tendency in configuration space, and records the initial scalar-tensor placeholder framework that later work replaces with a more formal system.
-        </div>
-        <div class="research-tags">
-          <span class="tag">Finished</span>
-          <span class="tag">Preprint</span>
-          <span class="tag">Zenodo</span>
-        </div>
-      </div>
-      <span class="research-arrow">↗</span>
-    </a>
-
-    <a class="research-item reveal reveal-delay-2" href="https://doi.org/10.5281/zenodo.20065862" target="_blank">
-      <span class="research-num">002</span>
-      <div>
-        <div class="research-title">CDC II: The Mathematical Framework</div>
-        <div class="research-desc">
-          Paper II of the CDC research program. Develops the mathematical formulation: binding-dependent kinetic suppression, background evolution in dimensionless e-fold form, perturbation-level structure, and preliminary geometric consistency checks.
-        </div>
-        <div class="research-tags">
-          <span class="tag">Finished</span>
-          <span class="tag">Mathematical Framework</span>
-          <span class="tag">Cosmology</span>
-        </div>
-      </div>
-      <span class="research-arrow">↗</span>
-    </a>
-
-    <a class="research-item reveal reveal-delay-3" href="https://github.com/AparajeetS/CDC" target="_blank">
-      <span class="research-num">003</span>
-      <div>
-        <div class="research-title">Computational Implementation of CDC</div>
-        <div class="research-desc">
-          Latest work on CDC's non-fluid geometric formulation, including the Geo K1 direction. This computational implementation is moving the framework beyond fluid-style parameterization toward geometric structure, numerical consistency checks, and testable cosmological calculations.
-        </div>
-        <div class="research-tags">
-          <span class="tag">Geo K1</span>
-          <span class="tag">Non-fluid Geometry</span>
-          <span class="tag">In Progress</span>
-        </div>
-      </div>
-      <span class="research-arrow">↗</span>
-    </a>
-
-    <a class="research-item reveal reveal-delay-3" href="https://github.com/AparajeetS/metric-audit-paper-code" target="_blank">
-      <span class="research-num">004</span>
-      <div>
-        <div class="research-title">Marginal Baseline Evaluation (MBE)</div>
-        <div class="research-desc">
-          An in-progress research program for auditing whether proposed generalization metrics retain predictive signal after ordinary training baselines and design variables are controlled. The work develops controlled evaluation protocols for separating metric signal from baselines, design variables, pooling effects, and task-specific behavior.
-        </div>
-        <div class="research-tags">
-          <span class="tag">MBE</span>
-          <span class="tag">CEI</span>
-          <span class="tag">FIM_norm</span>
-          <span class="tag">In Progress</span>
-        </div>
-      </div>
-      <span class="research-arrow">↗</span>
-    </a>
-
-    <a class="research-item reveal reveal-delay-3" href="http://ssrn.com/abstract=7076154" target="_blank">
-      <span class="research-num">005</span>
-      <div>
-        <div class="research-title">A Baseline Consistency Test of Flat ΛCDM</div>
-        <div class="research-desc">
-          SSRN preprint on the S8 / growth-rate tension question. The paper builds a reproducible baseline analysis of a curated fσ8 compilation, fitting flat ΛCDM growth models and documenting what the data do and do not show under a transparent diagonal-error treatment.
-        </div>
-        <div class="research-tags">
-          <span class="tag">SSRN</span>
-          <span class="tag">fσ8</span>
-          <span class="tag">ΛCDM</span>
-        </div>
-      </div>
-      <span class="research-arrow">↗</span>
-    </a>
-
-    <a class="research-item reveal reveal-delay-3" href="https://substack.com/@aparajeetshadangi" target="_blank">
-      <span class="research-num">006</span>
-      <div>
-        <div class="research-title">Writings (Substack)</div>
-        <div class="research-desc">
-          Long-form essays exploring existence, science, and philosophical questions, reflecting a broader intellectual inquiry beyond formal research.
-        </div>
-        <div class="research-tags">
-          <span class="tag">Essays</span>
-          <span class="tag">Substack</span>
-        </div>
-      </div>
-      <span class="research-arrow">↗</span>
-    </a>
-
-  </div>
-</section>
-
-<!-- WORK IN PROGRESS -->
-<section id="work" data-stage="Computation / turn ideas into tests">
-  <p class="section-label reveal">03 &nbsp; Phason Labs</p>
-  <div class="phason-intro reveal reveal-delay-1"><div class="phason-intro-visual"><a class="phason-brand-lockup" href="https://aparajeets.github.io/phason-labs/" target="_blank"><span class="phason-mark"><i></i></span><span>PH&Lambda;SON L&Lambda;BS</span></a><h2>Research that becomes <em>evidence and infrastructure.</em></h2></div><div class="phason-intro-copy"><p><a class="phason-site-link" href="https://aparajeets.github.io/phason-labs/" target="_blank"><strong>Phason Labs</strong> &nearr;</a> is the founder-led AI research lab growing out of my work on model internals. Its first commercial wedge is Phason Evidence Audit: independent claim testing for ML teams and maintainers, backed by public protocols, seven completed audits, and a merged upstream fix.</p><p class="phason-definition"><b>Why &ldquo;phason&rdquo;?</b> In a quasicrystal, a phason is a coordinated internal rearrangement. It is a useful analogy for the question behind the lab: what changes inside an intelligent system when its behaviour changes?</p></div></div>
-  <div class="phason-proof-strip reveal reveal-delay-2" aria-label="Phason Labs proof"><div><strong>07</strong><span>Public evidence audits</span></div><div><strong>01</strong><span>Merged upstream fix</span></div><div><strong>02</strong><span>Open-source research tools</span></div></div>
-  <div class="phason-proof-grid reveal reveal-delay-2">
-    <a class="phason-proof" href="https://github.com/AparajeetS/marginal-baseline-eval" target="_blank"><span>P&ndash;01 / Active research</span><strong>MBE</strong><p>Tests whether a machine-learning metric contributes information beyond ordinary baselines.</p><small>Repository &nearr;</small></a>
-    <a class="phason-proof" href="https://github.com/AparajeetS/phason-evidence-audits" target="_blank"><span>P&ndash;02 / 7 public audits</span><strong>Phason Evidence Audits</strong><p>Versioned reconstructions and stress tests of machine-learning claims, including failure boundaries and executable evidence.</p><small>View the audit collection &nearr;</small></a>
-    <a class="phason-proof" href="https://github.com/AparajeetS/Traintools" target="_blank"><span>P&ndash;03 / Open source</span><strong>TrainTools</strong><p>PyTorch diagnostics for gradient noise, model plasticity, and early-stopping decisions.</p><small>Repository &nearr;</small></a>
-    <a class="phason-proof" href="https://github.com/rasbt/LLMs-from-scratch/pull/1048" target="_blank"><span>Upstream / Merged</span><strong>LLMs from Scratch</strong><p>PEA-006 identified cached-generation failures and delivered 11 focused regression tests with the accepted fix.</p><small>View merged PR #1048 &nearr;</small></a>
-  </div>
-  <div class="phason-ongoing reveal reveal-delay-3"><b>Current program</b><span>Measure internal change, test claims against strong baselines, publish the evidence, and preserve failure boundaries alongside successful results.</span></div>
-
-  <!-- Pipeline -->
-  <div class="wip-block reveal reveal-delay-1">
-    <div class="wip-block-head">
-      <span class="wip-block-num">I</span>
-      <span class="wip-block-title">CDC Geometric Implementation</span>
+    <div class="intro-center">
+      <div class="intro-counter"><strong id="intro-counter-num">000</strong><span>%</span></div>
+      <div class="intro-bar-track"><div class="intro-bar-fill" id="intro-bar-fill"></div></div>
+      <div class="intro-status" id="intro-status">CALIBRATING COORDINATE FRAME // 20.30°N 85.82°E</div>
     </div>
-    <div class="wip-grid">
-      <div class="wip-left">
-        <p>The current CDC implementation is focused on the non-fluid geometric direction, including the Geo K1 formulation. Rather than treating CDC only as an effective fluid or parameterized background model, this work develops the geometric structure needed for consistency checks and eventual observational comparison.</p>
-      </div>
-      <div class="wip-right">
-        <div class="stack-item"><span class="stack-label">Current Direction</span><span class="stack-value">Non-fluid geometric CDC formulation</span></div>
-        <div class="stack-item"><span class="stack-label">Model</span><span class="stack-value">Geo K1 geometric implementation</span></div>
-        <div class="stack-item"><span class="stack-label">Focus</span><span class="stack-value">Consistency checks and testable cosmological calculations</span></div>
-        <div class="stack-item"><span class="stack-label">Previous Layer</span><span class="stack-value">Background/growth solvers and geometric likelihood checks</span></div>
-        <div class="stack-item"><span class="stack-label">Next Step</span><span class="stack-value">Connect geometric structure to observational comparison</span></div>
-        <div class="stack-item"><span class="stack-label">Status</span><span class="stack-value">Active · 2026</span></div>
-      </div>
+    <div class="intro-hud-bottom">
+      <span>BHUBANESWAR · INDIA</span>
+      <span>ML · BIO · SCIENTIFIC SOFTWARE</span>
     </div>
   </div>
 
-  <!-- Mathematics -->
-  <div class="wip-block reveal reveal-delay-2">
-    <div class="wip-block-head">
-      <span class="wip-block-num">II</span>
-      <span class="wip-block-title">Mathematical Formalisation</span>
-    </div>
-    <div class="wip-grid">
-      <div class="wip-left">
-        <p>CDC II develops the original hypothesis into a self-contained mathematical theory: an effective spacetime action, binding-dependent kinetic suppression, background evolution equations, a dimensionless e-fold formulation, and perturbation-level structure suitable for Boltzmann integration. The next development step is to move from reference checks into full observational inference.</p>
-      </div>
-      <div class="wip-right">
-        <div class="math-item"><div class="math-dot"></div><span class="math-text">Core assumptions and physical motivation</span><span class="math-status">Done</span></div>
-        <div class="math-item"><div class="math-dot"></div><span class="math-text">Effective spacetime theory and action</span><span class="math-status">Done</span></div>
-        <div class="math-item"><div class="math-dot"></div><span class="math-text">Background evolution equations</span><span class="math-status">Done</span></div>
-        <div class="math-item"><div class="math-dot"></div><span class="math-text">Dimensionless e-fold system</span><span class="math-status">Done</span></div>
-        <div class="math-item"><div class="math-dot"></div><span class="math-text">Perturbation framework</span><span class="math-status">Done</span></div>
-        <div class="math-item"><div class="math-dot"></div><span class="math-text">Full Boltzmann implementation</span><span class="math-status">Pending</span></div>
-      </div>
-    </div>
-  </div>
+  <!-- ARCHITECTURAL SITE FRAME -->
+  <div class="site-frame">
 
-  <!-- Code projects -->
-  <div class="wip-block reveal reveal-delay-3">
-    <div class="wip-block-head">
-      <span class="wip-block-num">III</span>
-      <span class="wip-block-title">Code &amp; Applied Systems</span>
+    <!-- TOP NAVIGATION RAIL -->
+    <header class="top-bar">
+      <a href="index.html" class="brand-mark">
+        <span class="brand-glyph"></span>
+        <span>APARAJEET SHADANGI</span>
+      </a>
+      <nav class="nav-tabs" aria-label="Primary">
+        <a href="index.html" class="nav-tab is-active">01 / INDEX</a>
+        <a href="work.html" class="nav-tab">02 / ALL WORK [11]</a>
+        <a href="https://aparajeets.github.io/phason-labs/" target="_blank" rel="noopener" class="nav-tab">PHASON LABS ↗</a>
+      </nav>
+      <div class="top-meta">
+        <span id="ist-clock" class="hide-mobile">BBI IST</span>
+        <a href="resume.pdf" target="_blank" rel="noopener" class="resume-cta">RESUME PDF ↗</a>
+      </div>
+    </header>
+
+    <!-- KINETIC METRIC TICKER -->
+    <div class="ticker-wrap" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-item">
+          <span><b>1ST PLACE ($5,000)</b> BENCHFLOW KAGGLE HACKATHON</span><span class="ticker-sep">✦</span>
+          <span><b>EMERGENT VENTURES</b> GRANTEE (2026)</span><span class="ticker-sep">✦</span>
+          <span><b>PR #1048 MERGED</b> LLMS-FROM-SCRATCH (100K+★)</span><span class="ticker-sep">✦</span>
+          <span><b>520,316</b> GB1 PROTEIN DOUBLE MUTANTS BENCHMARKED</span><span class="ticker-sep">✦</span>
+          <span><b>2 PYPI PACKAGES</b> TRAINTOOLS &amp; MBE-EVAL</span><span class="ticker-sep">✦</span>
+          <span><b>0.963 DICE</b> BRAIN ORGANOID DRUG-SCREENING</span><span class="ticker-sep">✦</span>
+        </div>
+        <div class="ticker-item">
+          <span><b>1ST PLACE ($5,000)</b> BENCHFLOW KAGGLE HACKATHON</span><span class="ticker-sep">✦</span>
+          <span><b>EMERGENT VENTURES</b> GRANTEE (2026)</span><span class="ticker-sep">✦</span>
+          <span><b>PR #1048 MERGED</b> LLMS-FROM-SCRATCH (100K+★)</span><span class="ticker-sep">✦</span>
+          <span><b>520,316</b> GB1 PROTEIN DOUBLE MUTANTS BENCHMARKED</span><span class="ticker-sep">✦</span>
+          <span><b>2 PYPI PACKAGES</b> TRAINTOOLS &amp; MBE-EVAL</span><span class="ticker-sep">✦</span>
+          <span><b>0.963 DICE</b> BRAIN ORGANOID DRUG-SCREENING</span><span class="ticker-sep">✦</span>
+        </div>
+      </div>
     </div>
-    <div class="research-list" style="margin-top:0;">
-      <a class="research-item" href="https://github.com/AparajeetS/Traintools" target="_blank">
-        <span class="research-num">P01</span>
+
+    <!-- HERO SPLIT: MINIMALIST BULLETS + MAXIMALIST INTERACTIVE SCULPTURE -->
+    <section class="hero-grid">
+      <div class="hero-copy-col">
         <div>
-          <div class="research-title">Traintools</div>
-          <div class="research-desc">A PyPI package for live PyTorch training diagnostics: gradient noise scale, plasticity probes, early-stopping analysis, batch inspection, gradient health, example dynamics, AUM/EL2N, and neural-collapse monitoring.</div>
-          <div class="research-tags"><span class="tag">PyPI</span><span class="tag">PyTorch</span><span class="tag">Training Diagnostics</span></div>
+          <div class="coord-tag">
+            <span>20.2961° N, 85.8245° E · BHUBANESWAR</span>
+            <span>SIGNAL // ACTIVE</span>
+          </div>
+          <h1 class="kinetic-headline">
+            <span class="kinetic-line"><span>APARAJEET</span></span>
+            <span class="kinetic-line"><span class="outline-stroke">SHADANGI</span></span>
+          </h1>
         </div>
-        <span class="research-arrow">↗</span>
-      </a>
-      <a class="research-item" href="https://github.com/AparajeetS/Mineral-World-Model" target="_blank">
-        <span class="research-num">P02</span>
-        <div>
-          <div class="research-title">Mineral World Model</div>
-          <div class="research-desc">A 3D, process-aware scientific ML pipeline for mineral prospectivity over the western United States, combining public USGS/EarthScope data, physics-inspired simulation, amortized inversion, and Bayesian uncertainty.</div>
-          <div class="research-tags"><span class="tag">Scientific ML</span><span class="tag">3D Inversion</span><span class="tag">Geoscience</span></div>
+
+        <ul class="signal-bullets">
+          <li><strong>Focus:</strong> Machine learning, biomolecular &amp; drug-discovery modeling, LLM reliability, and scientific Python software.</li>
+          <li><strong>Education:</strong> Integrated MSc Biotechnology (Year 1 of 5), Siksha &lsquo;O&rsquo; Anusandhan University <span class="accent-num">[2026–2031]</span>.</li>
+          <li><strong>Awards &amp; Backing:</strong> <span class="accent-num">1st Place ($5,000)</span> Kaggle BenchFlow Hackathon &middot; <strong>Emergent Ventures</strong> Grantee (Mercatus Center).</li>
+          <li><strong>Lab &amp; Open Source:</strong> Founder of <a href="https://aparajeets.github.io/phason-labs/" target="_blank" rel="noopener" class="inline-link">Phason Labs ↗</a> &middot; Merged GPT-2 KV-cache fix in <code>LLMs-from-scratch</code> (<span class="accent-num">100k+★</span>) <a href="https://github.com/rasbt/LLMs-from-scratch/pull/1048" target="_blank" rel="noopener" class="inline-link">PR #1048 ↗</a></li>
+        </ul>
+
+        <div class="hero-actions">
+          <a href="work.html" class="action-btn action-btn--primary">EXPLORE ALL 11 PROJECTS →</a>
+          <a href="resume.pdf" target="_blank" rel="noopener" class="action-btn">RESUME PDF ↗</a>
+          <a href="https://github.com/AparajeetS" target="_blank" rel="noopener" class="action-btn">GITHUB ↗</a>
+          <a href="https://substack.com/@aparajeetshadangi" target="_blank" rel="noopener" class="action-btn">SUBSTACK ↗</a>
         </div>
-        <span class="research-arrow">↗</span>
-      </a>
-      <a class="research-item" href="https://github.com/AparajeetS/Icarus" target="_blank">
-        <span class="research-num">P03</span>
-        <div>
-          <div class="research-title">ICARUS</div>
-          <div class="research-desc">A browser-native mock test engine that turns LaTeX or PDF question papers into timed CBT-style exams with shuffled questions, MathJax rendering, auto-grading, detailed analytics, and downloadable reports.</div>
-          <div class="research-tags"><span class="tag">HTML</span><span class="tag">PDF / LaTeX</span><span class="tag">Education Tooling</span></div>
+      </div>
+
+      <!-- INTERACTIVE GENERATIVE MATHEMATICAL CANVAS -->
+      <div class="stage-col">
+        <canvas id="atelier-canvas" data-default-mode="protein"></canvas>
+        <div class="stage-hud-top">
+          <span id="canvas-mode-label" class="mode-Readout">MODE 01 // GB1 55-RESIDUE Cα + G9L↔L12G ARC</span>
+          <span id="canvas-coord-label">INTERACTIVE · MOVE CURSOR</span>
         </div>
-        <span class="research-arrow">↗</span>
-      </a>
+        <div class="stage-hud-bottom">
+          <span>SCULPTURE MODE:</span>
+          <div class="mode-pills" role="group" aria-label="Canvas visualization mode">
+            <button type="button" class="mode-btn" data-canvas-mode="attractor">00 FIELD</button>
+            <button type="button" class="mode-btn is-active" data-canvas-mode="protein">01 PROTEIN Cα</button>
+            <button type="button" class="mode-btn" data-canvas-mode="signal">02 SIGNAL</button>
+            <button type="button" class="mode-btn" data-canvas-mode="phason">03 PHASON</button>
+            <button type="button" class="mode-btn" data-canvas-mode="organoid">04 ORGANOID</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SELECTED FLAGSHIP WORK (HOVER MORPHS CANVAS) -->
+    <div class="section-band">
+      <div class="section-band-title">
+        <span class="section-idx">01 // SELECTED</span>
+        <h2>Flagship Systems &amp; Benchmarks</h2>
+      </div>
+      <span class="section-band-sub">HOVER ROW TO SWITCH SCULPTURE · <a href="work.html" class="inline-link">FULL 11-PROJECT INDEX →</a></span>
     </div>
+
+    <main class="specimen-list">
+
+      <article class="specimen-row" data-hover-mode="protein">
+        <div class="spec-num">01</div>
+        <div class="spec-head">
+          <h3>SecondSite</h3>
+          <div class="spec-meta">
+            <span>ALPHAFOLD · ESM-2-150M · CUDA</span>
+            <span>2026</span>
+          </div>
+        </div>
+        <ul class="spec-bullets">
+          <li>Benchmarked AlphaFold 3D geometry + CUDA T4 ESM-2-150M across <strong>520,316</strong> GB1 double mutants &amp; <strong>1,045</strong> contexts (<strong>33/33 tests</strong>, 5-fold site-held-out splits).</li>
+          <li>Supervised models matched single-mutant baselines (<strong>48.1% vs. 49.0%</strong> top-5 rescue); zero-shot ESM shift bidirectionally retrieved <code>G9L + L12G</code>.</li>
+        </ul>
+        <div class="spec-links">
+          <a href="https://aparajeets.github.io/SecondSite/results/esm-150m/report.html" target="_blank" rel="noopener" class="chip-link chip-link--live">LIVE EXPLORER ↗</a>
+          <a href="https://github.com/AparajeetS/SecondSite" target="_blank" rel="noopener" class="chip-link">GITHUB ↗</a>
+        </div>
+      </article>
+
+      <article class="specimen-row" data-hover-mode="signal">
+        <div class="spec-num">02</div>
+        <div class="spec-head">
+          <h3>BenchFlow Verification Library</h3>
+          <div class="spec-meta">
+            <span class="spec-badge">1ST PLACE · $5,000</span>
+            <span>KAGGLE · SCIPY · ASTROPY</span>
+          </div>
+        </div>
+        <ul class="spec-bullets">
+          <li>4-skill AI-agent verification library &amp; narrow-event signal gate enforcing numerical invariants, periodogram alias vetoes, and formula recalculation (<strong>-24.9%</strong> median runtime).</li>
+          <li><strong>+0.108</strong> task-macro paired lift across 34 pairs / 10 domains (<strong>3/3 vs. 1/3</strong> reconciliation; <strong>3/3</strong> exoplanet transit trials) &amp; <strong>12/12</strong> safety pass.</li>
+        </ul>
+        <div class="spec-links">
+          <a href="https://aparajeets.github.io/phason-labs/" target="_blank" rel="noopener" class="chip-link">PHASON LABS ↗</a>
+        </div>
+      </article>
+
+      <article class="specimen-row" data-hover-mode="organoid">
+        <div class="spec-num">03</div>
+        <div class="spec-head">
+          <h3>OrganoidLens</h3>
+          <div class="spec-meta">
+            <span>BRAIN ORGANOID DRUG SCREENING</span>
+            <span>TEAM LEAD · 2026</span>
+          </div>
+        </div>
+        <ul class="spec-bullets">
+          <li>Deterministic Day-30 human brain organoid brightfield segmentation + multielectrode-array (MEA) silent functional-decline gate for neuroactive compound screening.</li>
+          <li>Validated across multi-lab clones (Schr&ouml;ter et al., 2024) at <strong>0.944–0.963 Dice</strong> (<strong>0.894–0.928 IoU</strong>) with Python CLI &amp; browser-canvas workbench.</li>
+        </ul>
+        <div class="spec-links">
+          <a href="https://aparajeets.github.io/organoidlens/" target="_blank" rel="noopener" class="chip-link chip-link--live">LIVE WORKBENCH ↗</a>
+          <a href="https://github.com/AparajeetS/organoidlens" target="_blank" rel="noopener" class="chip-link">GITHUB ↗</a>
+        </div>
+      </article>
+
+      <article class="specimen-row" data-hover-mode="phason">
+        <div class="spec-num">04</div>
+        <div class="spec-head">
+          <h3>LLM Audits, TrainTools &amp; mbe-eval</h3>
+          <div class="spec-meta">
+            <span>PYTORCH · PEFT · PYPI</span>
+            <span>PHASON LABS · 2026</span>
+          </div>
+        </div>
+        <ul class="spec-bullets">
+          <li>Merged GPT-2 KV-cache fix (<strong>30/30 tests</strong>) into <code>rasbt/LLMs-from-scratch</code> (<strong>100k+★</strong>); isolated <code>net:cal</code> float32 MLE &amp; frozen-<code>PEFT</code> adapter leaks across 7 repos.</li>
+          <li>Published <code>traintools</code> (bit-exact CUDA T4 PyTorch diagnostics, <strong>810k</strong> CIFAR-10 rows) &amp; <code>mbe-eval</code> (<strong>9,700</strong> runs, <strong>32</strong> metrics) on PyPI.</li>
+        </ul>
+        <div class="spec-links">
+          <a href="https://github.com/rasbt/LLMs-from-scratch/pull/1048" target="_blank" rel="noopener" class="chip-link chip-link--live">MERGED PR #1048 ↗</a>
+          <a href="https://pypi.org/project/traintools/" target="_blank" rel="noopener" class="chip-link">PYPI: TRAINTOOLS ↗</a>
+          <a href="https://pypi.org/project/mbe-eval/" target="_blank" rel="noopener" class="chip-link">PYPI: MBE-EVAL ↗</a>
+        </div>
+      </article>
+
+      <article class="specimen-row" data-hover-mode="attractor">
+        <div class="spec-num">05</div>
+        <div class="spec-head">
+          <h3>3D Inversion &amp; Cosmology Suites</h3>
+          <div class="spec-meta">
+            <span>MINERAL WORLD MODEL · Fσ8 · CDC</span>
+            <span>2025–2026</span>
+          </div>
+        </div>
+        <ul class="spec-bullets">
+          <li><strong>Mineral World Model:</strong> 3D USGS/EarthScope geophysical ML (AUROC <strong>0.915 &rarr; 0.943</strong>) &amp; synthetic 3D ore-genesis inversion (<strong>0.817 AP</strong> vs. 0.005 chance).</li>
+          <li><strong>f&sigma;<sub>8</sub> &amp; CDC:</strong> Reproducible &Lambda;CDM MCMC/profile-likelihood benchmark (SSRN) &amp; two Zenodo preprints on geometric cosmic acceleration.</li>
+        </ul>
+        <div class="spec-links">
+          <a href="https://github.com/AparajeetS/Mineral-World-Model" target="_blank" rel="noopener" class="chip-link">3D WORLD MODEL ↗</a>
+          <a href="https://github.com/AparajeetS/fsigma8-growth-consistency" target="_blank" rel="noopener" class="chip-link">Fσ8 SUITE ↗</a>
+          <a href="work.html" class="chip-link chip-link--live">ALL 11 PROJECTS →</a>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- DIRECT CHANNELS MATRIX -->
+    <div class="section-band">
+      <div class="section-band-title">
+        <span class="section-idx">02 // CHANNELS</span>
+        <h2>Direct Links</h2>
+      </div>
+      <span class="section-band-sub">APARAJEET.SHADANGI@PROTON.ME</span>
+    </div>
+
+    <section class="channels-grid" aria-label="Direct profile links">
+      <a href="mailto:aparajeet.shadangi@proton.me" class="channel-cell">
+        <span class="channel-kicker">01 / CORRESPONDENCE</span>
+        <span class="channel-name">Email <span class="channel-arrow">↗</span></span>
+      </a>
+      <a href="https://github.com/AparajeetS" target="_blank" rel="noopener" class="channel-cell">
+        <span class="channel-kicker">02 / REPOSITORIES</span>
+        <span class="channel-name">GitHub <span class="channel-arrow">↗</span></span>
+      </a>
+      <a href="https://aparajeets.github.io/phason-labs/" target="_blank" rel="noopener" class="channel-cell">
+        <span class="channel-kicker">03 / RESEARCH LAB</span>
+        <span class="channel-name">Phason Labs <span class="channel-arrow">↗</span></span>
+      </a>
+      <a href="https://substack.com/@aparajeetshadangi" target="_blank" rel="noopener" class="channel-cell">
+        <span class="channel-kicker">04 / ESSAYS</span>
+        <span class="channel-name">Substack <span class="channel-arrow">↗</span></span>
+      </a>
+      <a href="https://www.linkedin.com/in/aparajeet-shadangi-9113b8342/" target="_blank" rel="noopener" class="channel-cell">
+        <span class="channel-kicker">05 / NETWORK</span>
+        <span class="channel-name">LinkedIn <span class="channel-arrow">↗</span></span>
+      </a>
+      <a href="resume.pdf" target="_blank" rel="noopener" class="channel-cell">
+        <span class="channel-kicker">06 / ONE-PAGE CV</span>
+        <span class="channel-name">Resume PDF <span class="channel-arrow">↗</span></span>
+      </a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <span>&copy; 2026 APARAJEET SHADANGI · BHUBANESWAR, INDIA</span>
+      <button type="button" class="replay-btn" id="replay-intro">REPLAY INTRO ANIMATION ↻</button>
+    </footer>
+
   </div>
 
-  <!-- Open questions -->
-  <div class="wip-block reveal reveal-delay-4">
-    <div class="wip-block-head">
-      <span class="wip-block-num">IV</span>
-      <span class="wip-block-title">Open Questions</span>
-    </div>
-    <div class="research-list" style="margin-top:0;">
-      <div class="research-item" style="cursor:default;">
-        <span class="research-num">N01</span>
-        <div>
-          <div class="research-title">Dispersal vs Gravitational Binding</div>
-          <div class="research-desc">Whether the competition between dispersal and binding has a precise crossover scale, or whether binding simply freezes dispersal locally. The answer matters for structure formation predictions. Not resolved.</div>
-          <div class="research-tags"><span class="tag">Structure Formation</span><span class="tag">Open</span></div>
-        </div>
-      </div>
-      <div class="research-item" style="cursor:default;">
-        <span class="research-num">N02</span>
-        <div>
-          <div class="research-title">Equilibrium in Relativistic Spacetime</div>
-          <div class="research-desc">The precise definition of configurational equilibrium in an expanding FRW spacetime is not yet clean. Whether the concept maps directly onto the FRW framework or requires modification is still open.</div>
-          <div class="research-tags"><span class="tag">Thermodynamics</span><span class="tag">FRW</span><span class="tag">Ongoing</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TIMELINE -->
-<section hidden id="timeline" data-stage="Trajectory / evidence accumulates">
-  <!-- decorative: expanding concentric rings -->
-  <svg class="deco-timeline" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <circle cx="60" cy="60" r="8"  stroke="#A855F7" stroke-width="0.8"/>
-    <circle cx="60" cy="60" r="22" stroke="#A855F7" stroke-width="0.6" stroke-dasharray="2 4"/>
-    <circle cx="60" cy="60" r="38" stroke="#A855F7" stroke-width="0.5" stroke-dasharray="2 6"/>
-    <circle cx="60" cy="60" r="54" stroke="#A855F7" stroke-width="0.4" stroke-dasharray="1 7"/>
-    <circle cx="60" cy="60" r="3"  fill="#A855F7"/>
-  </svg>
-
-  <p class="section-label reveal">04 &nbsp; Timeline</p>
-  <div class="timeline reveal reveal-delay-1">
-
-    <div class="tl-item">
-      <span class="tl-year">July 2025</span>
-      <div class="tl-content">
-        <div class="tl-title">Idea Originates</div>
-        <div class="tl-desc">The CDC concept begins as a hypothesis about whether cosmic expansion could be connected to an intrinsic dispersal tendency in configuration space.</div>
-      </div>
-    </div>
-
-    <div class="tl-item">
-      <span class="tl-year">Dec 2025</span>
-      <div class="tl-content">
-        <div class="tl-title">First Preprint</div>
-        <div class="tl-desc">Paper I is released on Zenodo as the original CDC preprint, presenting the hypothesis and a scalar-tensor placeholder framework.</div>
-      </div>
-    </div>
-
-    <div class="tl-item">
-      <span class="tl-year">Jan 2026</span>
-      <div class="tl-content">
-        <div class="tl-title">Emergent Ventures Funding</div>
-        <div class="tl-desc">Emergent Ventures funding enables full-time research and access to computing resources for mathematical development and numerical testing.</div>
-      </div>
-    </div>
-
-    <div class="tl-item">
-      <span class="tl-year">April 2026</span>
-      <div class="tl-content">
-        <div class="tl-title">Mathematical Framework Development</div>
-        <div class="tl-desc">CDC II completes the mathematical formulation of the framework: kinetic suppression model, background evolution equations, dimensionless e-fold system, and perturbation-level structure.</div>
-      </div>
-    </div>
-
-    <div class="tl-item">
-      <span class="tl-year">May 2026</span>
-      <div class="tl-content">
-        <div class="tl-title">Computational Implementation of CDC</div>
-        <div class="tl-desc">The CDC framework moves into its latest non-fluid geometric direction, including the Geo K1 formulation. The work focuses on geometric structure, numerical consistency, and the path from CDC's mathematical proposal to testable cosmological calculations.</div>
-        <div class="research-tags" style="margin-top:0.75rem;">
-          <span class="tag">CDC</span><span class="tag">Geo K1</span><span class="tag">In Progress</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="tl-item">
-      <span class="tl-year">June 2026</span>
-      <div class="tl-content">
-        <div class="tl-title">Mineral World Model</div>
-        <div class="tl-desc">A 3D scientific ML project develops from data-cube construction into process-aware mineral prospectivity, physics-inspired simulation, amortized inversion, and Bayesian uncertainty over real USGS / EarthScope data.</div>
-        <div class="research-tags" style="margin-top:0.75rem;">
-          <span class="tag">Scientific ML</span><span class="tag">3D Inversion</span><span class="tag">Geoscience</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="tl-item">
-      <span class="tl-year">June 2026</span>
-      <div class="tl-content">
-        <div class="tl-title">ICARUS Mock Test Engine</div>
-        <div class="tl-desc">A browser-native exam tool turns LaTeX and PDF question papers into timed CBT-style tests with MathJax rendering, shuffled attempts, auto-grading, review mode, and downloadable reports.</div>
-        <div class="research-tags" style="margin-top:0.75rem;">
-          <span class="tag">HTML</span><span class="tag">PDF / LaTeX</span><span class="tag">Education Tooling</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="tl-item">
-      <span class="tl-year">June 2026</span>
-      <div class="tl-content">
-        <div class="tl-title">Traintools</div>
-        <div class="tl-desc">A PyPI package collects live PyTorch training diagnostics: gradient noise scale, plasticity probes, TrainGuard, batch inspection, gradient health checks, example dynamics, and neural-collapse monitoring.</div>
-        <div class="research-tags" style="margin-top:0.75rem;">
-          <span class="tag">PyPI</span><span class="tag">PyTorch</span><span class="tag">Training Diagnostics</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="tl-item">
-      <span class="tl-year">June 2026</span>
-      <div class="tl-content">
-        <div class="tl-title">MBE Research Program</div>
-        <div class="tl-desc">Marginal Baseline Evaluation develops as an in-progress research program for auditing whether proposed generalization metrics retain predictive signal after ordinary training baselines and design variables are controlled. The project centers on controlled evaluations, task-specific metric selection, and public reproducibility infrastructure.</div>
-        <div class="research-tags" style="margin-top:0.75rem;">
-          <span class="tag">MBE</span><span class="tag">CEI</span><span class="tag">FIM_norm</span><span class="tag">In Progress</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="tl-item tl-item--active">
-      <span class="tl-year">2026 – Present</span>
-      <div class="tl-content">
-        <div class="tl-title">Cosmology and ML Research</div>
-        <div class="tl-desc">Current work spans CDC numerical implementation, MBE metric-audit experiments, scientific ML research, and focused software projects that support the research program. The shared focus is making research claims testable through code, reproducible checks, and clear validation boundaries.</div>
-        <div class="research-tags" style="margin-top:0.75rem;">
-          <span class="tag">CDC</span><span class="tag">MBE</span><span class="tag">Scientific ML</span><span class="tag">PyTorch</span><span class="tag">CAMB</span>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- APPROACH -->
-<section id="approach" data-stage="Method / resist easy answers">
-  <!-- decorative: radiating lines like a horizon -->
-  <svg class="deco-approach" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <line x1="60" y1="90" x2="60"  y2="30"  stroke="#A855F7" stroke-width="0.8"/>
-    <line x1="60" y1="90" x2="20"  y2="38"  stroke="#A855F7" stroke-width="0.6"/>
-    <line x1="60" y1="90" x2="100" y2="38"  stroke="#A855F7" stroke-width="0.6"/>
-    <line x1="60" y1="90" x2="5"   y2="55"  stroke="#A855F7" stroke-width="0.4"/>
-    <line x1="60" y1="90" x2="115" y2="55"  stroke="#A855F7" stroke-width="0.4"/>
-    <line x1="60" y1="90" x2="5"   y2="75"  stroke="#A855F7" stroke-width="0.3" stroke-dasharray="2 3"/>
-    <line x1="60" y1="90" x2="115" y2="75"  stroke="#A855F7" stroke-width="0.3" stroke-dasharray="2 3"/>
-    <circle cx="60" cy="90" r="3" fill="#A855F7"/>
-  </svg>
-
-  <p class="section-label reveal">05 &nbsp; Approach</p>
-  <div class="approach-body reveal reveal-delay-1">
-    <div class="approach-pull">
-      The further a claim departs from convention, <em>the more rigorously it should be tested.</em>
-    </div>
-    <div class="principle-grid"><div class="principle"><b>Make the claim legible.</b><span>State what the model predicts, what would count against it, and which assumptions carry the result.</span></div><div class="principle"><b>Build the strongest baseline.</b><span>Novelty matters only after ordinary explanations, controls, and implementation choices are accounted for.</span></div><div class="principle"><b>Report the boundary.</b><span>Separate structural consistency, synthetic evidence, and observational support instead of collapsing them into one headline.</span></div></div>
-    <div class="approach-text">
-      <p>The standard approach in cosmology is to work within accepted frameworks until evidence demands otherwise. That is the right default. But the persistent uncertainties around dark energy — its unknown physical nature, the cosmological constant problem, and the growing statistical tensions in observational data — create genuine scientific room for alternative models, provided they are rigorously developed and falsifiable.</p>
-      <p>CDC is built to that standard. The goal is not to claim it is correct, but to develop it to the point where observational data can answer that question. A framework that cannot make falsifiable predictions is not science, regardless of its internal structure. CDC makes concrete predictions for H(z), CMB distance observables, growth, and the matter power spectrum that can be compared directly against observation.</p>
-      <p>The same philosophy guides my software projects. A training diagnostic should surface a real failure mode while a run is still alive. A scientific ML model should report uncertainty and domain gaps, not only headline scores. A browser tool should preserve the messy details users actually need: timing, visits, options, answer keys, reports.</p>
-      <p>I try to be precise about what has been established and what has not. Structural consistency is not observational support. Synthetic generalization is not field validation. Preliminary numerical agreement is not a result. Those distinctions matter, and I take them seriously in how I describe the work.</p>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact" data-stage="Transmission / continue the inquiry">
-  <!-- decorative: signal waves -->
-  <svg class="deco-contact" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path d="M30 60 Q45 35 60 60 Q75 85 90 60" stroke="#A855F7" stroke-width="1" fill="none"/>
-    <path d="M15 60 Q37 20 60 60 Q83 100 105 60" stroke="#A855F7" stroke-width="0.6" fill="none" stroke-dasharray="3 4"/>
-    <path d="M44 60 Q52 44 60 60 Q68 76 76 60" stroke="#A855F7" stroke-width="1.2" fill="none"/>
-    <circle cx="60" cy="60" r="3" fill="#A855F7"/>
-  </svg>
-
-  <p class="section-label reveal">06 &nbsp; Contact</p>
-  <div class="contact-grid">
-    <div class="contact-pull reveal reveal-delay-1">
-      <em>Open to correspondence.</em> Research discussion, collaboration, code review, or serious questions about any of the projects here.
-    </div>
-    <div class="contact-links reveal reveal-delay-2">
-      <a class="contact-link" href="mailto:aparajeet.shadangi@proton.me">
-        <span class="contact-link-label">Email</span>
-        <span class="contact-link-value">aparajeet.shadangi@proton.me</span>
-        <span class="contact-link-arrow">↗</span>
-      </a>
-      <a class="contact-link" href="https://github.com/AparajeetS" target="_blank">
-        <span class="contact-link-label">GitHub</span>
-        <span class="contact-link-value">Research Code &amp; Tools</span>
-        <span class="contact-link-arrow">↗</span>
-      </a>
-      <a class="contact-link" href="https://pypi.org/project/traintools/" target="_blank">
-        <span class="contact-link-label">PyPI</span>
-        <span class="contact-link-value">traintools</span>
-        <span class="contact-link-arrow">↗</span>
-      </a>
-      <a class="contact-link" href="https://substack.com/@aparajeetshadangi" target="_blank">
-        <span class="contact-link-label">Substack</span>
-        <span class="contact-link-value">Writings</span>
-        <span class="contact-link-arrow">↗</span>
-      </a>
-      <div class="contact-link">
-        <span class="contact-link-label">Location</span>
-        <span class="contact-link-value">Bhubaneswar, India</span>
-        <span class="contact-link-arrow"></span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER --><!-- FOOTER -->
-<footer>
-  <div class="footer-left">
-    <svg width="14" height="14" viewBox="0 0 32 32" fill="none" style="opacity:0.28;">
-      <use href="#star8" fill="#A855F7"/>
-    </svg>
-    <span class="footer-name">Aparajeet Shadangi</span>
-  </div>
-  <span class="footer-note">© 2026 · Independent Researcher</span>
-</footer>
-
-<script>
-/* ── STARFIELD ── */
-(function(){
-  const chapters=[...document.querySelectorAll('section[data-stage]:not(#timeline)')];
-  const io=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('chapter-active',e.isIntersecting)),{rootMargin:'-24% 0px -42% 0px'});chapters.forEach(s=>io.observe(s));
-  const navLinks=[...document.querySelectorAll('.nav-links a[href^="#"]')],navObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(!e.isIntersecting)return;navLinks.forEach(a=>a.removeAttribute('aria-current'));const active=document.querySelector(`.nav-links a[href="#${e.target.id}"]`);if(active)active.setAttribute('aria-current','true')}),{rootMargin:'-34% 0px -56% 0px'});chapters.forEach(s=>navObserver.observe(s));
-})();
-
-(function() {
-  const canvas = document.getElementById('starfield');
-  const ctx = canvas.getContext('2d');
-  let W, H, stars = [];
-
-  function resize() {
-    W = canvas.width  = window.innerWidth;
-    H = canvas.height = window.innerHeight;
-  }
-
-  function initStars(n) {
-    stars = [];
-    for (let i = 0; i < n; i++) {
-      stars.push({
-        x: Math.random() * W,
-        y: Math.random() * H,
-        r: Math.random() * 0.85 + 0.15,
-        speed: Math.random() * 0.012 + 0.003,
-        opacity: Math.random() * 0.55 + 0.15,
-        twinkleOffset: Math.random() * Math.PI * 2
-      });
-    }
-  }
-
-  let frame = 0;
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-    frame += 0.008;
-    for (const s of stars) {
-      const twinkle = 0.6 + 0.4 * Math.sin(frame * 1.4 + s.twinkleOffset);
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(237,233,227,${s.opacity * twinkle})`;
-      ctx.fill();
-      s.y -= s.speed;
-      if (s.y < -2) { s.y = H + 2; s.x = Math.random() * W; }
-    }
-    requestAnimationFrame(draw);
-  }
-
-  resize();
-  initStars(260);
-  draw();
-  window.addEventListener('resize', () => { resize(); initStars(260); });
-})();
-
-/* ── SCROLL REVEAL ── */
-(function(){
-  const c=document.getElementById('liquid-field'),gl=c.getContext('webgl',{alpha:true,antialias:false});if(!gl)return;
-  const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-  const fs='precision highp float;uniform vec2 r,m;uniform float t;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}void main(){vec2 u=(gl_FragCoord.xy-.5*r)/min(r.x,r.y);vec2 c=vec2(.38,.02);float d=length(u-c);float a=atan(u.y-c.y,u.x-c.x);float ring=exp(-90.*abs(d-.22-.012*sin(a*3.+t*.15)));float halo=exp(-5.5*d)*.32;float core=exp(-65.*d*d);vec2 grid=(u+2.)*38.;vec2 cell=floor(grid);vec2 local=fract(grid)-.5;float star=step(.987,h(cell))*smoothstep(.14,0.,length(local))*pow(max(0.,sin(h(cell+4.2)*6.283+t*.7)),8.);vec3 col=vec3(.05,.025,.09)*halo+vec3(.57,.22,.9)*ring*.75+vec3(.95,.83,1.)*(core+star);float alpha=clamp(halo+ring+core+star,0.,.86);gl_FragColor=vec4(col,alpha);}';
-  function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s}const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);const p=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(p);gl.vertexAttribPointer(p,2,gl.FLOAT,false,0,0);const R=gl.getUniformLocation(pr,'r'),M=gl.getUniformLocation(pr,'m'),T=gl.getUniformLocation(pr,'t');let mx=innerWidth*.72,my=innerHeight*.55,tx=mx,ty=my;
-  function resize(){const d=Math.min(devicePixelRatio,1.5);c.width=innerWidth*d;c.height=innerHeight*d;gl.viewport(0,0,c.width,c.height)}resize();addEventListener('resize',resize);addEventListener('pointermove',e=>{tx=e.clientX;ty=innerHeight-e.clientY});const start=performance.now();function draw(n){mx+=(tx-mx)*.035;my+=(ty-my)*.035;const d=Math.min(devicePixelRatio,1.5);gl.uniform2f(R,c.width,c.height);gl.uniform2f(M,mx*d,my*d);gl.uniform1f(T,(n-start)/1000);gl.drawArrays(gl.TRIANGLES,0,6);requestAnimationFrame(draw)}requestAnimationFrame(draw);
-})();
-
-(function(){const steps=[...document.querySelectorAll('.cosmic-step')];if(!steps.length)return;let i=0;setInterval(()=>{steps[i].classList.remove('active');i=(i+1)%steps.length;steps[i].classList.add('active')},1700)})();
-
-(function(){const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;document.documentElement.style.setProperty('--cosmic-progress',(max?scrollY/max*100:0)+'%')};addEventListener('scroll',update,{passive:true});update()})();
-
-(function() {
-  const els = document.querySelectorAll('.reveal');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
-    });
-  }, { threshold: 0.1 });
-  els.forEach(el => io.observe(el));
-})();
-
-/* ── HERO STAR PARALLAX ON MOUSE ── */
-(function() {
-  const star = document.querySelector('.hero-star-deco');
-  document.addEventListener('mousemove', (e) => {
-    const cx = window.innerWidth / 2;
-    const cy = window.innerHeight / 2;
-    const dx = (e.clientX - cx) / cx;
-    const dy = (e.clientY - cy) / cy;
-    star.style.transform = `rotate(${dx * 6}deg) translate(${dx * -14}px, ${dy * -10}px)`;
-  });
-})();
-</script>
-
+  <script src="app.js"></script>
 </body>
 </html>
