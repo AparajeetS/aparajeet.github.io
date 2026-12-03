@@ -437,11 +437,16 @@ body.is-ready .choreo {
 }
 
 /* Metric Bento Stat Grid */
+.hero-bento > .glass-panel {
+  display: flex;
+  flex-direction: column;
+}
+
 .metrics-mini-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.85rem;
-  height: 100%;
+  flex: 1;
 }
 
 .metric-tile {
